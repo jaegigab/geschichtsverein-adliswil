@@ -1,0 +1,86 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PdfLink from '../components/PdfLink.astro';
+import siteContent from '../data/siteContent.json';
+
+const m = siteContent.mitgliedschaft;
+const k = siteContent.kontakt;
+---
+
+<BaseLayout title="Mitgliedschaft" description="Mitglied werden beim Geschichtsverein Adliswil – Beiträge, Steuerbefreiung und Anmeldung.">
+  <header class="pb-4 mb-7 border-b border-[var(--gv-rule)]">
+    <div class="font-ui text-xs text-[var(--gv-muted)] mb-1">
+      <a href="/verein" class="hover:text-[var(--gv-accent)] hover:underline">Verein</a> / <span class="text-[var(--gv-accent)] font-medium">Mitgliedschaft</span>
+    </div>
+    <h1 class="font-book text-2xl sm:text-3xl font-semibold">
+      Mitgliedschaft im Geschichtsverein Adliswil
+    </h1>
+  </header>
+
+  <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+    <article class="md:col-span-7 space-y-6">
+      <section class="space-y-3 gv-prose">
+        <h2 class="font-book text-xl font-semibold">Wer kann Mitglied werden?</h2>
+        {m.wer.map((p) => (
+          <p>{p}</p>
+        ))}
+        <ul class="list-disc pl-5 space-y-1.5 font-book text-base text-[var(--gv-ink)]">
+          {m.beitraegePunkte.map((pt) => (
+            <li>{pt}</li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="space-y-3">
+        <h2 class="font-book text-xl font-semibold">Wie hoch ist der Mitgliederbeitrag?</h2>
+        <div class="border border-[var(--gv-rule)] divide-y divide-[var(--gv-rule)] bg-[var(--gv-bg)]">
+          {m.beitraege.map((b) => (
+            <div class="px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+              <span class="font-book text-base">{b.kategorie}</span>
+              <span class="font-cat text-sm font-semibold text-[var(--gv-accent)]">{b.betrag}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section class="p-5 border border-[var(--gv-rule)] bg-[var(--gv-surface)] space-y-2">
+        <h2 class="font-book text-lg font-semibold">Spenden und Steuerbefreiung</h2>
+        <p class="font-book text-sm leading-relaxed text-[var(--gv-muted)]">
+          {m.steuerbefreiung}
+        </p>
+      </section>
+    </article>
+
+    <aside class="md:col-span-5 space-y-5">
+      <div class="p-5 border border-[var(--gv-rule)] bg-[var(--gv-surface)] space-y-3">
+        <h2 class="font-ui text-xs uppercase tracking-widest font-semibold text-[var(--gv-accent)] pb-2 border-b-2 border-[var(--gv-accent)]">
+          Beitritt &amp; Bankverbindung
+        </h2>
+        <p class="font-ui text-xs text-[var(--gv-muted)] leading-relaxed">
+          Melden Sie sich gerne über das Kontaktformular oder per E-Mail an{' '}
+          <a href={`mailto:${siteContent.email}`} class="text-[var(--gv-accent)] hover:underline">{siteContent.email}</a>.
+        </p>
+        <div class="pt-2 border-t border-[var(--gv-rule)] font-ui text-xs space-y-1">
+          <div class="font-semibold text-[var(--gv-ink)]">{k.bank}</div>
+          <div class="font-cat text-[var(--gv-ink)]">IBAN: {k.iban}</div>
+        </div>
+        <div class="pt-2 flex flex-wrap gap-2">
+          <a
+            href="/kontakt"
+            class="inline-block px-4 py-2 bg-[var(--gv-accent)] hover:bg-[var(--gv-accent-hover)] text-[#FAF8F4] font-ui text-xs font-medium uppercase tracking-wider rounded-sm transition-colors"
+          >
+            Zum Kontaktformular →
+          </a>
+        </div>
+      </div>
+
+      {siteContent.statutenPdf && (
+        <div class="p-5 border border-[var(--gv-rule)] bg-[var(--gv-bg)] space-y-2.5">
+          <div class="font-book text-base font-semibold">Statuten</div>
+          <p class="font-ui text-xs text-[var(--gv-muted)]">Revidierte Fassung vom 24. Juni 2008</p>
+          <PdfLink url={siteContent.statutenPdf.url} label="Statuten öffnen" sizeFormatted={siteContent.statutenPdf.sizeFormatted} />
+        </div>
+      )}
+    </aside>
+  </div>
+</BaseLayout>

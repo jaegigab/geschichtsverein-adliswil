@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Seite nicht gefunden" description="Die angeforderte Seite existiert leider nicht.">
+  <section class="max-w-xl mx-auto py-12 text-center space-y-4 border border-[var(--gv-rule)] bg-[var(--gv-surface)] p-8">
+    <div class="font-cat text-xs uppercase tracking-widest text-[var(--gv-accent)]">
+      Fehler 404
+    </div>
+    <h1 class="font-book text-2xl sm:text-3xl font-semibold">
+      Diese Seite wurde nicht gefunden
+    </h1>
+    <p class="font-book text-base text-[var(--gv-muted)]">
+      Möglicherweise hat sich die Adresse im Zuge der Neugestaltung geändert. Nutzen Sie die Navigation oder kehren Sie zur Startseite zurück.
+    </p>
+    <div class="pt-2 flex flex-wrap justify-center gap-3 font-ui text-xs">
+      <a
+        href="/"
+        class="px-4 py-2 bg-[var(--gv-accent)] hover:bg-[var(--gv-accent-hover)] text-[#FAF8F4] rounded-sm transition-colors"
+      >
+        Zur Startseite
+      </a>
+      <a
+        href="/adliswiler-geschichten"
+        class="px-4 py-2 border border-[var(--gv-rule-strong)] bg-[var(--gv-bg)] text-[var(--gv-ink)] hover:border-[var(--gv-accent)] rounded-sm transition-colors"
+      >
+        Adliswiler Geschichten
+      </a>
+    </div>
+  </section>
+</BaseLayout>

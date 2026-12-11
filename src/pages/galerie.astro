@@ -1,0 +1,74 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import galerie from '../data/galerie.json';
+
+const totalImages = galerie.categories.reduce((acc, c) => acc + c.items.length, 0);
+const totalAvailable = galerie.categories.reduce(
+  (acc, c) => acc + c.items.filter((i) => i.available).length,
+  0,
+);
+---
+
+<BaseLayout title="Galerie" description="Historische Fotogalerien des Geschichtsvereins Adliswil: Personen, Gebäude, Parlament, Exkursionen.">
+  <header class="pb-4 mb-7 border-b border-[var(--gv-rule)]">
+    <div class="font-ui text-xs uppercase tracking-widest text-[var(--gv-accent)] font-semibold mb-1">
+      Bildarchiv · Stand {galerie.updated}
+    </div>
+    <div class="flex flex-wrap items-end justify-between gap-3">
+      <h1 class="font-book text-2xl sm:text-3xl font-semibold">
+        Historische Bildergalerie
+      </h1>
+      <span class="font-cat text-xs px-2.5 py-1 border border-[var(--gv-rule)] bg-[var(--gv-surface)] text-[var(--gv-muted)]">
+        {totalAvailable} von {totalImages} Bildern im Archiv
+      </span>
+    </div>
+    <p class="font-book text-base text-[var(--gv-muted)] mt-2 max-w-2xl">
+      Die fünf Galerie-Rubriken der Website stehen vollständig als Bildraster bereit. Fotografien, die im Web-Archiv nicht mehr vorhanden waren, sind mit «Bild fehlt» und ihrer Original-Bildunterschrift bzw. ihrem Dateinamen ausgewiesen.
+    </p>
+  </header>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+    {galerie.categories.map((cat) => {
+      const avail = cat.items.filter((i) => i.available).length;
+      const preview = cat.items.find((i) => i.available && i.src);
+      return (
+        <a
+          href={`/galerie/${cat.slug}`}
+          class="group border border-[var(--gv-rule)] bg-[var(--gv-bg)] hover:border-[var(--gv-accent)] transition-colors flex flex-col overflow-hidden"
+        >
+          <div class="aspect-[16/9] bg-[var(--gv-surface)] border-b border-[var(--gv-rule)] overflow-hidden flex items-center justify-center">
+            {preview ? (
+              <img
+                src={preview.src}
+                alt={preview.caption}
+                class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+              />
+            ) : (
+              <div class="text-center p-4">
+                <div class="font-ui text-xs font-semibold uppercase tracking-wider text-[var(--gv-accent)]">
+                  Raster vorbereitet · Bild fehlt
+                </div>
+                <div class="font-cat text-xs text-[var(--gv-muted)] mt-1">
+                  {cat.items.length} Bildplätze vorgesehen
+                </div>
+              </div>
+            )}
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between space-y-2">
+            <div>
+              <div class="font-cat text-xs text-[var(--gv-muted)] mb-1">
+                {avail} von {cat.items.length} Bildern vorhanden
+              </div>
+              <h2 class="font-book text-xl font-semibold group-hover:text-[var(--gv-accent)] transition-colors">
+                {cat.title} →
+              </h2>
+              <p class="font-ui text-xs text-[var(--gv-muted)] mt-1.5 leading-relaxed">
+                {cat.description}
+              </p>
+            </div>
+          </div>
+        </a>
+      );
+    })}
+  </div>
+</BaseLayout>

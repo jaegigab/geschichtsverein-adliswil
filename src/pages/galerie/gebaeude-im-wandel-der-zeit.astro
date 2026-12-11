@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import GalleryGrid from '../../components/GalleryGrid.astro';
+import LightboxDialog from '../../components/LightboxDialog.astro';
+import galerie from '../../data/galerie.json';
+
+const cat = galerie.categories.find((c) => c.slug === 'gebaeude-im-wandel-der-zeit')!;
+---
+
+<BaseLayout title="Galerie: Gebäude im Wandel der Zeit" description={cat.description}>
+  <header class="pb-4 mb-7 border-b border-[var(--gv-rule)]">
+    <div class="font-ui text-xs text-[var(--gv-muted)] mb-1">
+      <a href="/galerie" class="hover:text-[var(--gv-accent)] hover:underline">Galerie</a> / <span class="text-[var(--gv-accent)] font-medium">{cat.title}</span>
+    </div>
+    <div class="flex flex-wrap items-end justify-between gap-3">
+      <h1 class="font-book text-2xl sm:text-3xl font-semibold">{cat.title}</h1>
+      <span class="font-cat text-xs px-2.5 py-1 border border-[var(--gv-rule)] bg-[var(--gv-surface)] text-[var(--gv-muted)]">
+        0 von {cat.items.length} Bildern · Raster vorbereitet
+      </span>
+    </div>
+    <p class="font-book text-base text-[var(--gv-muted)] mt-2">{cat.description}</p>
+  </header>
+
+  <GalleryGrid items={cat.items} columns="3" />
+  <LightboxDialog />
+</BaseLayout>

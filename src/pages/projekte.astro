@@ -1,0 +1,77 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import geschichten from '../data/geschichten.json';
+import forschung from '../data/forschung.json';
+---
+
+<BaseLayout title="Projekte" description="Forschungsprojekte und historische Publikationen des Geschichtsvereins Adliswil.">
+  <header class="pb-4 mb-7 border-b border-[var(--gv-rule)]">
+    <div class="font-ui text-xs uppercase tracking-widest text-[var(--gv-accent)] font-semibold mb-1">
+      Projekte &amp; Publikationen
+    </div>
+    <h1 class="font-book text-2xl sm:text-3xl font-semibold">
+      Projekte zur Geschichte Adliswils
+    </h1>
+  </header>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <section class="border border-[var(--gv-rule)] bg-[var(--gv-bg)] p-6 flex flex-col justify-between space-y-5">
+      <div class="space-y-3">
+        <div class="font-cat text-xs uppercase tracking-wider text-[var(--gv-muted)]">
+          {geschichten.length} Themen · PDF-Archiv
+        </div>
+        <h2 class="font-book text-2xl font-semibold text-[var(--gv-ink)]">
+          Adliswiler Geschichten
+        </h2>
+        <p class="font-book text-sm text-[var(--gv-muted)] leading-relaxed">
+          Aufsätze, Zeitzeugenberichte und Quellensammlungen zu Adliswil – unter anderem:
+        </p>
+        <ul class="list-disc pl-5 space-y-1 font-book text-sm text-[var(--gv-ink)]">
+          <li>Der Landesstreik 1918 in Adliswil</li>
+          <li>Erinnerungen an die Ferienkolonie Schwellbrunn</li>
+          <li>Von der Gemeindekanzlei zur modernen Stadtverwaltung</li>
+          <li>Die Geschichte des Restaurant Grüt</li>
+          <li>Das Jahrhundert-Hochwasser von 1910</li>
+          <li>Die Adliswiler Landifahne von 1939 existiert noch!</li>
+          <li>und über 25 weitere Beiträge</li>
+        </ul>
+      </div>
+      <div>
+        <a
+          href="/adliswiler-geschichten"
+          class="inline-block px-4 py-2 bg-[var(--gv-accent)] hover:bg-[var(--gv-accent-hover)] text-[#FAF8F4] font-ui text-xs font-medium uppercase tracking-wider rounded-sm transition-colors"
+        >
+          Alle {geschichten.length} Beiträge ansehen →
+        </a>
+      </div>
+    </section>
+
+    <section class="border border-[var(--gv-rule)] bg-[var(--gv-surface)] p-6 flex flex-col justify-between space-y-5">
+      <div class="space-y-3">
+        <div class="font-cat text-xs uppercase tracking-wider text-[var(--gv-muted)]">
+          {forschung.length} Berichte &amp; Jahrhefte
+        </div>
+        <h2 class="font-book text-2xl font-semibold text-[var(--gv-ink)]">
+          Forschungsprojekte
+        </h2>
+        <p class="font-book text-sm text-[var(--gv-muted)] leading-relaxed">
+          Grössere Dokumentationen und Publikationen des Geschichtsvereins:
+        </p>
+        <ul class="list-disc pl-5 space-y-1 font-book text-sm text-[var(--gv-ink)]">
+          <li>50 Jahre Gemeinderat Adliswil (1974–2024)</li>
+          <li>Das Flüchtlingsauffanglager Adliswil (1942–1945)</li>
+          <li>60. Jahrheft Pro Sihltal (2010) &amp; Presseberichte (NZZ, Tages-Anzeiger, 24 Heures, Sihltaler)</li>
+          <li>Verzeichnis der Lager im Kanton Zürich 1933–1950</li>
+        </ul>
+      </div>
+      <div>
+        <a
+          href="/forschungsprojekte"
+          class="inline-block px-4 py-2 bg-[var(--gv-accent)] hover:bg-[var(--gv-accent-hover)] text-[#FAF8F4] font-ui text-xs font-medium uppercase tracking-wider rounded-sm transition-colors"
+        >
+          Zu den Forschungsprojekten →
+        </a>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

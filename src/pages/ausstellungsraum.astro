@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import GalleryGrid from '../components/GalleryGrid.astro';
+import KontaktFormular from '../components/KontaktFormular.astro';
+import siteContent from '../data/siteContent.json';
+
+const aus = siteContent.ausstellungsraum;
+const slotItems = aus.slots.map((s) => ({
+  ...s,
+  available: false,
+  src: null,
+}));
+---
+
+<BaseLayout title="Ausstellungsraum" description="Ausstellungsraum des Geschichtsvereins Adliswil an der Badstrasse 5.">
+  <header class="pb-4 mb-7 border-b border-[var(--gv-rule)]">
+    <div class="font-ui text-xs uppercase tracking-widest text-[var(--gv-accent)] font-semibold mb-1">
+      {aus.adresse}
+    </div>
+    <h1 class="font-book text-2xl sm:text-3xl font-semibold">
+      Ausstellungsraum Badstrasse 5
+    </h1>
+    <p class="font-book text-base text-[var(--gv-muted)] mt-2 max-w-2xl">
+      {aus.aktuell}
+    </p>
+  </header>
+
+  <div class="space-y-8">
+    <section class="p-5 border border-[var(--gv-rule)] bg-[var(--gv-surface)] gv-prose">
+      <p>{aus.beschreibung}</p>
+    </section>
+
+    <section class="space-y-4">
+      <div class="flex flex-wrap items-baseline justify-between gap-2 pb-2 border-b border-[var(--gv-rule)]">
+        <h2 class="font-book text-xl font-semibold">Eindrücke aus dem Ausstellungsraum</h2>
+        <span class="font-cat text-xs text-[var(--gv-muted)]">Raster vorbereitet · 0 von {slotItems.length} Bildern</span>
+      </div>
+      <GalleryGrid items={slotItems} columns="2" />
+    </section>
+
+    <KontaktFormular
+      heading="Kontakt für den Ausstellungsraum"
+      defaultSubject="Anfrage Ausstellungsraum Badstrasse 5"
+      showPhone={true}
+      formId="gv-ausstellungsraum-form"
+    />
+  </div>
+</BaseLayout>

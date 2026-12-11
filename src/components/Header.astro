@@ -1,0 +1,238 @@
+---
+import siteContent from '../data/siteContent.json';
+
+interface Props {
+  currentPath: string;
+}
+
+const { currentPath } = Astro.props;
+
+const norm = currentPath === '/' ? '/' : currentPath.replace(/\/+$/, '');
+
+const vereinPaths = ['/verein', '/aktuelles', '/mitgliedschaft', '/vorstand', '/protokolle', '/presse'];
+const projektePaths = ['/projekte', '/adliswiler-geschichten', '/forschungsprojekte'];
+const galeriePrefix = '/galerie';
+
+const isActive = (href: string) => norm === href;
+const isGroupActive = (prefixes: string[]) => prefixes.some((p) => norm === p || norm.startsWith(p + '/'));
+---
+
+<header class="bg-[var(--gv-bg)] border-b border-[var(--gv-rule)]">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-3">
+    <!-- Masthead mit feiner Doppellinie -->
+    <div class="flex flex-wrap items-center justify-between gap-4 pb-3.5 border-b-2 border-[var(--gv-accent)]">
+      <a href="/" class="flex items-center gap-3.5 group">
+        <img
+          src="/medien/logo.png"
+          alt="Logo Geschichtsverein Adliswil"
+          class="h-10 sm:h-11 w-auto object-contain"
+          width="190"
+          height="50"
+        />
+        <span class="sr-only">Geschichtsverein Adliswil</span>
+      </a>
+
+      <div class="flex items-center gap-4">
+        <span class="font-ui text-xs tracking-wider uppercase text-[var(--gv-muted)] hidden sm:inline">
+          {siteContent.tagline}
+        </span>
+        <button
+          id="mobile-menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+          class="md:hidden font-ui text-xs font-medium px-3 py-1.5 border border-[var(--gv-rule-strong)] bg-[var(--gv-surface)] text-[var(--gv-ink)] rounded-sm cursor-pointer"
+        >
+          Menü
+        </button>
+      </div>
+    </div>
+
+    <!-- Desktop Navigation -->
+    <nav aria-label="Hauptnavigation" class="hidden md:flex items-center gap-6 pt-3 font-ui text-[13.5px]">
+      <a
+        href="/"
+        class:list={[
+          'pb-1.5 border-b-2 transition-colors',
+          isActive('/')
+            ? 'border-[var(--gv-accent)] text-[var(--gv-accent)] font-semibold'
+            : 'border-transparent text-[var(--gv-muted)] hover:text-[var(--gv-ink)]',
+        ]}
+      >
+        Startseite
+      </a>
+
+      <!-- Dropdown: Verein -->
+      <div class="relative group">
+        <a
+          href="/verein"
+          class:list={[
+            'inline-flex items-center gap-1 pb-1.5 border-b-2 transition-colors',
+            isGroupActive(vereinPaths)
+              ? 'border-[var(--gv-accent)] text-[var(--gv-accent)] font-semibold'
+              : 'border-transparent text-[var(--gv-muted)] hover:text-[var(--gv-ink)]',
+          ]}
+        >
+          Verein
+          <svg class="w-3.5 h-3.5 opacity-65" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+          </svg>
+        </a>
+        <div class="invisible opacity-0 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 transition-opacity absolute left-0 top-full pt-1 z-30 w-56">
+          <div class="bg-[var(--gv-bg)] border border-[var(--gv-rule-strong)] py-1.5 shadow-sm">
+            <a href="/verein" class="block px-4 py-1.5 text-[13px] text-[var(--gv-ink)] hover:bg-[var(--gv-surface)] hover:text-[var(--gv-accent)]">Vereinsübersicht</a>
+            <a href="/aktuelles" class="block px-4 py-1.5 text-[13px] text-[var(--gv-ink)] hover:bg-[var(--gv-surface)] hover:text-[var(--gv-accent)]">Aktuelles</a>
+            <a href="/mitgliedschaft" class="block px-4 py-1.5 text-[13px] text-[var(--gv-ink)] hover:bg-[var(--gv-surface)] hover:text-[var(--gv-accent)]">Mitgliedschaft</a>
+            <a href="/vorstand" class="block px-4 py-1.5 text-[13px] text-[var(--gv-ink)] hover:bg-[var(--gv-surface)] hover:text-[var(--gv-accent)]">Vorstand &amp; Revisoren</a>
+            <a href="/protokolle" class="block px-4 py-1.5 text-[13px] text-[var(--gv-ink)] hover:bg-[var(--gv-surface)] hover:text-[var(--gv-accent)]">Protokolle (2006–2023)</a>
+            <a href="/presse" class="block px-4 py-1.5 text-[13px] text-[var(--gv-ink)] hover:bg-[var(--gv-surface)] hover:text-[var(--gv-accent)]">Presse &amp; Mitteilungen</a>
+            {siteContent.statutenPdf && (
+              <a href={siteContent.statutenPdf.url} target="_blank" rel="noopener" class="block px-4 py-1.5 text-[13px] text-[var(--gv-accent)] hover:bg-[var(--gv-surface)] border-t border-[var(--gv-rule)] mt-1 pt-2">
+                Statuten (PDF) ↗
+              </a>
+            )}
+          </div>
+        </div>
+      </div>
+
+      <!-- Dropdown: Projekte -->
+      <div class="relative group">
+        <a
+          href="/projekte"
+          class:list={[
+            'inline-flex items-center gap-1 pb-1.5 border-b-2 transition-colors',
+            isGroupActive(projektePaths)
+              ? 'border-[var(--gv-accent)] text-[var(--gv-accent)] font-semibold'
+              : 'border-transparent text-[var(--gv-muted)] hover:text-[var(--gv-ink)]',
+          ]}
+        >
+          Projekte
+          <svg class="w-3.5 h-3.5 opacity-65" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+          </svg>
+        </a>
+        <div class="invisible opacity-0 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 transition-opacity absolute left-0 top-full pt-1 z-30 w-56">
+          <div class="bg-[var(--gv-bg)] border border-[var(--gv-rule-strong)] py-1.5 shadow-sm">
+            <a href="/projekte" class="block px-4 py-1.5 text-[13px] text-[var(--gv-ink)] hover:bg-[var(--gv-surface)] hover:text-[var(--gv-accent)]">Projektübersicht</a>
+            <a href="/adliswiler-geschichten" class="block px-4 py-1.5 text-[13px] text-[var(--gv-ink)] hover:bg-[var(--gv-surface)] hover:text-[var(--gv-accent)]">Adliswiler Geschichten</a>
+            <a href="/forschungsprojekte" class="block px-4 py-1.5 text-[13px] text-[var(--gv-ink)] hover:bg-[var(--gv-surface)] hover:text-[var(--gv-accent)]">Forschungsprojekte</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dropdown: Galerie -->
+      <div class="relative group">
+        <a
+          href="/galerie"
+          class:list={[
+            'inline-flex items-center gap-1 pb-1.5 border-b-2 transition-colors',
+            norm === galeriePrefix || norm.startsWith(galeriePrefix + '/')
+              ? 'border-[var(--gv-accent)] text-[var(--gv-accent)] font-semibold'
+              : 'border-transparent text-[var(--gv-muted)] hover:text-[var(--gv-ink)]',
+          ]}
+        >
+          Galerie
+          <svg class="w-3.5 h-3.5 opacity-65" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+          </svg>
+        </a>
+        <div class="invisible opacity-0 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 transition-opacity absolute left-0 top-full pt-1 z-30 w-64">
+          <div class="bg-[var(--gv-bg)] border border-[var(--gv-rule-strong)] py-1.5 shadow-sm">
+            <a href="/galerie" class="block px-4 py-1.5 text-[13px] text-[var(--gv-ink)] hover:bg-[var(--gv-surface)] hover:text-[var(--gv-accent)]">Alle Rubriken</a>
+            <a href="/galerie/personen" class="block px-4 py-1.5 text-[13px] text-[var(--gv-ink)] hover:bg-[var(--gv-surface)] hover:text-[var(--gv-accent)]">Personen</a>
+            <a href="/galerie/gebaeude" class="block px-4 py-1.5 text-[13px] text-[var(--gv-ink)] hover:bg-[var(--gv-surface)] hover:text-[var(--gv-accent)]">Gebäude</a>
+            <a href="/galerie/50-jahre-parlament-adliswil" class="block px-4 py-1.5 text-[13px] text-[var(--gv-ink)] hover:bg-[var(--gv-surface)] hover:text-[var(--gv-accent)]">50 Jahre Parlament Adliswil</a>
+            <a href="/galerie/exkursionen-stadtrundgaenge" class="block px-4 py-1.5 text-[13px] text-[var(--gv-ink)] hover:bg-[var(--gv-surface)] hover:text-[var(--gv-accent)]">Exkursionen &amp; Stadtrundgänge</a>
+            <a href="/galerie/gebaeude-im-wandel-der-zeit" class="block px-4 py-1.5 text-[13px] text-[var(--gv-ink)] hover:bg-[var(--gv-surface)] hover:text-[var(--gv-accent)]">Gebäude im Wandel der Zeit</a>
+          </div>
+        </div>
+      </div>
+
+      <a
+        href="/ausstellungsraum"
+        class:list={[
+          'pb-1.5 border-b-2 transition-colors',
+          isActive('/ausstellungsraum')
+            ? 'border-[var(--gv-accent)] text-[var(--gv-accent)] font-semibold'
+            : 'border-transparent text-[var(--gv-muted)] hover:text-[var(--gv-ink)]',
+        ]}
+      >
+        Ausstellungsraum
+      </a>
+
+      <a
+        href="/links"
+        class:list={[
+          'pb-1.5 border-b-2 transition-colors',
+          isActive('/links')
+            ? 'border-[var(--gv-accent)] text-[var(--gv-accent)] font-semibold'
+            : 'border-transparent text-[var(--gv-muted)] hover:text-[var(--gv-ink)]',
+        ]}
+      >
+        Links
+      </a>
+
+      <a
+        href="/kontakt"
+        class:list={[
+          'pb-1.5 border-b-2 transition-colors',
+          isActive('/kontakt')
+            ? 'border-[var(--gv-accent)] text-[var(--gv-accent)] font-semibold'
+            : 'border-transparent text-[var(--gv-muted)] hover:text-[var(--gv-ink)]',
+        ]}
+      >
+        Kontakt
+      </a>
+    </nav>
+
+    <!-- Mobile Navigation -->
+    <nav id="mobile-nav" aria-label="Mobile Navigation" class="hidden md:hidden pt-3 pb-2 font-ui text-sm space-y-2 border-t border-[var(--gv-rule)] mt-3">
+      <a href="/" class="block py-1 text-[var(--gv-ink)] font-medium">Startseite</a>
+      <div class="border-t border-[var(--gv-rule)] pt-2">
+        <a href="/verein" class="block py-1 font-medium text-[var(--gv-accent)]">Verein</a>
+        <div class="pl-3 space-y-1 text-[13px] text-[var(--gv-muted)]">
+          <a href="/aktuelles" class="block py-0.5">Aktuelles</a>
+          <a href="/mitgliedschaft" class="block py-0.5">Mitgliedschaft</a>
+          <a href="/vorstand" class="block py-0.5">Vorstand &amp; Revisoren</a>
+          <a href="/protokolle" class="block py-0.5">Protokolle</a>
+          <a href="/presse" class="block py-0.5">Presse</a>
+        </div>
+      </div>
+      <div class="border-t border-[var(--gv-rule)] pt-2">
+        <a href="/projekte" class="block py-1 font-medium text-[var(--gv-accent)]">Projekte</a>
+        <div class="pl-3 space-y-1 text-[13px] text-[var(--gv-muted)]">
+          <a href="/adliswiler-geschichten" class="block py-0.5">Adliswiler Geschichten</a>
+          <a href="/forschungsprojekte" class="block py-0.5">Forschungsprojekte</a>
+        </div>
+      </div>
+      <div class="border-t border-[var(--gv-rule)] pt-2">
+        <a href="/galerie" class="block py-1 font-medium text-[var(--gv-accent)]">Galerie</a>
+        <div class="pl-3 space-y-1 text-[13px] text-[var(--gv-muted)]">
+          <a href="/galerie/personen" class="block py-0.5">Personen</a>
+          <a href="/galerie/gebaeude" class="block py-0.5">Gebäude</a>
+          <a href="/galerie/50-jahre-parlament-adliswil" class="block py-0.5">50 Jahre Parlament Adliswil</a>
+          <a href="/galerie/exkursionen-stadtrundgaenge" class="block py-0.5">Exkursionen &amp; Stadtrundgänge</a>
+          <a href="/galerie/gebaeude-im-wandel-der-zeit" class="block py-0.5">Gebäude im Wandel der Zeit</a>
+        </div>
+      </div>
+      <div class="border-t border-[var(--gv-rule)] pt-2 space-y-1">
+        <a href="/ausstellungsraum" class="block py-1 text-[var(--gv-ink)]">Ausstellungsraum</a>
+        <a href="/links" class="block py-1 text-[var(--gv-ink)]">Links</a>
+        <a href="/kontakt" class="block py-1 text-[var(--gv-ink)]">Kontakt</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const btn = document.getElementById('mobile-menu-toggle');
+  const nav = document.getElementById('mobile-nav');
+  if (btn && nav) {
+    btn.addEventListener('click', () => {
+      const isOpen = !nav.classList.contains('hidden');
+      nav.classList.toggle('hidden', isOpen);
+      btn.setAttribute('aria-expanded', String(!isOpen));
+      btn.textContent = isOpen ? 'Menü' : 'Schliessen';
+    });
+  }
+</script>

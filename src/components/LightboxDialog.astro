@@ -1,0 +1,44 @@
+<!-- Gemeinsames Lightbox-Dialogfenster für alle anklickbaren Bilder der Seite -->
+<dialog
+  id="gv-lightbox"
+  class="backdrop:bg-black/75 bg-[var(--gv-bg)] border border-[var(--gv-rule-strong)] p-0 max-w-4xl w-[94vw] m-auto rounded-sm shadow-xl"
+>
+  <div class="flex items-center justify-between px-4 py-2.5 border-b border-[var(--gv-rule)] bg-[var(--gv-surface)] font-ui text-xs">
+    <span id="gv-lightbox-caption" class="text-[var(--gv-ink)] font-medium truncate pr-4"></span>
+    <button
+      id="gv-lightbox-close"
+      type="button"
+      class="px-2.5 py-1 border border-[var(--gv-rule-strong)] bg-[var(--gv-bg)] text-[var(--gv-ink)] hover:text-[var(--gv-accent)] rounded-sm cursor-pointer shrink-0"
+    >
+      Schliessen ✕
+    </button>
+  </div>
+  <div class="p-3 sm:p-4 flex items-center justify-center bg-[var(--gv-bg)]">
+    <img id="gv-lightbox-img" src="" alt="" class="max-h-[76vh] w-auto object-contain" />
+  </div>
+</dialog>
+
+<script>
+  const dialog = document.getElementById('gv-lightbox') as HTMLDialogElement | null;
+  const imgEl = document.getElementById('gv-lightbox-img') as HTMLImageElement | null;
+  const capEl = document.getElementById('gv-lightbox-caption') as HTMLElement | null;
+  const closeBtn = document.getElementById('gv-lightbox-close');
+
+  if (dialog && imgEl && capEl) {
+    document.querySelectorAll<HTMLElement>('[data-lightbox-src]').forEach((trigger) => {
+      trigger.addEventListener('click', () => {
+        const src = trigger.dataset.lightboxSrc || '';
+        const caption = trigger.dataset.lightboxCaption || '';
+        imgEl.src = src;
+        imgEl.alt = caption;
+        capEl.textContent = caption;
+        dialog.showModal();
+      });
+    });
+
+    closeBtn?.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', (e) => {
+      if (e.target === dialog) dialog.close();
+    });
+  }
+</script>

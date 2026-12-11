@@ -1,0 +1,64 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PdfLink from '../components/PdfLink.astro';
+import presse from '../data/presse.json';
+---
+
+<BaseLayout title="Presse & Publikationen" description="Medienmitteilungen und Presseberichte über den Geschichtsverein Adliswil.">
+  <header class="pb-4 mb-7 border-b border-[var(--gv-rule)]">
+    <div class="font-ui text-xs text-[var(--gv-muted)] mb-1">
+      <a href="/verein" class="hover:text-[var(--gv-accent)] hover:underline">Verein</a> / <span class="text-[var(--gv-accent)] font-medium">Presse</span>
+    </div>
+    <h1 class="font-book text-2xl sm:text-3xl font-semibold">
+      Presse und Publikationen
+    </h1>
+  </header>
+
+  <div class="space-y-8">
+    <section class="space-y-3">
+      <h2 class="font-ui text-xs uppercase tracking-widest font-semibold text-[var(--gv-accent)] pb-2 border-b-2 border-[var(--gv-accent)]">
+        Medienmitteilungen des Geschichtsvereins
+      </h2>
+      <div class="divide-y divide-[var(--gv-rule)] border border-[var(--gv-rule)] bg-[var(--gv-surface)]">
+        {presse.medienmitteilungen.map((m) => (
+          <div class="px-4 py-3 flex flex-wrap items-baseline gap-x-4 gap-y-1">
+            <span class="font-cat text-xs text-[var(--gv-muted)] shrink-0 w-32">{m.date}</span>
+            <span class="font-book text-base">{m.title}</span>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="space-y-4">
+      <h2 class="font-book text-xl font-semibold">
+        Welche Zeitungen berichten über Ereignisse in Adliswil?
+      </h2>
+      <p class="font-book text-base text-[var(--gv-muted)] leading-relaxed">
+        {presse.zeitungenIntro}
+      </p>
+
+      <div class="space-y-6 pt-2">
+        {presse.gruppen.map((grp) => (
+          <div class="space-y-2.5">
+            <h3 class="font-ui text-xs uppercase tracking-wider font-semibold text-[var(--gv-ink)] pb-1.5 border-b border-[var(--gv-rule)]">
+              Berichte in «{grp.medium}»
+            </h3>
+            <div class="divide-y divide-[var(--gv-rule)] border-b border-[var(--gv-rule)]">
+              {grp.entries.map((entry) => (
+                <div class="py-2.5 flex flex-wrap items-center justify-between gap-3">
+                  <div class="flex flex-wrap sm:flex-nowrap items-baseline gap-x-4 gap-y-1 min-w-0">
+                    <span class="font-cat text-xs text-[var(--gv-muted)] shrink-0 w-36">{entry.date}</span>
+                    <span class="font-book text-base">{entry.title}</span>
+                  </div>
+                  {'pdf' in entry && entry.pdf && (
+                    <PdfLink url={entry.pdf.url} label="Bericht im Browser lesen" sizeFormatted={entry.pdf.sizeFormatted} />
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  </div>
+</BaseLayout>

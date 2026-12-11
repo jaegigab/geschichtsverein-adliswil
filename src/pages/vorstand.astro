@@ -1,0 +1,86 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ImageSlot from '../components/ImageSlot.astro';
+import LightboxDialog from '../components/LightboxDialog.astro';
+import siteContent from '../data/siteContent.json';
+
+const v = siteContent.vorstand;
+---
+
+<BaseLayout title="Vorstand & Revisoren" description="Vorstand, Rechnungsrevisoren und Ehrenmitglied des Geschichtsvereins Adliswil.">
+  <header class="pb-4 mb-7 border-b border-[var(--gv-rule)]">
+    <div class="font-ui text-xs text-[var(--gv-muted)] mb-1">
+      <a href="/verein" class="hover:text-[var(--gv-accent)] hover:underline">Verein</a> / <span class="text-[var(--gv-accent)] font-medium">Vorstand &amp; Revisoren</span>
+    </div>
+    <h1 class="font-book text-2xl sm:text-3xl font-semibold">
+      Vorstand &amp; Rechnungsrevisoren
+    </h1>
+    <p class="font-ui text-xs text-[var(--gv-muted)] mt-1.5">
+      {v.wahlHinweis}
+    </p>
+  </header>
+
+  <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+    <div class="md:col-span-7 space-y-6">
+      <section class="border border-[var(--gv-rule)] bg-[var(--gv-bg)] divide-y divide-[var(--gv-rule)]">
+        <div class="px-4 py-3 bg-[var(--gv-surface)] flex flex-wrap items-baseline justify-between gap-2">
+          <span class="font-ui text-xs uppercase tracking-wider font-semibold text-[var(--gv-accent)]">{v.praesident.role}</span>
+          <span class="font-book text-base font-semibold">{v.praesident.name}</span>
+        </div>
+        {v.mitglieder.map((m) => (
+          <div class="px-4 py-3 flex flex-wrap items-baseline justify-between gap-2">
+            <span class="font-ui text-xs text-[var(--gv-muted)]">{m.role}</span>
+            <span class="font-book text-base">{m.name}</span>
+          </div>
+        ))}
+      </section>
+
+      <section class="border border-[var(--gv-rule)] bg-[var(--gv-bg)]">
+        <div class="px-4 py-2.5 bg-[var(--gv-surface)] border-b border-[var(--gv-rule)] font-ui text-xs uppercase tracking-wider font-semibold text-[var(--gv-ink)]">
+          Rechnungsrevisoren
+        </div>
+        <div class="px-4 py-3 divide-y divide-[var(--gv-rule)] font-book text-base">
+          {v.revisoren.map((r) => (
+            <div class="py-1.5">{r}</div>
+          ))}
+        </div>
+      </section>
+
+      <section class="border border-[var(--gv-rule)] bg-[var(--gv-surface)] p-5">
+        <div class="font-ui text-xs uppercase tracking-wider font-semibold text-[var(--gv-accent)] mb-3">
+          Ehrenmitglied
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
+          <div class="sm:col-span-4">
+            <ImageSlot
+              src={v.ehrenmitglied.image.src}
+              available={v.ehrenmitglied.image.available}
+              filename={v.ehrenmitglied.image.filename}
+              caption={v.ehrenmitglied.name}
+              aspect="3 / 4"
+            />
+          </div>
+          <div class="sm:col-span-8 space-y-1">
+            <h2 class="font-book text-xl font-semibold">{v.ehrenmitglied.name}</h2>
+            <p class="font-ui text-xs text-[var(--gv-muted)]">{v.ehrenmitglied.role}</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <aside class="md:col-span-5 space-y-4">
+      <ImageSlot
+        src={v.gruppenbild.src}
+        available={v.gruppenbild.available}
+        filename={v.gruppenbild.filename}
+        caption="Gruppenaufnahme des Vorstands"
+        aspect="4 / 3"
+      />
+      <p class="font-ui text-xs text-[var(--gv-muted)]">
+        <a href="/verein" class="text-[var(--gv-accent)] hover:underline">← Zurück zur Vereinsübersicht</a>
+      </p>
+    </aside>
+  </div>
+
+  <LightboxDialog />
+</BaseLayout>

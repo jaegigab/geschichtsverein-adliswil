@@ -1,0 +1,191 @@
+---
+interface Props {
+  heading?: string;
+  defaultSubject?: string;
+  showPhone?: boolean;
+  formId?: string;
+}
+
+const {
+  heading = 'Kontaktformular',
+  defaultSubject = 'Anfrage über geschichtsverein.ch',
+  showPhone = true,
+  formId = 'gv-kontakt-form',
+} = Astro.props;
+
+const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
+---
+
+<section class="border border-[var(--gv-rule)] bg-[var(--gv-surface)] p-5 sm:p-6">
+  <h2 class="font-book text-xl font-semibold pb-2.5 mb-4 border-b-2 border-[var(--gv-accent)]">
+    {heading}
+  </h2>
+
+  <form id={formId} class="gv-contact-form space-y-4 font-ui text-sm" novalidate>
+    <input type="hidden" name="betreff" value={defaultSubject} />
+    <!-- Honeypot gegen automatisierte Bots -->
+    <div class="hidden" aria-hidden="true">
+      <label for={`${formId}-website`}>Website</label>
+      <input id={`${formId}-website`} type="text" name="website" tabindex="-1" autocomplete="off" />
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div>
+        <label for={`${formId}-name`} class="block text-xs font-medium uppercase tracking-wider text-[var(--gv-muted)] mb-1">
+          Name *
+        </label>
+        <input
+          id={`${formId}-name`}
+          name="name"
+          type="text"
+          required
+          maxlength="160"
+          placeholder="Vorname Nachname"
+          class="w-full px-3 py-2 bg-[var(--gv-bg)] border border-[var(--gv-rule-strong)] text-[var(--gv-ink)] rounded-sm"
+        />
+      </div>
+
+      <div>
+        <label for={`${formId}-email`} class="block text-xs font-medium uppercase tracking-wider text-[var(--gv-muted)] mb-1">
+          E-Mail-Adresse *
+        </label>
+        <input
+          id={`${formId}-email`}
+          name="email"
+          type="email"
+          required
+          maxlength="200"
+          placeholder="name@beispiel.ch"
+          class="w-full px-3 py-2 bg-[var(--gv-bg)] border border-[var(--gv-rule-strong)] text-[var(--gv-ink)] rounded-sm"
+        />
+      </div>
+    </div>
+
+    {showPhone && (
+      <div>
+        <label for={`${formId}-telefon`} class="block text-xs font-medium uppercase tracking-wider text-[var(--gv-muted)] mb-1">
+          Telefon (optional)
+        </label>
+        <input
+          id={`${formId}-telefon`}
+          name="telefon"
+          type="tel"
+          maxlength="60"
+          placeholder="044 000 00 00"
+          class="w-full px-3 py-2 bg-[var(--gv-bg)] border border-[var(--gv-rule-strong)] text-[var(--gv-ink)] rounded-sm"
+        />
+      </div>
+    )}
+
+    <div>
+      <label for={`${formId}-nachricht`} class="block text-xs font-medium uppercase tracking-wider text-[var(--gv-muted)] mb-1">
+        Nachricht *
+      </label>
+      <textarea
+        id={`${formId}-nachricht`}
+        name="nachricht"
+        rows="5"
+        required
+        maxlength="4000"
+        placeholder="Ihre Mitteilung oder Frage an den Geschichtsverein Adliswil…"
+        class="w-full px-3 py-2 bg-[var(--gv-bg)] border border-[var(--gv-rule-strong)] text-[var(--gv-ink)] rounded-sm"
+      ></textarea>
+    </div>
+
+    {turnstileSiteKey && (
+      <div class="cf-turnstile" data-sitekey={turnstileSiteKey}></div>
+    )}
+
+    <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+      <button
+        type="submit"
+        class="px-5 py-2.5 bg-[var(--gv-accent)] hover:bg-[var(--gv-accent-hover)] text-[#FAF8F4] font-medium text-xs uppercase tracking-wider rounded-sm transition-colors cursor-pointer disabled:opacity-60"
+      >
+        Nachricht senden
+      </button>
+      <span class="text-xs text-[var(--gv-muted)]">
+        * Pflichtfelder · Direktkontakt: <a href="mailto:info@geschichtsverein.ch" class="text-[var(--gv-accent)] hover:underline">info@geschichtsverein.ch</a>
+      </span>
+    </div>
+
+    <div class="gv-form-status hidden p-3.5 border text-sm rounded-sm" role="status" aria-live="polite"></div>
+  </form>
+</section>
+
+{turnstileSiteKey && (
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+)}
+
+<script>
+  document.querySelectorAll('.gv-contact-form').forEach((form) => {
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const formEl = e.currentTarget as HTMLFormElement;
+      const statusEl = formEl.querySelector('.gv-form-status') as HTMLElement;
+      const submitBtn = formEl.querySelector('button[type="submit"]') as HTMLButtonElement;
+
+      const data = new FormData(formEl);
+      const payload = {
+        name: String(data.get('name') || '').trim(),
+        email: String(data.get('email') || '').trim(),
+        telefon: String(data.get('telefon') || '').trim(),
+        betreff: String(data.get('betreff') || '').trim(),
+        nachricht: String(data.get('nachricht') || '').trim(),
+        website: String(data.get('website') || '').trim(),
+        turnstileToken: String(data.get('cf-turnstile-response') || '').trim(),
+      };
+
+      if (!payload.name || !payload.email || payload.nachricht.length < 5) {
+        statusEl.className = 'gv-form-status p-3.5 border border-[var(--gv-accent)] bg-[var(--gv-accent-soft)] text-[var(--gv-accent)] text-xs rounded-sm';
+        statusEl.textContent = 'Bitte füllen Sie Name, gültige E-Mail-Adresse und eine Nachricht (mind. 5 Zeichen) aus.';
+        statusEl.classList.remove('hidden');
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Wird gesendet…';
+
+      try {
+        const res = await fetch('/api/kontakt', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        const result = (await res.json()) as {
+          ok?: boolean;
+          error?: string;
+          delivery?: string;
+          mailto?: string;
+        };
+
+        if (!res.ok || !result.ok) {
+          throw new Error(result.error || 'Versand fehlgeschlagen.');
+        }
+
+        statusEl.className = 'gv-form-status p-3.5 border border-[#2A4A3E]/40 bg-[#E8F0EC] text-[#1E362D] text-xs rounded-sm space-y-2';
+        if (result.delivery === 'fallback' && result.mailto) {
+          statusEl.innerHTML = '';
+          const msg = document.createElement('p');
+          msg.textContent = 'Ihre Eingabe wurde geprüft. Da auf diesem Server noch kein automatischer E-Mail-Schlüssel hinterlegt ist, können Sie die Nachricht jetzt direkt mit Ihrem E-Mail-Programm absenden:';
+          const link = document.createElement('a');
+          link.href = result.mailto;
+          link.className = 'inline-block font-semibold underline text-[#1E362D]';
+          link.textContent = 'Im E-Mail-Programm öffnen →';
+          statusEl.appendChild(msg);
+          statusEl.appendChild(link);
+        } else {
+          statusEl.textContent = 'Vielen Dank! Ihre Nachricht wurde erfolgreich an den Geschichtsverein Adliswil übermittelt.';
+          formEl.reset();
+        }
+        statusEl.classList.remove('hidden');
+      } catch (err) {
+        statusEl.className = 'gv-form-status p-3.5 border border-[var(--gv-accent)] bg-[var(--gv-accent-soft)] text-[var(--gv-accent)] text-xs rounded-sm';
+        statusEl.textContent = err instanceof Error ? err.message : 'Es ist ein Fehler aufgetreten. Bitte schreiben Sie direkt an info@geschichtsverein.ch.';
+        statusEl.classList.remove('hidden');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Nachricht senden';
+      }
+    });
+  });
+</script>

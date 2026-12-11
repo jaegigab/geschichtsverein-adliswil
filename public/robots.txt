@@ -1,0 +1,3 @@
+# Vorläufig deaktiviert bis zum offiziellen Go-Live
+User-agent: *
+Disallow: /

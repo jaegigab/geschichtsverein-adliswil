@@ -1,0 +1,208 @@
+{
+  "siteName": "Geschichtsverein Adliswil",
+  "tagline": "Verein für Ortsgeschichte · Gegründet 2006",
+  "email": "info@geschichtsverein.ch",
+  "statutenPdf": {
+    "filename": "11855885-statuten-9bf31-f9bd192d.pdf",
+    "url": "/dokumente/11855885-statuten-9bf31-f9bd192d.pdf",
+    "bytes": 65042,
+    "sizeFormatted": "64 KB"
+  },
+  "home": {
+    "updated": "06.04.2025",
+    "intro": [
+      "Am 26. Mai und 7. Juli 2006 trafen sich einige geschichtsinteressierte Bewohner Adliswils im Haus Brugg und beschlossen einen Verein zu gründen, der sich mit der Geschichte der Stadt Adliswil befasst. Gemeinsam entwickelte man Statuten, die durch die Teilnehmer der Gründungsversammlung am 30. August 2006 beraten und mit kleinen Änderungen gutgeheissen wurden.",
+      "Zweck des Vereins ist die Erforschung der Adliswiler Geschichte im Kontext der Region und die fachgerechte Konservierung und Aufbewahrung von Objekten aus Industrie, Handwerk, Gewerbe, von Vereinen und Privaten. Diese Tätigkeiten werden den Mitgliedern sowie der interessierten Öffentlichkeit in Form von Vorträgen, Publikationen und Ausstellungen zugänglich gemacht. Ausserdem organisiert der Verein regelmässig Besichtigungen und Exkursionen zu historischen Themen.",
+      "Der Verein strebt eine enge Zusammenarbeit mit der Stadt Adliswil sowie mit weiteren geschichtsinteressierten bzw. kulturell ausgerichteten Gruppierungen an."
+    ],
+    "aktuelles": [
+      {
+        "date": "03 / 2025",
+        "title": "Ausstellungsraum ab 29. März: «Wo der Verkehr rollte»",
+        "text": "Ausstellung an der Badstrasse 5 – im Januar 2025 vorübergehend geschlossen, Wiedereröffnung ab 29. März mit dem Thema «Wo der Verkehr rollte».",
+        "link": {
+          "label": "Zum Ausstellungsraum",
+          "href": "/ausstellungsraum"
+        }
+      },
+      {
+        "date": "11 / 2024",
+        "title": "Kunz und sein Wasserrechtsstreit in Adliswil",
+        "text": "Vortrag / Veranstaltung rund um den «Spinnerkönig» Heinrich Kunz und den historischen Wasserrechtsstreit.",
+        "pdf": {
+          "filename": "Einladung_Kunz.pdf",
+          "url": "/dokumente/Einladung_Kunz.pdf",
+          "bytes": 165962,
+          "sizeFormatted": "162 KB"
+        }
+      }
+    ]
+  },
+  "aktuellesArchiv": [
+    {
+      "date": "Juni 2023",
+      "title": "Einladung zu einer Führung durch das Alterthümer-Magazin in Zürich-Selnau am 3. Juni 2023",
+      "paragraphs": [
+        "Das Alterthümer-Magazin im Selnau beherbergt seit 2009 eine eindrückliche Sammlung von Kuriositäten aus den Beständen des Bauteillagers der Kantonalen und der Städtischen Denkmalpflegen Zürich. Der Fundus reicht von Möbelstücken über Bodenbeläge, Tapeten, Lampen, Kacheln und WC-Schüsseln bis hin zu Fenster- und Türbeschlägen. Diese Artefakte sind dazu bestimmt, eines Tages wieder in Schutzobjekte eingebaut zu werden.",
+        "Zweck der Ausstellung an der Sihlamtsstrasse 4 in Zürich-Selnau (wenige Minuten von der SZU-Bahnstation Selnau entfernt) ist es, das Zürcher Kulturerbe sichtbar zu erhalten. Programm: 13:15 Uhr Abfahrt Adliswil Bahnhof, 14:00–15:30 Uhr Führung, 16:15 Uhr Apéro im Restaurant «Zur Au», Soodstrasse 9."
+      ]
+    },
+    {
+      "date": "Januar 2023",
+      "title": "Neujahrswünsche & Eröffnung des Ausstellungsraums an der Badstrasse 5",
+      "paragraphs": [
+        "Seit Ende 2022 verfügt der Geschichtsverein über einen Ausstellungsraum an der Badstrasse 5 in Adliswil, welcher uns von der Stadt Adliswil kostenfrei zur Verfügung gestellt wird.",
+        "Geplante Aktivitäten 2023: Generalversammlung am 16. März 2023 (mit Vorstellung des Stadtarchivs Adliswil durch Stadtarchivar Daniel Demin), Besuch des Alterthümer-Magazins am 3. Juni 2023 und historischer Stadtrundgang am 9. September 2023."
+      ],
+      "image": {
+        "filename": "12067706-OrtsMuseum-6512b.w1024.png",
+        "src": null,
+        "available": false
+      }
+    }
+  ],
+  "mitgliedschaft": {
+    "wer": [
+      "Jede Person, die sich für die Geschichte der Stadt Adliswil interessiert, ist als Mitglied im Geschichtsverein Adliswil willkommen.",
+      "Jeder kann das Seinige beitragen, zum Beispiel:"
+    ],
+    "beitraegePunkte": [
+      "Durch Erzählen seiner Jugenderinnerungen: Wie hat sich das Stadtbild im 20. Jahrhundert verändert?",
+      "Durch zur Verfügung Stellen von Ansichtskarten und Fotografien von Alt-Adliswil für Dokumentationszwecke.",
+      "Durch sein Fachwissen auf den verschiedensten Gebieten."
+    ],
+    "beitraege": [
+      {
+        "kategorie": "Einzelperson",
+        "betrag": "CHF 30.– / Jahr"
+      },
+      {
+        "kategorie": "Familien (alle Personen im gleichen Haushalt)",
+        "betrag": "CHF 50.– / Jahr"
+      },
+      {
+        "kategorie": "Kollektivmitglied",
+        "betrag": "CHF 100.– / Jahr"
+      }
+    ],
+    "steuerbefreiung": "Das kantonale Steueramt hat dem Geschichtsverein Adliswil als einer gemeinnützigen Institution Steuerbefreiung gewährt. Damit sind Spenden an den Geschichtsverein steuerlich abzugsberechtigt."
+  },
+  "vorstand": {
+    "wahlHinweis": "Wahl an der Generalversammlung vom 23. November 2021",
+    "praesident": {
+      "name": "Dr. Wolfgang Liedtke",
+      "role": "Präsident"
+    },
+    "mitglieder": [
+      {
+        "name": "Ueli Welti",
+        "role": "Vize-Präsident"
+      },
+      {
+        "name": "Andrea Riedo",
+        "role": "Quästorin"
+      },
+      {
+        "name": "Ursula Altwegg",
+        "role": "Mitgliederverwaltung und Organisation"
+      },
+      {
+        "name": "Manuel Büdenbender",
+        "role": "Medienverantwortlicher"
+      },
+      {
+        "name": "Dr. Wolfgang Liedtke",
+        "role": "Fachlicher Leiter"
+      },
+      {
+        "name": "Hans Hasler",
+        "role": "Beisitzer"
+      }
+    ],
+    "ehrenmitglied": {
+      "name": "Heinz Binder (1944–2015)",
+      "role": "Präsident 2010–2015",
+      "image": {
+        "filename": "11855984-pixbind-e4da3.jpg",
+        "src": "/medien/projekte/11855984-pixbind-e4da3.jpg",
+        "available": true
+      }
+    },
+    "revisoren": [
+      "Burkhard Rast",
+      "Mario Senn"
+    ],
+    "gruppenbild": {
+      "filename": "12053306-C3RA8912_klein-9bf31.w1024.jpg",
+      "src": null,
+      "available": false
+    }
+  },
+  "ausstellungsraum": {
+    "adresse": "Badstrasse 5, 8134 Adliswil",
+    "aktuell": "Ausstellung ab 29. März 2025: «Wo der Verkehr rollte» (Stand Januar 2025 vorübergehend geschlossen gewesen).",
+    "beschreibung": "Der Ausstellungsraum an der Badstrasse 5 wird dem Geschichtsverein Adliswil von der Stadt Adliswil zur Verfügung gestellt. Für die ursprünglich geplante Online-Vorschau («coming soon») war bereits ein Kontaktformular eingerichtet – Anfragen zu Führungen, Öffnungszeiten oder Exponaten nehmen wir gerne direkt entgegen.",
+    "slots": [
+      {
+        "code": "AUS01",
+        "filename": "ausstellungsraum-01.jpg",
+        "caption": "Aussenansicht Ausstellungsraum Badstrasse 5 (Bild noch nicht archiviert)"
+      },
+      {
+        "code": "AUS02",
+        "filename": "ausstellungsraum-02.jpg",
+        "caption": "Ausstellungsbereich «Wo der Verkehr rollte» (Bild noch nicht archiviert)"
+      },
+      {
+        "code": "AUS03",
+        "filename": "ausstellungsraum-03.jpg",
+        "caption": "Historische Exponate und Dokumente (Bild noch nicht archiviert)"
+      },
+      {
+        "code": "AUS04",
+        "filename": "ausstellungsraum-04.jpg",
+        "caption": "Einblick in die Sammlung (Bild noch nicht archiviert)"
+      }
+    ]
+  },
+  "links": {
+    "stadtIntro": "Die Stadt Adliswil unterstützt den Geschichtsverein im Rahmen ihrer Massnahmen zugunsten der Adliswiler Vereine in vielfältiger Form. Darüber hinaus haben die Stadt Adliswil und der Geschichtsverein Adliswil 2012 eine Leistungsvereinbarung zwecks Digitalisierung des Fotoarchivs abgeschlossen.",
+    "partnerIntro": "Der Geschichtsverein hat mit drei thematisch ähnlich ausgerichteten Vereinen eine gegenseitige Gratis-Mitgliedschaft vereinbart und pflegt den fachlichen Austausch:",
+    "items": [
+      {
+        "name": "Stadt Adliswil",
+        "description": "Homepage der Stadt Adliswil mit Informationen über Politik, Behörden, Schule, Gewerbe und andere Dienstleistungen.",
+        "url": "https://www.adliswil.ch/",
+        "group": "stadt"
+      },
+      {
+        "name": "Pro Sihltal",
+        "description": "Vereinigung zur Pflege der Heimatkunde im Sihltal (u. a. Herausgeber der Jahrhefte Pro Sihltal).",
+        "url": "https://www.prosihltal.ch/",
+        "group": "partner"
+      },
+      {
+        "name": "Geschichtsverein Langnau am Albis",
+        "description": "Nachbarverein für Ortsgeschichte in Langnau am Albis.",
+        "url": "https://www.langnauamalbis.ch/vereinsliste/25337",
+        "group": "partner"
+      },
+      {
+        "name": "Erich Huber – Windstill",
+        "description": "Kultur- und Dokumentationsprojekt von Erich Huber.",
+        "url": "https://www.huberworld.ch/",
+        "group": "partner"
+      }
+    ]
+  },
+  "kontakt": {
+    "ansprechperson": "Dr. Wolfgang Liedtke (Präsident)",
+    "strasse": "Feldblumenstr. 131",
+    "ort": "8134 Adliswil",
+    "telefon": "044 709 14 31",
+    "email": "wolfgangliedtke@bluewin.ch",
+    "vereinsEmail": "info@geschichtsverein.ch",
+    "bank": "Bank Thalwil, CH-8801 Thalwil",
+    "iban": "CH66 0873 3001 1282 3919 3"
+  }
+}

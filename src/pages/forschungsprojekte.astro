@@ -1,0 +1,67 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PdfLink from '../components/PdfLink.astro';
+import ImageSlot from '../components/ImageSlot.astro';
+import LightboxDialog from '../components/LightboxDialog.astro';
+import forschung from '../data/forschung.json';
+---
+
+<BaseLayout title="Forschungsprojekte" description="Forschungsprojekte und Publikationen des Geschichtsvereins Adliswil (50 Jahre Gemeinderat, Flüchtlingsauffanglager 1942–1945).">
+  <header class="pb-4 mb-7 border-b border-[var(--gv-rule)]">
+    <div class="font-ui text-xs text-[var(--gv-muted)] mb-1">
+      <a href="/projekte" class="hover:text-[var(--gv-accent)] hover:underline">Projekte</a> / <span class="text-[var(--gv-accent)] font-medium">Forschungsprojekte</span>
+    </div>
+    <div class="flex flex-wrap items-end justify-between gap-3">
+      <h1 class="font-book text-2xl sm:text-3xl font-semibold">
+        Forschungsprojekte und Publikationen
+      </h1>
+      <span class="font-cat text-xs px-2.5 py-1 border border-[var(--gv-rule)] bg-[var(--gv-surface)] text-[var(--gv-muted)]">
+        {forschung.length} Einträge
+      </span>
+    </div>
+  </header>
+
+  <div class="space-y-6">
+    {forschung.map((item, idx) => (
+      <article id={item.id} class="border border-[var(--gv-rule)] bg-[var(--gv-bg)] p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 pb-2.5 border-b border-[var(--gv-rule)]">
+          <h2 class="font-book text-xl font-semibold">{item.title}</h2>
+          <span class="font-cat text-xs text-[var(--gv-muted)]">FP-{String(idx + 1).padStart(2, '0')}</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-start">
+          {item.images && item.images.length > 0 && (
+            <div class="md:col-span-4 space-y-3">
+              {item.images.slice(0, 1).map((img) => (
+                <ImageSlot
+                  src={img.src}
+                  available={img.available}
+                  filename={img.filename}
+                  aspect="4 / 3"
+                />
+              ))}
+            </div>
+          )}
+
+          <div class:list={[item.images && item.images.length > 0 ? 'md:col-span-8' : 'md:col-span-12', 'space-y-4']}>
+            <div class="gv-prose text-[15.5px]">
+              {item.paragraphs.map((p) => (
+                <p>{p}</p>
+              ))}
+            </div>
+
+            {item.pdfs && item.pdfs.length > 0 && (
+              <div class="flex flex-wrap gap-2 pt-1">
+                {item.pdfs.map((pdf) => (
+                  <PdfLink url={pdf.url} label={pdf.label} sizeFormatted={pdf.sizeFormatted} />
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+      </article>
+    ))}
+  </div>
+
+  <LightboxDialog />
+</BaseLayout>

@@ -1,0 +1,958 @@
+{
+  "updated": "07.05.2023",
+  "categories": [
+    {
+      "slug": "personen",
+      "title": "Personen",
+      "description": "Historische Porträts, Vereins-, Sport- und Dorfturnier-Aufnahmen aus Adliswil.",
+      "items": [
+        {
+          "code": "P01",
+          "filename": "11856821-P01-6512b.w1024.png",
+          "caption": "Mädchenmannschaft am Dorfturnier, 1986",
+          "width": 4629,
+          "height": 3162,
+          "available": true,
+          "src": "/medien/galerie/11856821-P01-6512b.w1024.png"
+        },
+        {
+          "code": "P02",
+          "filename": "11856824-P02-c20ad.w1024.png",
+          "caption": "Knabenmannschaft am Dorfturnier, L985",
+          "width": 4645,
+          "height": 3162,
+          "available": true,
+          "src": "/medien/galerie/11856824-P02-c20ad.w1024.png"
+        },
+        {
+          "code": "P03",
+          "filename": "11856827-P03-d3d94.w1024.png",
+          "caption": "1. Mannschaft FCA, 1981",
+          "width": 4645,
+          "height": 3157,
+          "available": true,
+          "src": "/medien/galerie/11856827-P03-d3d94.w1024.png"
+        },
+        {
+          "code": "P04",
+          "filename": "11856830-P04-e4da3.w1024.png",
+          "caption": "Fans beim Spiel FCA : Urdorf, Sportplatz im Tal, 1985",
+          "width": 4645,
+          "height": 3168,
+          "available": true,
+          "src": "/medien/galerie/11856830-P04-e4da3.w1024.png"
+        },
+        {
+          "code": "P05",
+          "filename": "11856833-P05-d3d94.w1024.png",
+          "caption": "Mannschaft mit Sportreportern SRF und Vorstand FCA am Dorfturnier, 1983",
+          "width": 4629,
+          "height": 3157,
+          "available": true,
+          "src": "/medien/galerie/11856833-P05-d3d94.w1024.png"
+        },
+        {
+          "code": "P06",
+          "filename": "11856836-P06-9bf31.w1024.png",
+          "caption": "Politiker-Mannschaft am Dorfturnier, 1987",
+          "width": 4645,
+          "height": 3162,
+          "available": true,
+          "src": "/medien/galerie/11856836-P06-9bf31.w1024.png"
+        },
+        {
+          "code": "P07",
+          "filename": "11856839-P07-d3d94.w1024.png",
+          "caption": "Siegerehrung,,Dä schnällscht Sihlfisch\", Schwimmbad im Tal, 1981",
+          "width": 4645,
+          "height": 3162,
+          "available": true,
+          "src": "/medien/galerie/11856839-P07-d3d94.w1024.png"
+        },
+        {
+          "code": "P08",
+          "filename": "11856842-P08-c51ce.w1024.png",
+          "caption": "Siegerehrung,,Dä schnällscht Sihlfisch\", Schwimmbad im Tal, 1985",
+          "width": 4645,
+          "height": 3162,
+          "available": false,
+          "src": null
+        },
+        {
+          "code": "P09",
+          "filename": "11856845-P09-c9f0f.w1024.png",
+          "caption": "Unihockey-Mannschaft, 1987",
+          "width": 4645,
+          "height": 3173,
+          "available": true,
+          "src": "/medien/galerie/11856845-P09-c9f0f.w1024.png"
+        },
+        {
+          "code": "P10",
+          "filename": "11856848-P10-aab32.w1024.png",
+          "caption": "Veranstaltung Rollsport CIub Adliswil auf dem Bruggeplatz, 1987",
+          "width": 4645,
+          "height": 3157,
+          "available": true,
+          "src": "/medien/galerie/11856848-P10-aab32.w1024.png"
+        },
+        {
+          "code": "P11",
+          "filename": "11856851-P11-45c48.w1024.png",
+          "caption": "Velo Grand-Prix mit Start auf der Wacht, 1982",
+          "width": 4624,
+          "height": 3162,
+          "available": true,
+          "src": "/medien/galerie/11856851-P11-45c48.w1024.png"
+        },
+        {
+          "code": "P12",
+          "filename": "11856854-P12-d3d94.w1024.png",
+          "caption": "Eröffnung Pitsch Fitness-Center von Peter Müller mit Stadträtin Christa Arnet, 1982",
+          "width": 4645,
+          "height": 3157,
+          "available": true,
+          "src": "/medien/galerie/11856854-P12-d3d94.w1024.png"
+        },
+        {
+          "code": "P13",
+          "filename": "11856857-P13-e4da3.w1024.png",
+          "caption": "Open Air auf der Wacht, 1981",
+          "width": 4624,
+          "height": 3162,
+          "available": true,
+          "src": "/medien/galerie/11856857-P13-e4da3.w1024.png"
+        },
+        {
+          "code": "P14",
+          "filename": "11856860-P14-9bf31.w1024.png",
+          "caption": "Jugendhaus Grundstei, 1. Adliswiler Aktionswoche, Mai 1984",
+          "width": 4645,
+          "height": 3157,
+          "available": true,
+          "src": "/medien/galerie/11856860-P14-9bf31.w1024.png"
+        },
+        {
+          "code": "P15",
+          "filename": "11856863-P15-8f14e.w1024.png",
+          "caption": "Jugendliche auf dem Bruggeplatz, 1988",
+          "width": 4624,
+          "height": 2944,
+          "available": false,
+          "src": null
+        },
+        {
+          "code": "P16",
+          "filename": "11856866-P16-c20ad.w1024.png",
+          "caption": "Adliswiler Chilbi, 1982",
+          "width": 4624,
+          "height": 3157,
+          "available": false,
+          "src": null
+        },
+        {
+          "code": "P17",
+          "filename": "11856869-P17-aab32.w1024.png",
+          "caption": "Veloprüfung im Kopfholz, 1987",
+          "width": 4645,
+          "height": 3162,
+          "available": true,
+          "src": "/medien/galerie/11856869-P17-aab32.w1024.png"
+        },
+        {
+          "code": "P18",
+          "filename": "11856872-P18-e4da3.w1024.png",
+          "caption": "Veloprüfung im Kopfholz, 1988",
+          "width": 4624,
+          "height": 3162,
+          "available": false,
+          "src": null
+        },
+        {
+          "code": "P19",
+          "filename": "11856875-P19-c51ce.w1024.png",
+          "caption": "Exkursion in die Adliswiler Naturschutzgebiete der Klasse von Theo Hug mit Herbert Schoch, 1986",
+          "width": 4624,
+          "height": 3157,
+          "available": false,
+          "src": null
+        },
+        {
+          "code": "P20",
+          "filename": "11856878-P20-45c48.w1024.png",
+          "caption": "Lehrerschaft Schulhaus Werd, 1988",
+          "width": 4624,
+          "height": 3162,
+          "available": true,
+          "src": "/medien/galerie/11856878-P20-45c48.w1024.png"
+        },
+        {
+          "code": "P21",
+          "filename": "11856881-P21-d3d94.w1024.png",
+          "caption": "Sitzung des Grossen Gemeinderats im Sunne-Saal, 1985",
+          "width": 4645,
+          "height": 3157,
+          "available": false,
+          "src": null
+        },
+        {
+          "code": "P22",
+          "filename": "11856884-P22-e4da3.w1024.png",
+          "caption": "Ansprache von Stadtpräsident Klaus Froesch (1927-2018) bei der Einweihung des renovierten Sunne-Saals, 1987",
+          "width": 4645,
+          "height": 3157,
+          "available": false,
+          "src": null
+        },
+        {
+          "code": "P23",
+          "filename": "11856887-P23-d3d94.w1024.png",
+          "caption": "Wahlkampf mit Stadtratskandidat Thomas Heiniger FDP, 1986",
+          "width": 4624,
+          "height": 3162,
+          "available": false,
+          "src": null
+        },
+        {
+          "code": "P24",
+          "filename": "11856890-P24-45c48.w1024.png",
+          "caption": "Wahlkampf der Gruppe Kunterbunt, 1986 (1 Sitzgewinn Reto Bossard)",
+          "width": 4624,
+          "height": 3168,
+          "available": true,
+          "src": "/medien/galerie/11856890-P24-45c48.w1024.png"
+        },
+        {
+          "code": "P25",
+          "filename": "11856893-P25-6512b.w1024.png",
+          "caption": "Veranstaltung mit Nationalrat Adolf Ogi SVP im Sunne-Saal, mit Stadtrat Henry Hug, 1983",
+          "width": 4645,
+          "height": 3173,
+          "available": false,
+          "src": null
+        },
+        {
+          "code": "P26",
+          "filename": "11856896-P26-c51ce.w1024.png",
+          "caption": "Erstmalige EDV-Erfassung der Ergebnisse im Wahlbüro, 1986",
+          "width": 4645,
+          "height": 3157,
+          "available": false,
+          "src": null
+        },
+        {
+          "code": "P27",
+          "filename": "11856899-P27-e4da3.w1024.png",
+          "caption": "Ersatzneubau Tüfisteg im Sood, 1984",
+          "width": 4645,
+          "height": 3162,
+          "available": false,
+          "src": null
+        },
+        {
+          "code": "P28",
+          "filename": "11856902-P28-c51ce.w1024.png",
+          "caption": "Feuerwehrfest auf dem Stadthausareal, 1985",
+          "width": 4624,
+          "height": 3157,
+          "available": false,
+          "src": null
+        },
+        {
+          "code": "P29",
+          "filename": "11856905-P29-6512b.w1024.png",
+          "caption": "Verkehrsunfall an der Kilchbergstrasse, 1983",
+          "width": 4645,
+          "height": 3168,
+          "available": false,
+          "src": null
+        },
+        {
+          "code": "P30",
+          "filename": "11856908-P30-45c48.w1024.png",
+          "caption": "Modeschau im Cafd Jeannette, 1983",
+          "width": 4624,
+          "height": 3162,
+          "available": false,
+          "src": null
+        },
+        {
+          "code": "P31",
+          "filename": "11856911-P31-9bf31.w1024.png",
+          "caption": "Briefmarkenbörse im Sunne-Saal mit Eugen Bachofen, 1983",
+          "width": 4624,
+          "height": 3157,
+          "available": false,
+          "src": null
+        },
+        {
+          "code": "P32",
+          "filename": "11856914-P32-9bf31.w1024.png",
+          "caption": "Letzte Tour von Milchführer Werner Kammermann, Buttenau, in der Alterssiedlung im Tal, 1982",
+          "width": 4624,
+          "height": 3157,
+          "available": false,
+          "src": null
+        },
+        {
+          "code": "P33",
+          "filename": "11856917-P33-e4da3.w1024.png",
+          "caption": "Büchereinräumen in der Ortsbibliothek in der Liegenschaft Albisstrasse 3, 1984",
+          "width": 4645,
+          "height": 3162,
+          "available": false,
+          "src": null
+        },
+        {
+          "code": "P34",
+          "filename": "11856920-P34-aab32.w1024.png",
+          "caption": "Kurs in der Freizeitanlage Werd, 1983",
+          "width": 4624,
+          "height": 3162,
+          "available": false,
+          "src": null
+        },
+        {
+          "code": "P35",
+          "filename": "11856923-P35-8f14e.w1024.png",
+          "caption": "Videothek an der Zürichstrasse, 1985",
+          "width": 4645,
+          "height": 3157,
+          "available": false,
+          "src": null
+        },
+        {
+          "code": "P36",
+          "filename": "11856926-P36-16790.w1024.png",
+          "caption": "Ökumenischer Gottesdienst auf der Wacht mit Pfarrer Hans-Rudolf Rüfenacht und Vikar Josef Kohler, 1985",
+          "width": 4624,
+          "height": 3162,
+          "available": false,
+          "src": null
+        },
+        {
+          "code": "P37",
+          "filename": "11856929-P37-8f14e.w1024.png",
+          "caption": "1. August-Feier auf der Wacht mit Alphornbläsern, 1982",
+          "width": 4624,
+          "height": 3168,
+          "available": false,
+          "src": null
+        },
+        {
+          "code": "P38",
+          "filename": "11856932-P38-8f14e.w1024.png",
+          "caption": "Jodlerstubete im Sunne-Saal, 1987",
+          "width": 4624,
+          "height": 3157,
+          "available": false,
+          "src": null
+        },
+        {
+          "code": "P39",
+          "filename": "11856935-P39-9bf31.w1024.png",
+          "caption": "Empfang der Schützen nach dem Eidgenössischen Schützfest 1985 in Chur mit dem Jugendspiel Adliswil, 1985",
+          "width": 4624,
+          "height": 3168,
+          "available": false,
+          "src": null
+        },
+        {
+          "code": "P40",
+          "filename": "11856938-P40-c9f0f.w1024.png",
+          "caption": "Konzert von John Brack {1950-2006) bei der Einweihung des Bahnhofs Adliswil, 1985",
+          "width": 4640,
+          "height": 3162,
+          "available": false,
+          "src": null
+        },
+        {
+          "code": "P41",
+          "filename": "11856941-P41-8f14e.w1024.png",
+          "caption": "Nella Martinetti und Christian Tischhauser beim Jubiläum 150 Jahre Männerchor Frohsinn, 1986",
+          "width": 4645,
+          "height": 3162,
+          "available": false,
+          "src": null
+        },
+        {
+          "code": "P42",
+          "filename": "11856944-P42-aab32.w1024.png",
+          "caption": "Musikschule Calogero Mindeci, 1987",
+          "width": 4645,
+          "height": 3157,
+          "available": false,
+          "src": null
+        },
+        {
+          "code": "P43",
+          "filename": "11856947-P43-8f14e.w1024.png",
+          "caption": "Jubiläum 100 Jahre Samariterverein, 1983",
+          "width": 4645,
+          "height": 3162,
+          "available": false,
+          "src": null
+        },
+        {
+          "code": "P44",
+          "filename": "11856950-P44-aab32.w1024.png",
+          "caption": "Veranstaltung der Kulturkommission auf dem Werkplatz von Piero Tedoldi (1945-2015) im Grüt,1985",
+          "width": 4645,
+          "height": 3157,
+          "available": false,
+          "src": null
+        },
+        {
+          "code": "P45",
+          "filename": "11856953-P45-45c48.w1024.png",
+          "caption": "Ausstellung von Hans Zollinger (1921-2012) in der Ortsbibliothek Adliswil, 1984",
+          "width": 4629,
+          "height": 3173,
+          "available": false,
+          "src": null
+        },
+        {
+          "code": "P46",
+          "filename": "11856956-P46-d3d94.w1024.png",
+          "caption": "Aufführung,,De Brütigam vo miner Frau\", Dramatischer Verein Adliswil, 1986",
+          "width": 4629,
+          "height": 3162,
+          "available": false,
+          "src": null
+        },
+        {
+          "code": "P47",
+          "filename": "11856959-P47-c51ce.w1024.png",
+          "caption": "Aufführung,,E tolli Familie\", Dramatischer Verein Adliswil, 1988",
+          "width": 4645,
+          "height": 3162,
+          "available": false,
+          "src": null
+        },
+        {
+          "code": "P48",
+          "filename": "11856962-P48-e4da3.w1024.png",
+          "caption": "Einweihung Brunnen von Piero Tedoldi in Oberleimbach Erwin Freytag, Präsident Quartierverein Oberleimbach und Stadtpräsident Paul Gysel (1914-1995), 1981",
+          "width": 4645,
+          "height": 3157,
+          "available": false,
+          "src": null
+        },
+        {
+          "code": "P49",
+          "filename": "11856965-P49-c51ce.w1024.png",
+          "caption": "Rütistrassenfest, 1985",
+          "width": 4618,
+          "height": 2965,
+          "available": false,
+          "src": null
+        },
+        {
+          "code": "P50",
+          "filename": "11856968-P50-8f14e.w1024.png",
+          "caption": "Kinderfasnacht, 1983",
+          "width": 4645,
+          "height": 3157,
+          "available": false,
+          "src": null
+        },
+        {
+          "code": "P51",
+          "filename": "11856971-P51-d3d94.w1024.png",
+          "caption": "Schäfer Fredi Morl 1987",
+          "width": 4624,
+          "height": 2864,
+          "available": false,
+          "src": null
+        },
+        {
+          "code": "P52",
+          "filename": "11856974-P52-6512b.w1024.png",
+          "caption": "Neueröffnung der Filiale des Konsumvereins an der Albisstrasse, 1984",
+          "width": 4624,
+          "height": 3162,
+          "available": false,
+          "src": null
+        },
+        {
+          "code": "P53",
+          "filename": "11856977-P53-8f14e.w1024.png",
+          "caption": "",
+          "width": 4597,
+          "height": 3162,
+          "available": false,
+          "src": null
+        }
+      ]
+    },
+    {
+      "slug": "gebaeude",
+      "title": "Gebäude",
+      "description": "Ortsansichten, Strassenzüge, Brücken und markante Bauten in Adliswil.",
+      "items": [
+        {
+          "code": "Ü02",
+          "filename": "12009086-Ü02-45c48.w1024.jpg",
+          "caption": "Übersicht Adliswil",
+          "width": 1024,
+          "height": 1025,
+          "available": false,
+          "src": null
+        },
+        {
+          "code": "Ü01",
+          "filename": "12009089-Ü01-8f14e.w1024.jpg",
+          "caption": "Übersicht Adliswil",
+          "width": 1024,
+          "height": 1000,
+          "available": false,
+          "src": null
+        },
+        {
+          "code": "G01",
+          "filename": "12008150-G01-d3d94.w640.jpg",
+          "caption": "01 Verkehrssituation Bruggeplatz",
+          "width": 640,
+          "height": 426,
+          "available": false,
+          "src": null
+        },
+        {
+          "code": "G02",
+          "filename": "12008060-G02-9bf31.w640.jpg",
+          "caption": "02 ehem. Konsumverein MSA, Albisstrasse",
+          "width": 4616,
+          "height": 4744,
+          "available": false,
+          "src": null
+        },
+        {
+          "code": "G03",
+          "filename": "12009008-G03-d3d94.w1024.jpg",
+          "caption": "03 Restaurant Sunne, Albisstrasse",
+          "width": 1024,
+          "height": 687,
+          "available": false,
+          "src": null
+        },
+        {
+          "code": "G04",
+          "filename": "12009011-G04-45c48.w640.jpg",
+          "caption": "04 Migros-Filiale, Albisstrasse",
+          "width": 640,
+          "height": 430,
+          "available": false,
+          "src": null
+        },
+        {
+          "code": "G05",
+          "filename": "12008069-G05-c51ce.w640.jpg",
+          "caption": "05 Alt-Liegenschaften / Restaurant Alte Post, Albisstrasse",
+          "width": 4584,
+          "height": 4736,
+          "available": false,
+          "src": null
+        },
+        {
+          "code": "G06",
+          "filename": "12009014-G06-9bf31.w1024.jpg",
+          "caption": "06 Alt-Liegenschaft (heute 86b6-Haus), Albisstrasse",
+          "width": 1024,
+          "height": 683,
+          "available": false,
+          "src": null
+        },
+        {
+          "code": "G07",
+          "filename": "12008075-G07-c51ce.w640.jpg",
+          "caption": "07 Alte Mühle, Albisstrasse / Mühlebrücke",
+          "width": 4616,
+          "height": 4736,
+          "available": false,
+          "src": null
+        },
+        {
+          "code": "G08",
+          "filename": "12008078-G08-9bf31.w1024.jpg",
+          "caption": "08 Altes Kirchgemeindehaus, Kirchstrasse",
+          "width": 4584,
+          "height": 4744,
+          "available": false,
+          "src": null
+        },
+        {
+          "code": "G09",
+          "filename": "12009017-G09-c51ce.w1024.jpg",
+          "caption": "09 Alt-Liegenschaft, Kronenstrasse",
+          "width": 1024,
+          "height": 687,
+          "available": false,
+          "src": null
+        },
+        {
+          "code": "G10",
+          "filename": "12009020-G10-d3d94.w640.jpg",
+          "caption": "10 Molkerei,Kronenstrasse",
+          "width": 640,
+          "height": 427,
+          "available": false,
+          "src": null
+        },
+        {
+          "code": "G11",
+          "filename": "12008087-G11-e4da3.w640.jpg",
+          "caption": "11 Geschäftsliegenschaft, Kilchbergstrasse",
+          "width": 4688,
+          "height": 4744,
+          "available": false,
+          "src": null
+        },
+        {
+          "code": "G12",
+          "filename": "12009023-G12-c20ad.w1024.jpg",
+          "caption": "L2 Turnhalle Schulhaus Kronenwiese (heute Kulturschachtle)",
+          "width": 1024,
+          "height": 681,
+          "available": false,
+          "src": null
+        },
+        {
+          "code": "G13",
+          "filename": "12008093-G13-e4da3.w640.jpg",
+          "caption": "13 Spital, Badstrasse",
+          "width": 4616,
+          "height": 4744,
+          "available": false,
+          "src": null
+        },
+        {
+          "code": "G14",
+          "filename": "12008096-G14-16790.w640.jpg",
+          "caption": "L4 Wohnhäuser Tiefackerstrasse / Zürichstrasse",
+          "width": 4624,
+          "height": 4736,
+          "available": false,
+          "src": null
+        },
+        {
+          "code": "G15",
+          "filename": "12008099-G15-d3d94.w640.jpg",
+          "caption": "15 Jolie Ville (heute lBlS), Zürichstrasse",
+          "width": 4616,
+          "height": 4744,
+          "available": false,
+          "src": null
+        },
+        {
+          "code": "G16",
+          "filename": "12009026-G16-c20ad.w1024.jpg",
+          "caption": "16 Abbruch Sporthalle, Tüfi",
+          "width": 1024,
+          "height": 682,
+          "available": false,
+          "src": null
+        },
+        {
+          "code": "G17",
+          "filename": "12009029-G17-e4da3.w1024.jpg",
+          "caption": "17 Hinterhof Krebsbachweg",
+          "width": 1024,
+          "height": 684,
+          "available": false,
+          "src": null
+        },
+        {
+          "code": "G18",
+          "filename": "12009032-G18-c51ce.w1024.jpg",
+          "caption": "18 Stadtverwaltung, Zürichstrasse",
+          "width": 1024,
+          "height": 684,
+          "available": false,
+          "src": null
+        },
+        {
+          "code": "G19",
+          "filename": "12008111-G19-e4da3.w1024.jpg",
+          "caption": "19 Feuerwehrdepot, Zürichstrasse",
+          "width": 4584,
+          "height": 4744,
+          "available": false,
+          "src": null
+        },
+        {
+          "code": "G20",
+          "filename": "12009035-G20-c20ad.w1024.jpg",
+          "caption": "20 Restaurant Frohsinn, Zürichstrasse",
+          "width": 1024,
+          "height": 689,
+          "available": false,
+          "src": null
+        },
+        {
+          "code": "G21",
+          "filename": "12009038-G21-8f14e.w1024.jpg",
+          "caption": "21, Ciseri, Bahnhofbrücke",
+          "width": 1024,
+          "height": 674,
+          "available": false,
+          "src": null
+        },
+        {
+          "code": "G22",
+          "filename": "12008120-G22-c9f0f.w1024.jpg",
+          "caption": "22 Post-Filiale zwischen Bahngeleisen und Bruggeplatz",
+          "width": 4616,
+          "height": 4736,
+          "available": false,
+          "src": null
+        },
+        {
+          "code": "G23",
+          "filename": "12009041-G23-e4da3.w640.jpg",
+          "caption": "23 Dampfloki, Schulhaus Werd",
+          "width": 640,
+          "height": 425,
+          "available": false,
+          "src": null
+        },
+        {
+          "code": "G24",
+          "filename": "12009044-G24-c51ce.w1024.jpg",
+          "caption": "24 Bauernhaus Urs Schmitz, Soodstrasse",
+          "width": 1024,
+          "height": 673,
+          "available": false,
+          "src": null
+        },
+        {
+          "code": "G25",
+          "filename": "12009047-G25-d3d94.w1024.jpg",
+          "caption": "25 Velo Moto Frick, Sood",
+          "width": 1024,
+          "height": 674,
+          "available": false,
+          "src": null
+        },
+        {
+          "code": "G26",
+          "filename": "12008132-G26-16790.w1024.jpg",
+          "caption": "26 Sood mit Passarelle",
+          "width": 4584,
+          "height": 4744,
+          "available": false,
+          "src": null
+        },
+        {
+          "code": "G27",
+          "filename": "12009050-G27-45c48.w640.jpg",
+          "caption": "27 SAPT, Sood",
+          "width": 640,
+          "height": 426,
+          "available": false,
+          "src": null
+        },
+        {
+          "code": "G28",
+          "filename": "12009053-G28-c51ce.w1024.jpg",
+          "caption": "28 Abbruch SAPT, Sood",
+          "width": 1024,
+          "height": 683,
+          "available": false,
+          "src": null
+        },
+        {
+          "code": "GP29",
+          "filename": "12009056-GP29-45c48.w1024.jpg",
+          "caption": "",
+          "width": 1024,
+          "height": 684,
+          "available": false,
+          "src": null
+        }
+      ]
+    },
+    {
+      "slug": "50-jahre-parlament-adliswil",
+      "title": "50 Jahre Parlament Adliswil",
+      "description": "Bilddokumentation zum 50-Jahr-Jubiläum des Grossen Gemeinderats Adliswil (1974–2024).",
+      "items": [
+        {
+          "code": "PARL01",
+          "filename": "parl-01.jpg",
+          "caption": "Fotografie aus dieser Rubrik (noch nicht im Archiv vorhanden)",
+          "width": 4,
+          "height": 3,
+          "available": false,
+          "src": null
+        },
+        {
+          "code": "PARL02",
+          "filename": "parl-02.jpg",
+          "caption": "Fotografie aus dieser Rubrik (noch nicht im Archiv vorhanden)",
+          "width": 4,
+          "height": 3,
+          "available": false,
+          "src": null
+        },
+        {
+          "code": "PARL03",
+          "filename": "parl-03.jpg",
+          "caption": "Fotografie aus dieser Rubrik (noch nicht im Archiv vorhanden)",
+          "width": 4,
+          "height": 3,
+          "available": false,
+          "src": null
+        },
+        {
+          "code": "PARL04",
+          "filename": "parl-04.jpg",
+          "caption": "Fotografie aus dieser Rubrik (noch nicht im Archiv vorhanden)",
+          "width": 4,
+          "height": 3,
+          "available": false,
+          "src": null
+        },
+        {
+          "code": "PARL05",
+          "filename": "parl-05.jpg",
+          "caption": "Fotografie aus dieser Rubrik (noch nicht im Archiv vorhanden)",
+          "width": 4,
+          "height": 3,
+          "available": false,
+          "src": null
+        },
+        {
+          "code": "PARL06",
+          "filename": "parl-06.jpg",
+          "caption": "Fotografie aus dieser Rubrik (noch nicht im Archiv vorhanden)",
+          "width": 4,
+          "height": 3,
+          "available": false,
+          "src": null
+        }
+      ]
+    },
+    {
+      "slug": "exkursionen-stadtrundgaenge",
+      "title": "Exkursionen & Stadtrundgänge",
+      "description": "Impressionen von historischen Stadtrundgängen und Vereins-Exkursionen.",
+      "items": [
+        {
+          "code": "EXK01",
+          "filename": "exk-01.jpg",
+          "caption": "Fotografie aus dieser Rubrik (noch nicht im Archiv vorhanden)",
+          "width": 4,
+          "height": 3,
+          "available": false,
+          "src": null
+        },
+        {
+          "code": "EXK02",
+          "filename": "exk-02.jpg",
+          "caption": "Fotografie aus dieser Rubrik (noch nicht im Archiv vorhanden)",
+          "width": 4,
+          "height": 3,
+          "available": false,
+          "src": null
+        },
+        {
+          "code": "EXK03",
+          "filename": "exk-03.jpg",
+          "caption": "Fotografie aus dieser Rubrik (noch nicht im Archiv vorhanden)",
+          "width": 4,
+          "height": 3,
+          "available": false,
+          "src": null
+        },
+        {
+          "code": "EXK04",
+          "filename": "exk-04.jpg",
+          "caption": "Fotografie aus dieser Rubrik (noch nicht im Archiv vorhanden)",
+          "width": 4,
+          "height": 3,
+          "available": false,
+          "src": null
+        },
+        {
+          "code": "EXK05",
+          "filename": "exk-05.jpg",
+          "caption": "Fotografie aus dieser Rubrik (noch nicht im Archiv vorhanden)",
+          "width": 4,
+          "height": 3,
+          "available": false,
+          "src": null
+        },
+        {
+          "code": "EXK06",
+          "filename": "exk-06.jpg",
+          "caption": "Fotografie aus dieser Rubrik (noch nicht im Archiv vorhanden)",
+          "width": 4,
+          "height": 3,
+          "available": false,
+          "src": null
+        }
+      ]
+    },
+    {
+      "slug": "gebaeude-im-wandel-der-zeit",
+      "title": "Gebäude im Wandel der Zeit",
+      "description": "Historische und heutige Ansichten Adliswiler Gebäude im Vergleich.",
+      "items": [
+        {
+          "code": "WANDEL01",
+          "filename": "wandel-01.jpg",
+          "caption": "Fotografie aus dieser Rubrik (noch nicht im Archiv vorhanden)",
+          "width": 4,
+          "height": 3,
+          "available": false,
+          "src": null
+        },
+        {
+          "code": "WANDEL02",
+          "filename": "wandel-02.jpg",
+          "caption": "Fotografie aus dieser Rubrik (noch nicht im Archiv vorhanden)",
+          "width": 4,
+          "height": 3,
+          "available": false,
+          "src": null
+        },
+        {
+          "code": "WANDEL03",
+          "filename": "wandel-03.jpg",
+          "caption": "Fotografie aus dieser Rubrik (noch nicht im Archiv vorhanden)",
+          "width": 4,
+          "height": 3,
+          "available": false,
+          "src": null
+        },
+        {
+          "code": "WANDEL04",
+          "filename": "wandel-04.jpg",
+          "caption": "Fotografie aus dieser Rubrik (noch nicht im Archiv vorhanden)",
+          "width": 4,
+          "height": 3,
+          "available": false,
+          "src": null
+        },
+        {
+          "code": "WANDEL05",
+          "filename": "wandel-05.jpg",
+          "caption": "Fotografie aus dieser Rubrik (noch nicht im Archiv vorhanden)",
+          "width": 4,
+          "height": 3,
+          "available": false,
+          "src": null
+        },
+        {
+          "code": "WANDEL06",
+          "filename": "wandel-06.jpg",
+          "caption": "Fotografie aus dieser Rubrik (noch nicht im Archiv vorhanden)",
+          "width": 4,
+          "height": 3,
+          "available": false,
+          "src": null
+        }
+      ]
+    }
+  ]
+}

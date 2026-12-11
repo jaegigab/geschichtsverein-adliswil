@@ -1,0 +1,79 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PdfLink from '../components/PdfLink.astro';
+import siteContent from '../data/siteContent.json';
+
+const bereiche = [
+  {
+    title: 'Aktuelles',
+    href: '/aktuelles',
+    desc: 'Hinweise zu Ausstellungen, Vorträgen, Generalversammlungen und Vereinsaktivitäten.',
+  },
+  {
+    title: 'Mitgliedschaft',
+    href: '/mitgliedschaft',
+    desc: 'Informationen zu Beitritt, Jahresbeiträgen (Einzel-, Familien- und Kollektivmitglieder) sowie Steuerbefreiung.',
+  },
+  {
+    title: 'Vorstand & Revisoren',
+    href: '/vorstand',
+    desc: 'Zusammensetzung des Vorstands und der Rechnungsrevisoren (Wahl an der GV vom 23. November 2021) sowie Ehrenmitglied Heinz Binder.',
+  },
+  {
+    title: 'Protokolle der Generalversammlungen',
+    href: '/protokolle',
+    desc: 'Öffentliches Archiv der GV-Protokolle mit Tätigkeitsberichten von 2006 bis 2023.',
+  },
+  {
+    title: 'Presse & Publikationen',
+    href: '/presse',
+    desc: 'Medienmitteilungen des Vereins sowie Berichte in Sihltaler, Tages-Anzeiger Regional und Zürichsee-Zeitung.',
+  },
+];
+---
+
+<BaseLayout title="Verein" description="Vereinsaktivitäten, Vorstand, Mitgliedschaft, Statuten und Protokolle des Geschichtsvereins Adliswil.">
+  <header class="pb-4 mb-7 border-b border-[var(--gv-rule)]">
+    <div class="font-ui text-xs uppercase tracking-widest text-[var(--gv-accent)] font-semibold mb-1">
+      Verein
+    </div>
+    <h1 class="font-book text-2xl sm:text-3xl font-semibold">
+      Vereinsaktivitäten &amp; Organisation
+    </h1>
+    <p class="font-book text-base text-[var(--gv-muted)] mt-2 max-w-2xl">
+      Folgende Informationen rund um den Geschichtsverein Adliswil sind direkt zugänglich:
+    </p>
+  </header>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+    {bereiche.map((b) => (
+      <a
+        href={b.href}
+        class="group block p-5 border border-[var(--gv-rule)] bg-[var(--gv-bg)] hover:border-[var(--gv-accent)] transition-colors"
+      >
+        <h2 class="font-book text-lg font-semibold group-hover:text-[var(--gv-accent)] transition-colors">
+          {b.title} →
+        </h2>
+        <p class="font-ui text-xs text-[var(--gv-muted)] mt-1.5 leading-relaxed">
+          {b.desc}
+        </p>
+      </a>
+    ))}
+  </div>
+
+  {siteContent.statutenPdf && (
+    <section class="p-5 border border-[var(--gv-rule)] bg-[var(--gv-surface)] flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <h2 class="font-book text-lg font-semibold">Statuten des Geschichtsvereins Adliswil</h2>
+        <p class="font-ui text-xs text-[var(--gv-muted)] mt-0.5">
+          Revidierte Fassung vom 24. Juni 2008
+        </p>
+      </div>
+      <PdfLink
+        url={siteContent.statutenPdf.url}
+        label="Statuten herunterladen"
+        sizeFormatted={siteContent.statutenPdf.sizeFormatted}
+      />
+    </section>
+  )}
+</BaseLayout>
