@@ -1,10 +1,11 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import galerie from '../data/galerie.json';
+import { getAllGalerien } from '../lib/content';
 
-const totalImages = galerie.categories.reduce((acc, c) => acc + c.items.length, 0);
-const totalAvailable = galerie.categories.reduce(
-  (acc, c) => acc + c.items.filter((i) => i.available).length,
+const categories = await getAllGalerien();
+const totalImages = categories.reduce((acc, c) => acc + c.data.bilder.length, 0);
+const totalAvailable = categories.reduce(
+  (acc, c) => acc + c.data.bilder.filter((i) => Boolean(i.bild)).length,
   0,
 );
 ---
@@ -12,7 +13,7 @@ const totalAvailable = galerie.categories.reduce(
 <BaseLayout title="Galerie" description="Historische Fotogalerien des Geschichtsvereins Adliswil: Personen, Gebäude, Parlament, Exkursionen.">
   <header class="pb-4 mb-7 border-b border-[var(--gv-rule)]">
     <div class="font-ui text-xs uppercase tracking-widest text-[var(--gv-accent)] font-semibold mb-1">
-      Bildarchiv · Stand {galerie.updated}
+      Bildarchiv · Stand 07.05.2023
     </div>
     <div class="flex flex-wrap items-end justify-between gap-3">
       <h1 class="font-book text-2xl sm:text-3xl font-semibold">
@@ -28,19 +29,20 @@ const totalAvailable = galerie.categories.reduce(
   </header>
 
   <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-    {galerie.categories.map((cat) => {
-      const avail = cat.items.filter((i) => i.available).length;
-      const preview = cat.items.find((i) => i.available && i.src);
+    {categories.map((entry) => {
+      const cat = entry.data;
+      const avail = cat.bilder.filter((i) => Boolean(i.bild)).length;
+      const preview = cat.bilder.find((i) => Boolean(i.bild));
       return (
         <a
-          href={`/galerie/${cat.slug}`}
+          href={`/galerie/${entry.id}`}
           class="group border border-[var(--gv-rule)] bg-[var(--gv-bg)] hover:border-[var(--gv-accent)] transition-colors flex flex-col overflow-hidden"
         >
           <div class="aspect-[16/9] bg-[var(--gv-surface)] border-b border-[var(--gv-rule)] overflow-hidden flex items-center justify-center">
-            {preview ? (
+            {preview?.bild ? (
               <img
-                src={preview.src}
-                alt={preview.caption}
+                src={preview.bild}
+                alt={preview.bildUnterschrift || cat.titel}
                 class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
               />
             ) : (
@@ -49,7 +51,7 @@ const totalAvailable = galerie.categories.reduce(
                   Raster vorbereitet · Bild fehlt
                 </div>
                 <div class="font-cat text-xs text-[var(--gv-muted)] mt-1">
-                  {cat.items.length} Bildplätze vorgesehen
+                  {cat.bilder.length} Bildplätze vorgesehen
                 </div>
               </div>
             )}
@@ -57,13 +59,13 @@ const totalAvailable = galerie.categories.reduce(
           <div class="p-5 flex-1 flex flex-col justify-between space-y-2">
             <div>
               <div class="font-cat text-xs text-[var(--gv-muted)] mb-1">
-                {avail} von {cat.items.length} Bildern vorhanden
+                {avail} von {cat.bilder.length} Bildern vorhanden
               </div>
               <h2 class="font-book text-xl font-semibold group-hover:text-[var(--gv-accent)] transition-colors">
-                {cat.title} →
+                {cat.titel} →
               </h2>
               <p class="font-ui text-xs text-[var(--gv-muted)] mt-1.5 leading-relaxed">
-                {cat.description}
+                {cat.beschreibung}
               </p>
             </div>
           </div>

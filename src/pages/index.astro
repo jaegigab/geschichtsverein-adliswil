@@ -1,13 +1,19 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PdfLink from '../components/PdfLink.astro';
-import siteContent from '../data/siteContent.json';
-import geschichten from '../data/geschichten.json';
-import forschung from '../data/forschung.json';
+import { getStartseite, getAllAktuelles, getAllGeschichten, getAllForschung } from '../lib/content';
+
+const [startseite, aktuellesAll, geschichten, forschung] = await Promise.all([
+  getStartseite(),
+  getAllAktuelles(),
+  getAllGeschichten(),
+  getAllForschung(),
+]);
+
+const aktuelleMeldungen = aktuellesAll.filter((a) => !a.data.archiviert);
 ---
 
-<BaseLayout title="Startseite" description="Geschichtsverein Adliswil – Erforschung der Adliswiler Geschichte und Bewahrung historischer Dokumente und Objekte.">
-  <!-- Ruhiger historischer Auftakt mit Bannerbild -->
+<BaseLayout title="Startseite" description="Geschichtsverein Adliswil – Erforschung, Konservierung und Vermittlung der Ortsgeschichte von Adliswil und Umgebung.">
   <section class="border border-[var(--gv-rule)] bg-[var(--gv-surface)] mb-8 overflow-hidden">
     <div class="grid grid-cols-1 md:grid-cols-12 items-stretch">
       <div class="md:col-span-7 p-6 sm:p-8 flex flex-col justify-center space-y-3">
@@ -18,7 +24,7 @@ import forschung from '../data/forschung.json';
           Die Geschichte der Stadt Adliswil erforschen, bewahren und vermitteln.
         </h1>
         <p class="font-ui text-xs text-[var(--gv-muted)]">
-          Letzter Stand der Website: {siteContent.home.updated} · Öffentliches Publikations- und Vereinsarchiv
+          Letzter Stand der Website: {startseite.standDatum} · Öffentliches Publikations- und Vereinsarchiv
         </p>
       </div>
       <div class="md:col-span-5 min-h-[200px] border-t md:border-t-0 md:border-l border-[var(--gv-rule)] overflow-hidden">
@@ -33,19 +39,17 @@ import forschung from '../data/forschung.json';
     </div>
   </section>
 
-  <!-- 2-Spalten-Editorial: Vereinszweck & Aktuelles -->
   <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
     <article class="md:col-span-8 space-y-6">
       <div class="space-y-4 gv-prose">
         <h2 class="font-book text-xl sm:text-2xl font-semibold pb-2 border-b border-[var(--gv-rule)]">
           Über den Geschichtsverein Adliswil
         </h2>
-        {siteContent.home.intro.map((para) => (
+        {startseite.einleitung.map((para) => (
           <p>{para}</p>
         ))}
       </div>
 
-      <!-- Verweis-Kacheln zu den Kernbereichen -->
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
         <a
           href="/adliswiler-geschichten"
@@ -109,32 +113,34 @@ import forschung from '../data/forschung.json';
       </div>
     </article>
 
-    <!-- Nebenspalte: Aktuelles & Statuten -->
     <aside class="md:col-span-4 border border-[var(--gv-rule)] bg-[var(--gv-surface)] p-5 space-y-5">
       <div>
         <h2 class="font-ui text-xs uppercase tracking-widest font-semibold text-[var(--gv-accent)] pb-2 border-b-2 border-[var(--gv-accent)]">
           Aktuelles
         </h2>
         <div class="divide-y divide-[var(--gv-rule)]">
-          {siteContent.home.aktuelles.map((item) => (
-            <div class="py-3.5 space-y-1.5">
-              <div class="font-cat text-xs text-[var(--gv-muted)]">{item.date}</div>
-              <h3 class="font-book text-base font-semibold leading-snug">{item.title}</h3>
-              <p class="font-ui text-xs text-[var(--gv-muted)] leading-relaxed">{item.text}</p>
-              {item.pdf && (
-                <div class="pt-1">
-                  <PdfLink url={item.pdf.url} label="Einladung «Spinnerkönig»" sizeFormatted={item.pdf.sizeFormatted} />
-                </div>
-              )}
-              {item.link && (
-                <div class="pt-1">
-                  <a href={item.link.href} class="font-ui text-xs font-medium text-[var(--gv-accent)] hover:underline">
-                    {item.link.label} →
-                  </a>
-                </div>
-              )}
-            </div>
-          ))}
+          {aktuelleMeldungen.map((entry) => {
+            const item = entry.data;
+            return (
+              <div class="py-3.5 space-y-1.5">
+                <div class="font-cat text-xs text-[var(--gv-muted)]">{item.datum}</div>
+                <h3 class="font-book text-base font-semibold leading-snug">{item.titel}</h3>
+                <p class="font-ui text-xs text-[var(--gv-muted)] leading-relaxed">{item.kurztext}</p>
+                {item.pdf && (
+                  <div class="pt-1">
+                    <PdfLink url={item.pdf} label={item.pdfLabel || 'PDF öffnen'} sizeFormatted={item.pdfGroesse} />
+                  </div>
+                )}
+                {item.linkHref && item.linkLabel && (
+                  <div class="pt-1">
+                    <a href={item.linkHref} class="font-ui text-xs font-medium text-[var(--gv-accent)] hover:underline">
+                      {item.linkLabel} →
+                    </a>
+                  </div>
+                )}
+              </div>
+            );
+          })}
         </div>
       </div>
 
@@ -142,9 +148,9 @@ import forschung from '../data/forschung.json';
         <div class="font-ui text-xs uppercase tracking-wider font-semibold text-[var(--gv-ink)]">
           Vereinsdokumente
         </div>
-        {siteContent.statutenPdf && (
+        {startseite.statutenPdf && (
           <div>
-            <PdfLink url={siteContent.statutenPdf.url} label="Statuten (24.06.2008)" sizeFormatted={siteContent.statutenPdf.sizeFormatted} />
+            <PdfLink url={startseite.statutenPdf} label="Statuten (24.06.2008)" sizeFormatted={startseite.statutenGroesse || ''} />
           </div>
         )}
         <div class="font-ui text-xs flex items-center justify-between pt-1">

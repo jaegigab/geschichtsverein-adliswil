@@ -3,42 +3,47 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import GalleryGrid from '../../components/GalleryGrid.astro';
 import PdfLink from '../../components/PdfLink.astro';
 import LightboxDialog from '../../components/LightboxDialog.astro';
-import galerie from '../../data/galerie.json';
-import forschung from '../../data/forschung.json';
+import { getGalerieBySlug, getAllForschung, toGalleryItems } from '../../lib/content';
 
-const cat = galerie.categories.find((c) => c.slug === '50-jahre-parlament-adliswil')!;
-const parlamentForschung = forschung.find((f) => f.title.includes('50 Jahre Gemeinderat'));
+const [entry, forschung] = await Promise.all([
+  getGalerieBySlug('50-jahre-parlament-adliswil'),
+  getAllForschung(),
+]);
+const cat = entry.data;
+const items = toGalleryItems(cat.bilder);
+const avail = items.filter((i) => i.available).length;
+const parlamentForschung = forschung.find((f) => f.data.titel.includes('50 Jahre Gemeinderat'));
 ---
 
-<BaseLayout title="Galerie: 50 Jahre Parlament Adliswil" description={cat.description}>
+<BaseLayout title="Galerie: 50 Jahre Parlament Adliswil" description={cat.beschreibung}>
   <header class="pb-4 mb-7 border-b border-[var(--gv-rule)]">
     <div class="font-ui text-xs text-[var(--gv-muted)] mb-1">
-      <a href="/galerie" class="hover:text-[var(--gv-accent)] hover:underline">Galerie</a> / <span class="text-[var(--gv-accent)] font-medium">{cat.title}</span>
+      <a href="/galerie" class="hover:text-[var(--gv-accent)] hover:underline">Galerie</a> / <span class="text-[var(--gv-accent)] font-medium">{cat.titel}</span>
     </div>
     <div class="flex flex-wrap items-end justify-between gap-3">
-      <h1 class="font-book text-2xl sm:text-3xl font-semibold">{cat.title}</h1>
+      <h1 class="font-book text-2xl sm:text-3xl font-semibold">{cat.titel}</h1>
       <span class="font-cat text-xs px-2.5 py-1 border border-[var(--gv-rule)] bg-[var(--gv-surface)] text-[var(--gv-muted)]">
-        0 von {cat.items.length} Bildern · Raster vorbereitet
+        {avail} von {items.length} Bildern · Raster vorbereitet
       </span>
     </div>
     <p class="font-book text-base text-[var(--gv-muted)] mt-2">
-      {cat.description}
+      {cat.beschreibung}
     </p>
   </header>
 
-  {parlamentForschung && parlamentForschung.pdfs.length > 0 && (
+  {parlamentForschung && parlamentForschung.data.pdfs[0]?.datei && (
     <div class="mb-7 p-4 border border-[var(--gv-rule)] bg-[var(--gv-surface)] flex flex-wrap items-center justify-between gap-3">
       <span class="font-book text-sm">
         Die zugehörige Dokumentation «50 Jahre Gemeinderat» liegt im Forschungsarchiv als PDF vor:
       </span>
       <PdfLink
-        url={parlamentForschung.pdfs[0].url}
+        url={parlamentForschung.data.pdfs[0].datei}
         label="50 Jahre Gemeinderat (PDF)"
-        sizeFormatted={parlamentForschung.pdfs[0].sizeFormatted}
+        sizeFormatted={parlamentForschung.data.pdfs[0].groesse}
       />
     </div>
   )}
 
-  <GalleryGrid items={cat.items} columns="3" />
+  <GalleryGrid items={items} columns="3" />
   <LightboxDialog />
 </BaseLayout>

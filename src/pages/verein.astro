@@ -1,7 +1,9 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PdfLink from '../components/PdfLink.astro';
-import siteContent from '../data/siteContent.json';
+import { getStartseite } from '../lib/content';
+
+const startseite = await getStartseite();
 
 const bereiche = [
   {
@@ -61,7 +63,7 @@ const bereiche = [
     ))}
   </div>
 
-  {siteContent.statutenPdf && (
+  {startseite.statutenPdf && (
     <section class="p-5 border border-[var(--gv-rule)] bg-[var(--gv-surface)] flex flex-wrap items-center justify-between gap-4">
       <div>
         <h2 class="font-book text-lg font-semibold">Statuten des Geschichtsvereins Adliswil</h2>
@@ -70,9 +72,9 @@ const bereiche = [
         </p>
       </div>
       <PdfLink
-        url={siteContent.statutenPdf.url}
+        url={startseite.statutenPdf}
         label="Statuten herunterladen"
-        sizeFormatted={siteContent.statutenPdf.sizeFormatted}
+        sizeFormatted={startseite.statutenGroesse || ''}
       />
     </section>
   )}

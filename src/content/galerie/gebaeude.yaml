@@ -1,0 +1,97 @@
+titel: Gebäude
+sortOrder: 2
+beschreibung: Ortsansichten, Strassenzüge, Brücken und markante Bauten in Adliswil.
+bilder:
+  - code: Ü02
+    bildUnterschrift: Übersicht Adliswil
+    dateinameHinweis: 12009086-Ü02-45c48.w1024.jpg
+  - code: Ü01
+    bildUnterschrift: Übersicht Adliswil
+    dateinameHinweis: 12009089-Ü01-8f14e.w1024.jpg
+  - code: G01
+    bildUnterschrift: 01 Verkehrssituation Bruggeplatz
+    dateinameHinweis: 12008150-G01-d3d94.w640.jpg
+  - code: G02
+    bildUnterschrift: 02 ehem. Konsumverein MSA, Albisstrasse
+    dateinameHinweis: 12008060-G02-9bf31.w640.jpg
+  - code: G03
+    bildUnterschrift: 03 Restaurant Sunne, Albisstrasse
+    dateinameHinweis: 12009008-G03-d3d94.w1024.jpg
+  - code: G04
+    bildUnterschrift: 04 Migros-Filiale, Albisstrasse
+    dateinameHinweis: 12009011-G04-45c48.w640.jpg
+  - code: G05
+    bildUnterschrift: 05 Alt-Liegenschaften / Restaurant Alte Post, Albisstrasse
+    dateinameHinweis: 12008069-G05-c51ce.w640.jpg
+  - code: G06
+    bildUnterschrift: 06 Alt-Liegenschaft (heute 86b6-Haus), Albisstrasse
+    dateinameHinweis: 12009014-G06-9bf31.w1024.jpg
+  - code: G07
+    bildUnterschrift: 07 Alte Mühle, Albisstrasse / Mühlebrücke
+    dateinameHinweis: 12008075-G07-c51ce.w640.jpg
+  - code: G08
+    bildUnterschrift: 08 Altes Kirchgemeindehaus, Kirchstrasse
+    dateinameHinweis: 12008078-G08-9bf31.w1024.jpg
+  - code: G09
+    bildUnterschrift: 09 Alt-Liegenschaft, Kronenstrasse
+    dateinameHinweis: 12009017-G09-c51ce.w1024.jpg
+  - code: G10
+    bildUnterschrift: 10 Molkerei,Kronenstrasse
+    dateinameHinweis: 12009020-G10-d3d94.w640.jpg
+  - code: G11
+    bildUnterschrift: 11 Geschäftsliegenschaft, Kilchbergstrasse
+    dateinameHinweis: 12008087-G11-e4da3.w640.jpg
+  - code: G12
+    bildUnterschrift: L2 Turnhalle Schulhaus Kronenwiese (heute Kulturschachtle)
+    dateinameHinweis: 12009023-G12-c20ad.w1024.jpg
+  - code: G13
+    bildUnterschrift: 13 Spital, Badstrasse
+    dateinameHinweis: 12008093-G13-e4da3.w640.jpg
+  - code: G14
+    bildUnterschrift: L4 Wohnhäuser Tiefackerstrasse / Zürichstrasse
+    dateinameHinweis: 12008096-G14-16790.w640.jpg
+  - code: G15
+    bildUnterschrift: 15 Jolie Ville (heute lBlS), Zürichstrasse
+    dateinameHinweis: 12008099-G15-d3d94.w640.jpg
+  - code: G16
+    bildUnterschrift: 16 Abbruch Sporthalle, Tüfi
+    dateinameHinweis: 12009026-G16-c20ad.w1024.jpg
+  - code: G17
+    bildUnterschrift: 17 Hinterhof Krebsbachweg
+    dateinameHinweis: 12009029-G17-e4da3.w1024.jpg
+  - code: G18
+    bildUnterschrift: 18 Stadtverwaltung, Zürichstrasse
+    dateinameHinweis: 12009032-G18-c51ce.w1024.jpg
+  - code: G19
+    bildUnterschrift: 19 Feuerwehrdepot, Zürichstrasse
+    dateinameHinweis: 12008111-G19-e4da3.w1024.jpg
+  - code: G20
+    bildUnterschrift: 20 Restaurant Frohsinn, Zürichstrasse
+    dateinameHinweis: 12009035-G20-c20ad.w1024.jpg
+  - code: G21
+    bildUnterschrift: 21, Ciseri, Bahnhofbrücke
+    dateinameHinweis: 12009038-G21-8f14e.w1024.jpg
+  - code: G22
+    bildUnterschrift: 22 Post-Filiale zwischen Bahngeleisen und Bruggeplatz
+    dateinameHinweis: 12008120-G22-c9f0f.w1024.jpg
+  - code: G23
+    bildUnterschrift: 23 Dampfloki, Schulhaus Werd
+    dateinameHinweis: 12009041-G23-e4da3.w640.jpg
+  - code: G24
+    bildUnterschrift: 24 Bauernhaus Urs Schmitz, Soodstrasse
+    dateinameHinweis: 12009044-G24-c51ce.w1024.jpg
+  - code: G25
+    bildUnterschrift: 25 Velo Moto Frick, Sood
+    dateinameHinweis: 12009047-G25-d3d94.w1024.jpg
+  - code: G26
+    bildUnterschrift: 26 Sood mit Passarelle
+    dateinameHinweis: 12008132-G26-16790.w1024.jpg
+  - code: G27
+    bildUnterschrift: 27 SAPT, Sood
+    dateinameHinweis: 12009050-G27-45c48.w640.jpg
+  - code: G28
+    bildUnterschrift: 28 Abbruch SAPT, Sood
+    dateinameHinweis: 12009053-G28-c51ce.w1024.jpg
+  - code: GP29
+    bildUnterschrift: ""
+    dateinameHinweis: 12009056-GP29-45c48.w1024.jpg

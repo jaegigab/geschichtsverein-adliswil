@@ -1,11 +1,12 @@
 ---
-import siteContent from '../data/siteContent.json';
+import { getStartseite } from '../lib/content';
 
 interface Props {
   currentPath: string;
 }
 
 const { currentPath } = Astro.props;
+const startseite = await getStartseite();
 
 const norm = currentPath === '/' ? '/' : currentPath.replace(/\/+$/, '');
 
@@ -34,7 +35,7 @@ const isGroupActive = (prefixes: string[]) => prefixes.some((p) => norm === p ||
 
       <div class="flex items-center gap-4">
         <span class="font-ui text-xs tracking-wider uppercase text-[var(--gv-muted)] hidden sm:inline">
-          {siteContent.tagline}
+          {startseite.tagline}
         </span>
         <button
           id="mobile-menu-toggle"
@@ -86,8 +87,8 @@ const isGroupActive = (prefixes: string[]) => prefixes.some((p) => norm === p ||
             <a href="/vorstand" class="block px-4 py-1.5 text-[13px] text-[var(--gv-ink)] hover:bg-[var(--gv-surface)] hover:text-[var(--gv-accent)]">Vorstand &amp; Revisoren</a>
             <a href="/protokolle" class="block px-4 py-1.5 text-[13px] text-[var(--gv-ink)] hover:bg-[var(--gv-surface)] hover:text-[var(--gv-accent)]">Protokolle (2006–2023)</a>
             <a href="/presse" class="block px-4 py-1.5 text-[13px] text-[var(--gv-ink)] hover:bg-[var(--gv-surface)] hover:text-[var(--gv-accent)]">Presse &amp; Mitteilungen</a>
-            {siteContent.statutenPdf && (
-              <a href={siteContent.statutenPdf.url} target="_blank" rel="noopener" class="block px-4 py-1.5 text-[13px] text-[var(--gv-accent)] hover:bg-[var(--gv-surface)] border-t border-[var(--gv-rule)] mt-1 pt-2">
+            {startseite.statutenPdf && (
+              <a href={startseite.statutenPdf} target="_blank" rel="noopener" class="block px-4 py-1.5 text-[13px] text-[var(--gv-accent)] hover:bg-[var(--gv-surface)] border-t border-[var(--gv-rule)] mt-1 pt-2">
                 Statuten (PDF) ↗
               </a>
             )}

@@ -1,7 +1,11 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import geschichten from '../data/geschichten.json';
-import forschung from '../data/forschung.json';
+import { getAllGeschichten, getAllForschung } from '../lib/content';
+
+const [geschichten, forschung] = await Promise.all([
+  getAllGeschichten(),
+  getAllForschung(),
+]);
 ---
 
 <BaseLayout title="Projekte" description="Forschungsprojekte und historische Publikationen des Geschichtsvereins Adliswil.">

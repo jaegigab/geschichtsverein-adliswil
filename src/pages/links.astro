@@ -1,10 +1,10 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import siteContent from '../data/siteContent.json';
+import { getLinks } from '../lib/content';
 
-const links = siteContent.links;
-const stadt = links.items.filter((i) => i.group === 'stadt');
-const partner = links.items.filter((i) => i.group === 'partner');
+const links = await getLinks();
+const stadt = links.eintraege.filter((i) => i.gruppe === 'stadt');
+const partner = links.eintraege.filter((i) => i.gruppe === 'partner');
 ---
 
 <BaseLayout title="Links & Vernetzung" description="Vernetzung des Geschichtsvereins Adliswil mit der Stadt Adliswil und Partnervereinen.">
@@ -37,7 +37,7 @@ const partner = links.items.filter((i) => i.group === 'partner');
               <span class="font-cat text-xs text-[var(--gv-muted)]">{item.url}</span>
             </div>
             <p class="font-ui text-xs text-[var(--gv-muted)] mt-1.5 leading-relaxed">
-              {item.description}
+              {item.beschreibung}
             </p>
           </a>
         ))}
@@ -60,7 +60,7 @@ const partner = links.items.filter((i) => i.group === 'partner');
               {item.name} ↗
             </h2>
             <p class="font-ui text-xs text-[var(--gv-muted)] leading-relaxed">
-              {item.description}
+              {item.beschreibung}
             </p>
             <div class="font-cat text-[11px] text-[var(--gv-accent)] break-all pt-1">
               {item.url}

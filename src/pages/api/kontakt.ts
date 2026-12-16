@@ -1,5 +1,4 @@
 import type { APIRoute } from 'astro';
-import { env } from 'cloudflare:workers';
 
 export const prerender = false;
 
@@ -85,7 +84,14 @@ export const POST: APIRoute = async ({ request }) => {
     return jsonResponse({ ok: false, error: 'Bitte geben Sie eine Nachricht (5–4000 Zeichen) ein.' }, 400);
   }
 
-  const cfEnv = env as unknown as KontaktEnv;
+  let cfEnv: KontaktEnv = {};
+  try {
+    const cfModId = 'cloudflare:workers';
+    const mod = await import(/* @vite-ignore */ cfModId);
+    cfEnv = (mod.env ?? {}) as unknown as KontaktEnv;
+  } catch {
+    // Im lokalen Node-Dev-Modus ohne Cloudflare-Worker-Umgebung
+  }
 
   // Optional Turnstile check when secret is configured
   const turnstileSecret = cfEnv.TURNSTILE_SECRET_KEY;

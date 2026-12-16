@@ -1,9 +1,9 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import KontaktFormular from '../components/KontaktFormular.astro';
-import siteContent from '../data/siteContent.json';
+import { getKontakt } from '../lib/content';
 
-const k = siteContent.kontakt;
+const k = await getKontakt();
 ---
 
 <BaseLayout title="Kontakt" description="Kontakt, Präsident, Bankverbindung und Kontaktformular des Geschichtsvereins Adliswil.">

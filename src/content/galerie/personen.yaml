@@ -1,0 +1,179 @@
+titel: Personen
+sortOrder: 1
+beschreibung: Historische Porträts, Vereins-, Sport- und Dorfturnier-Aufnahmen aus Adliswil.
+bilder:
+  - code: P01
+    bildUnterschrift: Mädchenmannschaft am Dorfturnier, 1986
+    dateinameHinweis: 11856821-P01-6512b.w1024.png
+    bild: /medien/galerie/personen/11856821-P01-6512b.w1024.png
+  - code: P02
+    bildUnterschrift: Knabenmannschaft am Dorfturnier, L985
+    dateinameHinweis: 11856824-P02-c20ad.w1024.png
+    bild: /medien/galerie/personen/11856824-P02-c20ad.w1024.png
+  - code: P03
+    bildUnterschrift: 1. Mannschaft FCA, 1981
+    dateinameHinweis: 11856827-P03-d3d94.w1024.png
+    bild: /medien/galerie/personen/11856827-P03-d3d94.w1024.png
+  - code: P04
+    bildUnterschrift: "Fans beim Spiel FCA : Urdorf, Sportplatz im Tal, 1985"
+    dateinameHinweis: 11856830-P04-e4da3.w1024.png
+    bild: /medien/galerie/personen/11856830-P04-e4da3.w1024.png
+  - code: P05
+    bildUnterschrift: Mannschaft mit Sportreportern SRF und Vorstand FCA am Dorfturnier, 1983
+    dateinameHinweis: 11856833-P05-d3d94.w1024.png
+    bild: /medien/galerie/personen/11856833-P05-d3d94.w1024.png
+  - code: P06
+    bildUnterschrift: Politiker-Mannschaft am Dorfturnier, 1987
+    dateinameHinweis: 11856836-P06-9bf31.w1024.png
+    bild: /medien/galerie/personen/11856836-P06-9bf31.w1024.png
+  - code: P07
+    bildUnterschrift: Siegerehrung,,Dä schnällscht Sihlfisch", Schwimmbad im Tal, 1981
+    dateinameHinweis: 11856839-P07-d3d94.w1024.png
+    bild: /medien/galerie/personen/11856839-P07-d3d94.w1024.png
+  - code: P08
+    bildUnterschrift: Siegerehrung,,Dä schnällscht Sihlfisch", Schwimmbad im Tal, 1985
+    dateinameHinweis: 11856842-P08-c51ce.w1024.png
+  - code: P09
+    bildUnterschrift: Unihockey-Mannschaft, 1987
+    dateinameHinweis: 11856845-P09-c9f0f.w1024.png
+    bild: /medien/galerie/personen/11856845-P09-c9f0f.w1024.png
+  - code: P10
+    bildUnterschrift: Veranstaltung Rollsport CIub Adliswil auf dem Bruggeplatz, 1987
+    dateinameHinweis: 11856848-P10-aab32.w1024.png
+    bild: /medien/galerie/personen/11856848-P10-aab32.w1024.png
+  - code: P11
+    bildUnterschrift: Velo Grand-Prix mit Start auf der Wacht, 1982
+    dateinameHinweis: 11856851-P11-45c48.w1024.png
+    bild: /medien/galerie/personen/11856851-P11-45c48.w1024.png
+  - code: P12
+    bildUnterschrift: Eröffnung Pitsch Fitness-Center von Peter Müller mit Stadträtin Christa Arnet, 1982
+    dateinameHinweis: 11856854-P12-d3d94.w1024.png
+    bild: /medien/galerie/personen/11856854-P12-d3d94.w1024.png
+  - code: P13
+    bildUnterschrift: Open Air auf der Wacht, 1981
+    dateinameHinweis: 11856857-P13-e4da3.w1024.png
+    bild: /medien/galerie/personen/11856857-P13-e4da3.w1024.png
+  - code: P14
+    bildUnterschrift: Jugendhaus Grundstei, 1. Adliswiler Aktionswoche, Mai 1984
+    dateinameHinweis: 11856860-P14-9bf31.w1024.png
+    bild: /medien/galerie/personen/11856860-P14-9bf31.w1024.png
+  - code: P15
+    bildUnterschrift: Jugendliche auf dem Bruggeplatz, 1988
+    dateinameHinweis: 11856863-P15-8f14e.w1024.png
+  - code: P16
+    bildUnterschrift: Adliswiler Chilbi, 1982
+    dateinameHinweis: 11856866-P16-c20ad.w1024.png
+  - code: P17
+    bildUnterschrift: Veloprüfung im Kopfholz, 1987
+    dateinameHinweis: 11856869-P17-aab32.w1024.png
+    bild: /medien/galerie/personen/11856869-P17-aab32.w1024.png
+  - code: P18
+    bildUnterschrift: Veloprüfung im Kopfholz, 1988
+    dateinameHinweis: 11856872-P18-e4da3.w1024.png
+  - code: P19
+    bildUnterschrift: Exkursion in die Adliswiler Naturschutzgebiete der Klasse von Theo Hug mit Herbert Schoch, 1986
+    dateinameHinweis: 11856875-P19-c51ce.w1024.png
+  - code: P20
+    bildUnterschrift: Lehrerschaft Schulhaus Werd, 1988
+    dateinameHinweis: 11856878-P20-45c48.w1024.png
+    bild: /medien/galerie/personen/11856878-P20-45c48.w1024.png
+  - code: P21
+    bildUnterschrift: Sitzung des Grossen Gemeinderats im Sunne-Saal, 1985
+    dateinameHinweis: 11856881-P21-d3d94.w1024.png
+  - code: P22
+    bildUnterschrift: Ansprache von Stadtpräsident Klaus Froesch (1927-2018) bei der Einweihung des renovierten Sunne-Saals, 1987
+    dateinameHinweis: 11856884-P22-e4da3.w1024.png
+  - code: P23
+    bildUnterschrift: Wahlkampf mit Stadtratskandidat Thomas Heiniger FDP, 1986
+    dateinameHinweis: 11856887-P23-d3d94.w1024.png
+  - code: P24
+    bildUnterschrift: Wahlkampf der Gruppe Kunterbunt, 1986 (1 Sitzgewinn Reto Bossard)
+    dateinameHinweis: 11856890-P24-45c48.w1024.png
+    bild: /medien/galerie/personen/11856890-P24-45c48.w1024.png
+  - code: P25
+    bildUnterschrift: Veranstaltung mit Nationalrat Adolf Ogi SVP im Sunne-Saal, mit Stadtrat Henry Hug, 1983
+    dateinameHinweis: 11856893-P25-6512b.w1024.png
+  - code: P26
+    bildUnterschrift: Erstmalige EDV-Erfassung der Ergebnisse im Wahlbüro, 1986
+    dateinameHinweis: 11856896-P26-c51ce.w1024.png
+  - code: P27
+    bildUnterschrift: Ersatzneubau Tüfisteg im Sood, 1984
+    dateinameHinweis: 11856899-P27-e4da3.w1024.png
+  - code: P28
+    bildUnterschrift: Feuerwehrfest auf dem Stadthausareal, 1985
+    dateinameHinweis: 11856902-P28-c51ce.w1024.png
+  - code: P29
+    bildUnterschrift: Verkehrsunfall an der Kilchbergstrasse, 1983
+    dateinameHinweis: 11856905-P29-6512b.w1024.png
+  - code: P30
+    bildUnterschrift: Modeschau im Cafd Jeannette, 1983
+    dateinameHinweis: 11856908-P30-45c48.w1024.png
+  - code: P31
+    bildUnterschrift: Briefmarkenbörse im Sunne-Saal mit Eugen Bachofen, 1983
+    dateinameHinweis: 11856911-P31-9bf31.w1024.png
+  - code: P32
+    bildUnterschrift: Letzte Tour von Milchführer Werner Kammermann, Buttenau, in der Alterssiedlung im Tal, 1982
+    dateinameHinweis: 11856914-P32-9bf31.w1024.png
+  - code: P33
+    bildUnterschrift: Büchereinräumen in der Ortsbibliothek in der Liegenschaft Albisstrasse 3, 1984
+    dateinameHinweis: 11856917-P33-e4da3.w1024.png
+  - code: P34
+    bildUnterschrift: Kurs in der Freizeitanlage Werd, 1983
+    dateinameHinweis: 11856920-P34-aab32.w1024.png
+  - code: P35
+    bildUnterschrift: Videothek an der Zürichstrasse, 1985
+    dateinameHinweis: 11856923-P35-8f14e.w1024.png
+  - code: P36
+    bildUnterschrift: Ökumenischer Gottesdienst auf der Wacht mit Pfarrer Hans-Rudolf Rüfenacht und Vikar Josef Kohler, 1985
+    dateinameHinweis: 11856926-P36-16790.w1024.png
+  - code: P37
+    bildUnterschrift: 1. August-Feier auf der Wacht mit Alphornbläsern, 1982
+    dateinameHinweis: 11856929-P37-8f14e.w1024.png
+  - code: P38
+    bildUnterschrift: Jodlerstubete im Sunne-Saal, 1987
+    dateinameHinweis: 11856932-P38-8f14e.w1024.png
+  - code: P39
+    bildUnterschrift: Empfang der Schützen nach dem Eidgenössischen Schützfest 1985 in Chur mit dem Jugendspiel Adliswil, 1985
+    dateinameHinweis: 11856935-P39-9bf31.w1024.png
+  - code: P40
+    bildUnterschrift: Konzert von John Brack {1950-2006) bei der Einweihung des Bahnhofs Adliswil, 1985
+    dateinameHinweis: 11856938-P40-c9f0f.w1024.png
+  - code: P41
+    bildUnterschrift: Nella Martinetti und Christian Tischhauser beim Jubiläum 150 Jahre Männerchor Frohsinn, 1986
+    dateinameHinweis: 11856941-P41-8f14e.w1024.png
+  - code: P42
+    bildUnterschrift: Musikschule Calogero Mindeci, 1987
+    dateinameHinweis: 11856944-P42-aab32.w1024.png
+  - code: P43
+    bildUnterschrift: Jubiläum 100 Jahre Samariterverein, 1983
+    dateinameHinweis: 11856947-P43-8f14e.w1024.png
+  - code: P44
+    bildUnterschrift: Veranstaltung der Kulturkommission auf dem Werkplatz von Piero Tedoldi (1945-2015) im Grüt,1985
+    dateinameHinweis: 11856950-P44-aab32.w1024.png
+  - code: P45
+    bildUnterschrift: Ausstellung von Hans Zollinger (1921-2012) in der Ortsbibliothek Adliswil, 1984
+    dateinameHinweis: 11856953-P45-45c48.w1024.png
+  - code: P46
+    bildUnterschrift: Aufführung,,De Brütigam vo miner Frau", Dramatischer Verein Adliswil, 1986
+    dateinameHinweis: 11856956-P46-d3d94.w1024.png
+  - code: P47
+    bildUnterschrift: Aufführung,,E tolli Familie", Dramatischer Verein Adliswil, 1988
+    dateinameHinweis: 11856959-P47-c51ce.w1024.png
+  - code: P48
+    bildUnterschrift: Einweihung Brunnen von Piero Tedoldi in Oberleimbach Erwin Freytag, Präsident Quartierverein Oberleimbach und Stadtpräsident Paul Gysel (1914-1995), 1981
+    dateinameHinweis: 11856962-P48-e4da3.w1024.png
+  - code: P49
+    bildUnterschrift: Rütistrassenfest, 1985
+    dateinameHinweis: 11856965-P49-c51ce.w1024.png
+  - code: P50
+    bildUnterschrift: Kinderfasnacht, 1983
+    dateinameHinweis: 11856968-P50-8f14e.w1024.png
+  - code: P51
+    bildUnterschrift: Schäfer Fredi Morl 1987
+    dateinameHinweis: 11856971-P51-d3d94.w1024.png
+  - code: P52
+    bildUnterschrift: Neueröffnung der Filiale des Konsumvereins an der Albisstrasse, 1984
+    dateinameHinweis: 11856974-P52-6512b.w1024.png
+  - code: P53
+    bildUnterschrift: ""
+    dateinameHinweis: 11856977-P53-8f14e.w1024.png

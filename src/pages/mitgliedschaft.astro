@@ -1,10 +1,13 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PdfLink from '../components/PdfLink.astro';
-import siteContent from '../data/siteContent.json';
+import { getMitgliedschaft, getKontakt, getStartseite } from '../lib/content';
 
-const m = siteContent.mitgliedschaft;
-const k = siteContent.kontakt;
+const [m, k, startseite] = await Promise.all([
+  getMitgliedschaft(),
+  getKontakt(),
+  getStartseite(),
+]);
 ---
 
 <BaseLayout title="Mitgliedschaft" description="Mitglied werden beim Geschichtsverein Adliswil – Beiträge, Steuerbefreiung und Anmeldung.">
@@ -21,7 +24,7 @@ const k = siteContent.kontakt;
     <article class="md:col-span-7 space-y-6">
       <section class="space-y-3 gv-prose">
         <h2 class="font-book text-xl font-semibold">Wer kann Mitglied werden?</h2>
-        {m.wer.map((p) => (
+        {m.einleitung.map((p) => (
           <p>{p}</p>
         ))}
         <ul class="list-disc pl-5 space-y-1.5 font-book text-base text-[var(--gv-ink)]">
@@ -34,7 +37,7 @@ const k = siteContent.kontakt;
       <section class="space-y-3">
         <h2 class="font-book text-xl font-semibold">Wie hoch ist der Mitgliederbeitrag?</h2>
         <div class="border border-[var(--gv-rule)] divide-y divide-[var(--gv-rule)] bg-[var(--gv-bg)]">
-          {m.beitraege.map((b) => (
+          {m.kategorien.map((b) => (
             <div class="px-4 py-3 flex flex-wrap items-center justify-between gap-2">
               <span class="font-book text-base">{b.kategorie}</span>
               <span class="font-cat text-sm font-semibold text-[var(--gv-accent)]">{b.betrag}</span>
@@ -58,7 +61,7 @@ const k = siteContent.kontakt;
         </h2>
         <p class="font-ui text-xs text-[var(--gv-muted)] leading-relaxed">
           Melden Sie sich gerne über das Kontaktformular oder per E-Mail an{' '}
-          <a href={`mailto:${siteContent.email}`} class="text-[var(--gv-accent)] hover:underline">{siteContent.email}</a>.
+          <a href={`mailto:${startseite.email}`} class="text-[var(--gv-accent)] hover:underline">{startseite.email}</a>.
         </p>
         <div class="pt-2 border-t border-[var(--gv-rule)] font-ui text-xs space-y-1">
           <div class="font-semibold text-[var(--gv-ink)]">{k.bank}</div>
@@ -74,11 +77,11 @@ const k = siteContent.kontakt;
         </div>
       </div>
 
-      {siteContent.statutenPdf && (
+      {startseite.statutenPdf && (
         <div class="p-5 border border-[var(--gv-rule)] bg-[var(--gv-bg)] space-y-2.5">
           <div class="font-book text-base font-semibold">Statuten</div>
           <p class="font-ui text-xs text-[var(--gv-muted)]">Revidierte Fassung vom 24. Juni 2008</p>
-          <PdfLink url={siteContent.statutenPdf.url} label="Statuten öffnen" sizeFormatted={siteContent.statutenPdf.sizeFormatted} />
+          <PdfLink url={startseite.statutenPdf} label="Statuten öffnen" sizeFormatted={startseite.statutenGroesse || ''} />
         </div>
       )}
     </aside>

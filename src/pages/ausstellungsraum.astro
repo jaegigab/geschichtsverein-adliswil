@@ -1,15 +1,13 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import GalleryGrid from '../components/GalleryGrid.astro';
+import LightboxDialog from '../components/LightboxDialog.astro';
 import KontaktFormular from '../components/KontaktFormular.astro';
-import siteContent from '../data/siteContent.json';
+import { getAusstellungsraum, toGalleryItems } from '../lib/content';
 
-const aus = siteContent.ausstellungsraum;
-const slotItems = aus.slots.map((s) => ({
-  ...s,
-  available: false,
-  src: null,
-}));
+const aus = await getAusstellungsraum();
+const slotItems = toGalleryItems(aus.bilder);
+const avail = slotItems.filter((i) => i.available).length;
 ---
 
 <BaseLayout title="Ausstellungsraum" description="Ausstellungsraum des Geschichtsvereins Adliswil an der Badstrasse 5.">
@@ -33,7 +31,7 @@ const slotItems = aus.slots.map((s) => ({
     <section class="space-y-4">
       <div class="flex flex-wrap items-baseline justify-between gap-2 pb-2 border-b border-[var(--gv-rule)]">
         <h2 class="font-book text-xl font-semibold">Eindrücke aus dem Ausstellungsraum</h2>
-        <span class="font-cat text-xs text-[var(--gv-muted)]">Raster vorbereitet · 0 von {slotItems.length} Bildern</span>
+        <span class="font-cat text-xs text-[var(--gv-muted)]">Raster vorbereitet · {avail} von {slotItems.length} Bildern</span>
       </div>
       <GalleryGrid items={slotItems} columns="2" />
     </section>
@@ -45,4 +43,6 @@ const slotItems = aus.slots.map((s) => ({
       formId="gv-ausstellungsraum-form"
     />
   </div>
+
+  <LightboxDialog />
 </BaseLayout>

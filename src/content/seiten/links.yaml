@@ -1,0 +1,19 @@
+stadtIntro: Die Stadt Adliswil unterstützt den Geschichtsverein im Rahmen ihrer Massnahmen zugunsten der Adliswiler Vereine in vielfältiger Form. Darüber hinaus haben die Stadt Adliswil und der Geschichtsverein Adliswil 2012 eine Leistungsvereinbarung zwecks Digitalisierung des Fotoarchivs abgeschlossen.
+partnerIntro: "Der Geschichtsverein hat mit drei thematisch ähnlich ausgerichteten Vereinen eine gegenseitige Gratis-Mitgliedschaft vereinbart und pflegt den fachlichen Austausch:"
+eintraege:
+  - name: Stadt Adliswil
+    beschreibung: Homepage der Stadt Adliswil mit Informationen über Politik, Behörden, Schule, Gewerbe und andere Dienstleistungen.
+    url: https://www.adliswil.ch/
+    gruppe: stadt
+  - name: Pro Sihltal
+    beschreibung: Vereinigung zur Pflege der Heimatkunde im Sihltal (u. a. Herausgeber der Jahrhefte Pro Sihltal).
+    url: https://www.prosihltal.ch/
+    gruppe: partner
+  - name: Geschichtsverein Langnau am Albis
+    beschreibung: Nachbarverein für Ortsgeschichte in Langnau am Albis.
+    url: https://www.langnauamalbis.ch/vereinsliste/25337
+    gruppe: partner
+  - name: Erich Huber – Windstill
+    beschreibung: Kultur- und Dokumentationsprojekt von Erich Huber.
+    url: https://www.huberworld.ch/
+    gruppe: partner

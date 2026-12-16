@@ -2,28 +2,30 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import GalleryGrid from '../../components/GalleryGrid.astro';
 import LightboxDialog from '../../components/LightboxDialog.astro';
-import galerie from '../../data/galerie.json';
+import { getGalerieBySlug, toGalleryItems } from '../../lib/content';
 
-const cat = galerie.categories.find((c) => c.slug === 'gebaeude')!;
-const avail = cat.items.filter((i) => i.available).length;
+const entry = await getGalerieBySlug('gebaeude');
+const cat = entry.data;
+const items = toGalleryItems(cat.bilder);
+const avail = items.filter((i) => i.available).length;
 ---
 
-<BaseLayout title="Galerie: Gebäude" description={cat.description}>
+<BaseLayout title="Galerie: Gebäude" description={cat.beschreibung}>
   <header class="pb-4 mb-7 border-b border-[var(--gv-rule)]">
     <div class="font-ui text-xs text-[var(--gv-muted)] mb-1">
-      <a href="/galerie" class="hover:text-[var(--gv-accent)] hover:underline">Galerie</a> / <span class="text-[var(--gv-accent)] font-medium">{cat.title}</span>
+      <a href="/galerie" class="hover:text-[var(--gv-accent)] hover:underline">Galerie</a> / <span class="text-[var(--gv-accent)] font-medium">{cat.titel}</span>
     </div>
     <div class="flex flex-wrap items-end justify-between gap-3">
-      <h1 class="font-book text-2xl sm:text-3xl font-semibold">Galerie: {cat.title}</h1>
+      <h1 class="font-book text-2xl sm:text-3xl font-semibold">Galerie: {cat.titel}</h1>
       <span class="font-cat text-xs px-2.5 py-1 border border-[var(--gv-rule)] bg-[var(--gv-surface)] text-[var(--gv-muted)]">
-        {avail} von {cat.items.length} Bildern wiederhergestellt
+        {avail} von {items.length} Bildern wiederhergestellt
       </span>
     </div>
     <p class="font-book text-base text-[var(--gv-muted)] mt-2">
-      {cat.description} Die Original-Bildunterschriften und Dateinamen sind vollständig im Raster hinterlegt.
+      {cat.beschreibung} Die Original-Bildunterschriften und Dateinamen sind vollständig im Raster hinterlegt.
     </p>
   </header>
 
-  <GalleryGrid items={cat.items} columns="3" />
+  <GalleryGrid items={items} columns="3" />
   <LightboxDialog />
 </BaseLayout>

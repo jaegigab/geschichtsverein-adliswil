@@ -1,7 +1,9 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PdfLink from '../components/PdfLink.astro';
-import presse from '../data/presse.json';
+import { getPresse } from '../lib/content';
+
+const presse = await getPresse();
 ---
 
 <BaseLayout title="Presse & Publikationen" description="Medienmitteilungen und Presseberichte über den Geschichtsverein Adliswil.">
@@ -44,14 +46,14 @@ import presse from '../data/presse.json';
               Berichte in «{grp.medium}»
             </h3>
             <div class="divide-y divide-[var(--gv-rule)] border-b border-[var(--gv-rule)]">
-              {grp.entries.map((entry) => (
+              {grp.eintraege.map((entry) => (
                 <div class="py-2.5 flex flex-wrap items-center justify-between gap-3">
                   <div class="flex flex-wrap sm:flex-nowrap items-baseline gap-x-4 gap-y-1 min-w-0">
                     <span class="font-cat text-xs text-[var(--gv-muted)] shrink-0 w-36">{entry.date}</span>
                     <span class="font-book text-base">{entry.title}</span>
                   </div>
-                  {'pdf' in entry && entry.pdf && (
-                    <PdfLink url={entry.pdf.url} label="Bericht im Browser lesen" sizeFormatted={entry.pdf.sizeFormatted} />
+                  {entry.pdf && (
+                    <PdfLink url={entry.pdf} label="Bericht im Browser lesen" sizeFormatted={entry.pdfGroesse || ''} />
                   )}
                 </div>
               ))}

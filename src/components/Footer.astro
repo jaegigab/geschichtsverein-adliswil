@@ -1,20 +1,22 @@
 ---
-import siteContent from '../data/siteContent.json';
+import { getStartseite, getKontakt } from '../lib/content';
+
+const [startseite, kontakt] = await Promise.all([getStartseite(), getKontakt()]);
 ---
 
 <footer class="mt-14 bg-[var(--gv-surface)] border-t border-[var(--gv-rule)] font-ui text-xs text-[var(--gv-muted)]">
   <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 grid grid-cols-1 sm:grid-cols-3 gap-6">
     <div class="space-y-2">
       <div class="font-book text-sm font-semibold text-[var(--gv-ink)]">
-        {siteContent.siteName}
+        {startseite.siteName}
       </div>
       <p class="leading-relaxed">
         Erforschung der Adliswiler Geschichte und Aufbewahrung historischer Dokumente und Objekte.
       </p>
       <p>
         E-Mail:
-        <a href={`mailto:${siteContent.email}`} class="text-[var(--gv-accent)] hover:underline">
-          {siteContent.email}
+        <a href={`mailto:${startseite.email}`} class="text-[var(--gv-accent)] hover:underline">
+          {startseite.email}
         </a>
       </p>
     </div>
@@ -25,9 +27,9 @@ import siteContent from '../data/siteContent.json';
         <li><a href="/adliswiler-geschichten" class="hover:text-[var(--gv-accent)] hover:underline">Adliswiler Geschichten</a></li>
         <li><a href="/forschungsprojekte" class="hover:text-[var(--gv-accent)] hover:underline">Forschungsprojekte</a></li>
         <li><a href="/protokolle" class="hover:text-[var(--gv-accent)] hover:underline">GV-Protokolle (2006–2023)</a></li>
-        {siteContent.statutenPdf && (
+        {startseite.statutenPdf && (
           <li>
-            <a href={siteContent.statutenPdf.url} target="_blank" rel="noopener" class="hover:text-[var(--gv-accent)] hover:underline">
+            <a href={startseite.statutenPdf} target="_blank" rel="noopener" class="hover:text-[var(--gv-accent)] hover:underline">
               Statuten vom 24. Juni 2008 (PDF)
             </a>
           </li>
@@ -37,10 +39,10 @@ import siteContent from '../data/siteContent.json';
 
     <div class="space-y-1.5">
       <div class="uppercase tracking-wider font-semibold text-[var(--gv-ink)] mb-2">Kontakt &amp; Bank</div>
-      <p>{siteContent.kontakt.ansprechperson}</p>
-      <p>{siteContent.kontakt.strasse}, {siteContent.kontakt.ort}</p>
-      <p>Tel. {siteContent.kontakt.telefon}</p>
-      <p class="font-cat pt-1 text-[11px]">IBAN {siteContent.kontakt.iban}</p>
+      <p>{kontakt.ansprechperson}</p>
+      <p>{kontakt.strasse}, {kontakt.ort}</p>
+      <p>Tel. {kontakt.telefon}</p>
+      <p class="font-cat pt-1 text-[11px]">IBAN {kontakt.iban}</p>
     </div>
   </div>
 

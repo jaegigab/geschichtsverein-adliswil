@@ -1,7 +1,9 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PdfLink from '../components/PdfLink.astro';
-import protokolle from '../data/protokolle.json';
+import { getAllProtokolle } from '../lib/content';
+
+const { sammelbaende, einzelne } = await getAllProtokolle();
 ---
 
 <BaseLayout title="Protokolle" description="Öffentliches Archiv der Protokolle der Generalversammlungen (2006–2023) des Geschichtsvereins Adliswil.">
@@ -14,11 +16,11 @@ import protokolle from '../data/protokolle.json';
         Protokolle der Generalversammlungen
       </h1>
       <span class="font-cat text-xs px-2.5 py-1 border border-[var(--gv-rule)] bg-[var(--gv-surface)] text-[var(--gv-muted)]">
-        Stand: {protokolle.updated}
+        Stand: 07.04.2024
       </span>
     </div>
     <p class="font-book text-base text-[var(--gv-muted)] mt-2">
-      {protokolle.note}
+      Die Protokolle der Generalversammlungen (inkl. Tätigkeitsberichten) sind öffentlich zugänglich.
     </p>
   </header>
 
@@ -28,15 +30,18 @@ import protokolle from '../data/protokolle.json';
         Gesamtbände mit Tätigkeitsberichten
       </h2>
       <div class="divide-y divide-[var(--gv-rule)] border border-[var(--gv-rule)] bg-[var(--gv-surface)]">
-        {protokolle.sammelbaende.map((s) => (
-          <div class="p-4 sm:px-5 flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <div class="font-book text-base font-semibold">{s.title}</div>
-              <div class="font-cat text-xs text-[var(--gv-muted)] mt-0.5">{s.filename}</div>
+        {sammelbaende.map((entry) => {
+          const s = entry.data;
+          return (
+            <div class="p-4 sm:px-5 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <div class="font-book text-base font-semibold">{s.titel}</div>
+                <div class="font-cat text-xs text-[var(--gv-muted)] mt-0.5">{s.datei.split('/').pop()}</div>
+              </div>
+              <PdfLink url={s.datei} label="Gesamtband öffnen" sizeFormatted={s.groesse} />
             </div>
-            <PdfLink url={s.url} label="Gesamtband öffnen" sizeFormatted={s.sizeFormatted} />
-          </div>
-        ))}
+          );
+        })}
       </div>
     </section>
 
@@ -45,15 +50,18 @@ import protokolle from '../data/protokolle.json';
         Einzelprotokolle (2006–2023)
       </h2>
       <div class="divide-y divide-[var(--gv-rule)] border-y border-[var(--gv-rule)]">
-        {protokolle.einzelne.map((e) => (
-          <div class="py-3 flex flex-wrap sm:flex-nowrap items-center justify-between gap-3">
-            <div class="flex items-baseline gap-4 min-w-0">
-              <span class="font-cat text-sm font-semibold text-[var(--gv-accent)] shrink-0">{e.year}</span>
-              <span class="font-book text-base truncate">{e.title}</span>
+        {einzelne.map((entry) => {
+          const e = entry.data;
+          return (
+            <div class="py-3 flex flex-wrap sm:flex-nowrap items-center justify-between gap-3">
+              <div class="flex items-baseline gap-4 min-w-0">
+                <span class="font-cat text-sm font-semibold text-[var(--gv-accent)] shrink-0">{e.jahr}</span>
+                <span class="font-book text-base truncate">{e.titel}</span>
+              </div>
+              <PdfLink url={e.datei} label={e.originalLabel} sizeFormatted={e.groesse} />
             </div>
-            <PdfLink url={e.url} label={e.originalLabel} sizeFormatted={e.sizeFormatted} />
-          </div>
-        ))}
+          );
+        })}
       </div>
     </section>
   </div>
