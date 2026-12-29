@@ -23,6 +23,14 @@ function readProcessEnv(key: string): string | undefined {
   } catch {
     // process may not exist in all runtimes
   }
+  try {
+    const metaEnv = import.meta.env as Record<string, string | undefined>;
+    if (metaEnv && metaEnv[key]) {
+      return metaEnv[key];
+    }
+  } catch {
+    // import.meta.env fallback
+  }
   return undefined;
 }
 
