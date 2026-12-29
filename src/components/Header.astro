@@ -38,9 +38,8 @@ const isGroupActive = (prefixes: string[]) => prefixes.some((p) => norm === p ||
           class="font-ui text-xs tracking-wider uppercase text-[var(--gv-muted)] hidden sm:inline"
           data-cms-file="src/content/seiten/startseite.yaml"
           data-cms-path="tagline"
-        >
-          {startseite.tagline}
-        </span>
+          data-cms-hide-empty="true"
+        >{startseite.tagline ?? ''}</span>
         <button
           id="mobile-menu-toggle"
           type="button"

@@ -16,23 +16,19 @@ const avail = slotItems.filter((i) => i.available).length;
       class="font-ui text-xs uppercase tracking-widest text-[var(--gv-accent)] font-semibold mb-1"
       data-cms-file="src/content/seiten/ausstellungsraum.yaml"
       data-cms-path="adresse"
-    >
-      {aus.adresse}
-    </div>
+      data-cms-hide-empty="true"
+    >{aus.adresse ?? ''}</div>
     <h1
       class="font-book text-2xl sm:text-3xl font-semibold"
       data-cms-file="src/content/seiten/ausstellungsraum.yaml"
       data-cms-path="titel"
-    >
-      {aus.titel || 'Ausstellungsraum Badstrasse 5'}
-    </h1>
+    >{aus.titel ?? 'Ausstellungsraum Badstrasse 5'}</h1>
     <p
       class="font-book text-base text-[var(--gv-muted)] mt-2 max-w-2xl"
       data-cms-file="src/content/seiten/ausstellungsraum.yaml"
       data-cms-path="aktuell"
-    >
-      {aus.aktuell}
-    </p>
+      data-cms-hide-empty="true"
+    >{aus.aktuell ?? ''}</p>
   </header>
 
   <div class="space-y-8">
@@ -46,9 +42,7 @@ const avail = slotItems.filter((i) => i.available).length;
           class="font-book text-xl font-semibold"
           data-cms-file="src/content/seiten/ausstellungsraum.yaml"
           data-cms-path="galerieTitel"
-        >
-          {aus.galerieTitel || 'Eindrücke aus dem Ausstellungsraum'}
-        </h2>
+        >{aus.galerieTitel ?? 'Eindrücke aus dem Ausstellungsraum'}</h2>
         <div class="flex flex-wrap items-center gap-3">
           <span class="font-cat text-xs text-[var(--gv-muted)]">Raster vorbereitet · {avail} von {slotItems.length} Bildern</span>
           <div

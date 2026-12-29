@@ -5,31 +5,31 @@ import { getStartseite, getUebersichten } from '../lib/content';
 
 const [startseite, u] = await Promise.all([getStartseite(), getUebersichten()]);
 
-const bereiche = [
+const bereiche = u.vereinBereiche ?? [
   {
-    title: 'Aktuelles',
+    titel: 'Aktuelles',
     href: '/aktuelles',
-    desc: 'Hinweise zu Ausstellungen, Vorträgen, Generalversammlungen und Vereinsaktivitäten.',
+    beschreibung: 'Hinweise zu Ausstellungen, Vorträgen, Generalversammlungen und Vereinsaktivitäten.',
   },
   {
-    title: 'Mitgliedschaft',
+    titel: 'Mitgliedschaft',
     href: '/mitgliedschaft',
-    desc: 'Informationen zu Beitritt, Jahresbeiträgen (Einzel-, Familien- und Kollektivmitglieder) sowie Steuerbefreiung.',
+    beschreibung: 'Informationen zu Beitritt, Jahresbeiträgen (Einzel-, Familien- und Kollektivmitglieder) sowie Steuerbefreiung.',
   },
   {
-    title: 'Vorstand & Revisoren',
+    titel: 'Vorstand & Revisoren',
     href: '/vorstand',
-    desc: 'Zusammensetzung des Vorstands und der Rechnungsrevisoren (Wahl an der GV vom 23. November 2021) sowie Ehrenmitglied Heinz Binder.',
+    beschreibung: 'Zusammensetzung des Vorstands und der Rechnungsrevisoren (Wahl an der GV vom 23. November 2021) sowie Ehrenmitglied Heinz Binder.',
   },
   {
-    title: 'Protokolle der Generalversammlungen',
+    titel: 'Protokolle der Generalversammlungen',
     href: '/protokolle',
-    desc: 'Öffentliches Archiv der GV-Protokolle mit Tätigkeitsberichten von 2006 bis 2023.',
+    beschreibung: 'Öffentliches Archiv der GV-Protokolle mit Tätigkeitsberichten von 2006 bis 2023.',
   },
   {
-    title: 'Presse & Publikationen',
+    titel: 'Presse & Publikationen',
     href: '/presse',
-    desc: 'Medienmitteilungen des Vereins sowie Berichte in Sihltaler, Tages-Anzeiger Regional und Zürichsee-Zeitung.',
+    beschreibung: 'Medienmitteilungen des Vereins sowie Berichte in Sihltaler, Tages-Anzeiger Regional und Zürichsee-Zeitung.',
   },
 ];
 ---
@@ -40,37 +40,36 @@ const bereiche = [
       class="font-ui text-xs uppercase tracking-widest text-[var(--gv-accent)] font-semibold mb-1"
       data-cms-file="src/content/seiten/uebersichten.yaml"
       data-cms-path="vereinKicker"
-    >
-      {u.vereinKicker}
-    </div>
+      data-cms-hide-empty="true"
+    >{u.vereinKicker}</div>
     <h1
       class="font-book text-2xl sm:text-3xl font-semibold"
       data-cms-file="src/content/seiten/uebersichten.yaml"
       data-cms-path="vereinTitel"
-    >
-      {u.vereinTitel}
-    </h1>
+    >{u.vereinTitel}</h1>
     <p
       class="font-book text-base text-[var(--gv-muted)] mt-2 max-w-2xl"
       data-cms-file="src/content/seiten/uebersichten.yaml"
       data-cms-path="vereinIntro"
-    >
-      {u.vereinIntro}
-    </p>
+      data-cms-hide-empty="true"
+    >{u.vereinIntro}</p>
   </header>
 
   <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
-    {bereiche.map((b) => (
+    {bereiche.map((b, i) => (
       <a
         href={b.href}
         class="group block p-5 border border-[var(--gv-rule)] bg-[var(--gv-bg)] hover:border-[var(--gv-accent)] transition-colors"
       >
         <h2 class="font-book text-lg font-semibold group-hover:text-[var(--gv-accent)] transition-colors">
-          {b.title} →
+          <span data-cms-file="src/content/seiten/uebersichten.yaml" data-cms-path={`vereinBereiche.${i}.titel`}>{b.titel}</span> →
         </h2>
-        <p class="font-ui text-xs text-[var(--gv-muted)] mt-1.5 leading-relaxed">
-          {b.desc}
-        </p>
+        <p
+          class="font-ui text-xs text-[var(--gv-muted)] mt-1.5 leading-relaxed"
+          data-cms-file="src/content/seiten/uebersichten.yaml"
+          data-cms-path={`vereinBereiche.${i}.beschreibung`}
+          data-cms-hide-empty="true"
+        >{b.beschreibung}</p>
       </a>
     ))}
   </div>
@@ -78,10 +77,17 @@ const bereiche = [
   {startseite.statutenPdf && (
     <section class="p-5 border border-[var(--gv-rule)] bg-[var(--gv-surface)] flex flex-wrap items-center justify-between gap-4">
       <div>
-        <h2 class="font-book text-lg font-semibold">Statuten des Geschichtsvereins Adliswil</h2>
-        <p class="font-ui text-xs text-[var(--gv-muted)] mt-0.5">
-          Revidierte Fassung vom 24. Juni 2008
-        </p>
+        <h2
+          class="font-book text-lg font-semibold"
+          data-cms-file="src/content/seiten/uebersichten.yaml"
+          data-cms-path="vereinStatutenTitel"
+        >{u.vereinStatutenTitel ?? 'Statuten des Geschichtsvereins Adliswil'}</h2>
+        <p
+          class="font-ui text-xs text-[var(--gv-muted)] mt-0.5"
+          data-cms-file="src/content/seiten/uebersichten.yaml"
+          data-cms-path="vereinStatutenHinweis"
+          data-cms-hide-empty="true"
+        >{u.vereinStatutenHinweis ?? 'Revidierte Fassung vom 24. Juni 2008'}</p>
       </div>
       <PdfLink
         url={startseite.statutenPdf}

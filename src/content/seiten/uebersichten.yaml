@@ -1,6 +1,24 @@
 vereinKicker: Verein
 vereinTitel: Vereinsaktivitäten & Organisation
 vereinIntro: "Folgende Informationen rund um den Geschichtsverein Adliswil sind direkt zugänglich:"
+vereinBereiche:
+  - titel: Aktuelles
+    beschreibung: Hinweise zu Ausstellungen, Vorträgen, Generalversammlungen und Vereinsaktivitäten.
+    href: /aktuelles
+  - titel: Mitgliedschaft
+    beschreibung: Informationen zu Beitritt, Jahresbeiträgen (Einzel-, Familien- und Kollektivmitglieder) sowie Steuerbefreiung.
+    href: /mitgliedschaft
+  - titel: Vorstand & Revisoren
+    beschreibung: Zusammensetzung des Vorstands und der Rechnungsrevisoren (Wahl an der GV vom 23. November 2021) sowie Ehrenmitglied Heinz Binder.
+    href: /vorstand
+  - titel: Protokolle der Generalversammlungen
+    beschreibung: Öffentliches Archiv der GV-Protokolle mit Tätigkeitsberichten von 2006 bis 2023.
+    href: /protokolle
+  - titel: Presse & Publikationen
+    beschreibung: Medienmitteilungen des Vereins sowie Berichte in Sihltaler, Tages-Anzeiger Regional und Zürichsee-Zeitung.
+    href: /presse
+vereinStatutenTitel: Statuten des Geschichtsvereins Adliswil
+vereinStatutenHinweis: Revidierte Fassung vom 24. Juni 2008
 aktuellesTitel: Aktuelles & Veranstaltungen
 aktuellesAktivTitel: Meldungen 2024 / 2025 (letzter Website-Stand)
 aktuellesArchivTitel: Archivierte Meldungen (2023)
@@ -11,6 +29,25 @@ protokolleSammelTitel: Gesamtbände mit Tätigkeitsberichten
 protokolleEinzelTitel: Einzelprotokolle (2006–2023)
 projekteKicker: Projekte & Publikationen
 projekteTitel: Projekte zur Geschichte Adliswils
+projekteGeschichtenUntertitel: 33 Themen · PDF-Archiv
+projekteGeschichtenTitel: Adliswiler Geschichten
+projekteGeschichtenIntro: "Aufsätze, Zeitzeugenberichte und Quellensammlungen zu Adliswil – unter anderem:"
+projekteGeschichtenPunkte:
+  - Der Landesstreik 1918 in Adliswil
+  - Erinnerungen an die Ferienkolonie Schwellbrunn
+  - Von der Gemeindekanzlei zur modernen Stadtverwaltung
+  - Die Geschichte des Restaurant Grüt
+  - Das Jahrhundert-Hochwasser von 1910
+  - Die Adliswiler Landifahne von 1939 existiert noch!
+  - und über 25 weitere Beiträge
+projekteForschungUntertitel: 10 Berichte & Jahrhefte
+projekteForschungTitel: Forschungsprojekte
+projekteForschungIntro: "Grössere Dokumentationen und Publikationen des Geschichtsvereins:"
+projekteForschungPunkte:
+  - 50 Jahre Gemeinderat Adliswil (1974–2024)
+  - Das Flüchtlingsauffanglager Adliswil (1942–1945)
+  - 60. Jahrheft Pro Sihltal (2010) & Presseberichte (NZZ, Tages-Anzeiger, 24 Heures, Sihltaler)
+  - Verzeichnis der Lager im Kanton Zürich 1933–1950
 geschichtenTitel: Adliswiler Geschichten
 forschungTitel: Forschungsprojekte und Publikationen
 galerieKicker: Bildarchiv · Stand 07.05.2023

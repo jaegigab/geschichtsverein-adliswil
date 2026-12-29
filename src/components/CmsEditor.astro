@@ -228,6 +228,21 @@
         outline-offset: 2px;
         background-color: rgba(46, 110, 71, 0.06) !important;
       }
+      body[data-cms-editing="true"] [data-cms-hide-empty="true"]:empty {
+        display: inline-block;
+        min-width: 130px;
+        min-height: 1.2em;
+        border: 1px dashed #C9C0AE;
+        padding: 1px 6px;
+        border-radius: 2px;
+      }
+      body[data-cms-editing="true"] [data-cms-hide-empty="true"]:empty::before {
+        content: "[Leer – klicken zum Ausfüllen]";
+        color: #8A8377;
+        font-style: italic;
+        font-size: 11px;
+        font-family: "Inter", sans-serif;
+      }
       .gv-cms-image-wrap {
         position: relative !important;
       }

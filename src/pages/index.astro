@@ -11,6 +11,33 @@ const [startseite, aktuellesAll, geschichten, forschung] = await Promise.all([
 ]);
 
 const aktuelleMeldungen = aktuellesAll.filter((a) => !a.data.archiviert);
+const heroBildSrc = startseite.heroBild === undefined ? '/medien/banner-adliswil.jpg' : startseite.heroBild;
+const kacheln = startseite.kacheln ?? [
+  {
+    untertitel: `${geschichten.length} Beiträge · PDF-Archiv`,
+    titel: 'Adliswiler Geschichten',
+    beschreibung: 'Aufsätze und Erinnerungen zur Ortsgeschichte – vom Felseneggweg 1911 über die Seidenweberei bis zum Landesstreik 1918.',
+    href: '/adliswiler-geschichten',
+  },
+  {
+    untertitel: `${forschung.length} Publikationen & Berichte`,
+    titel: 'Forschungsprojekte',
+    beschreibung: '50 Jahre Gemeinderat (1974–2024) sowie Dokumentation zum Flüchtlingsauffanglager Adliswil (1942–1945).',
+    href: '/forschungsprojekte',
+  },
+  {
+    untertitel: '2006–2023 · Öffentlich',
+    titel: 'Protokolle & Berichte',
+    beschreibung: 'Protokolle der Generalversammlungen samt Tätigkeitsberichten als PDF-Dokumente.',
+    href: '/protokolle',
+  },
+  {
+    untertitel: '5 Bildrubriken',
+    titel: 'Historische Galerie',
+    beschreibung: 'Aufnahmen zu Personen, Gebäuden und Ortsansichten aus dem Vereinsarchiv.',
+    href: '/galerie',
+  },
+];
 ---
 
 <BaseLayout title="Startseite" description="Geschichtsverein Adliswil – Erforschung, Konservierung und Vermittlung der Ortsgeschichte von Adliswil und Umgebung.">
@@ -21,30 +48,43 @@ const aktuelleMeldungen = aktuellesAll.filter((a) => !a.data.archiviert);
           class="font-ui text-xs uppercase tracking-widest text-[var(--gv-accent)] font-semibold"
           data-cms-file="src/content/seiten/startseite.yaml"
           data-cms-path="heroKicker"
-        >
-          {startseite.heroKicker || 'Geschichtsverein Adliswil · Seit 2006'}
-        </div>
+          data-cms-hide-empty="true"
+        >{startseite.heroKicker ?? 'Geschichtsverein Adliswil · Seit 2006'}</div>
         <h1
           class="font-book text-2xl sm:text-3xl font-semibold leading-snug"
           data-cms-file="src/content/seiten/startseite.yaml"
           data-cms-path="heroTitel"
-        >
-          {startseite.heroTitel || 'Die Geschichte der Stadt Adliswil erforschen, bewahren und vermitteln.'}
-        </h1>
-        <p class="font-ui text-xs text-[var(--gv-muted)]">
-          Letzter Stand der Website:{' '}
-          <span data-cms-file="src/content/seiten/startseite.yaml" data-cms-path="standDatum">{startseite.standDatum}</span>
-          {' '}· Öffentliches Publikations- und Vereinsarchiv
-        </p>
+        >{startseite.heroTitel ?? 'Die Geschichte der Stadt Adliswil erforschen, bewahren und vermitteln.'}</h1>
+        <p
+          class="font-ui text-xs text-[var(--gv-muted)]"
+          data-cms-file="src/content/seiten/startseite.yaml"
+          data-cms-path="heroBeizeile"
+          data-cms-hide-empty="true"
+        >{startseite.heroBeizeile ?? `Letzter Stand der Website: ${startseite.standDatum} · Öffentliches Publikations- und Vereinsarchiv`}</p>
       </div>
-      <div class="md:col-span-5 min-h-[200px] border-t md:border-t-0 md:border-l border-[var(--gv-rule)] overflow-hidden">
-        <img
-          src="/medien/banner-adliswil.jpg"
-          alt="Historische Ansicht von Adliswil"
-          class="w-full h-full object-cover"
-          width="1920"
-          height="1080"
-        />
+      <div
+        class="md:col-span-5 min-h-[200px] border-t md:border-t-0 md:border-l border-[var(--gv-rule)] overflow-hidden bg-[var(--gv-surface)]"
+        data-cms-image-file="src/content/seiten/startseite.yaml"
+        data-cms-image-path="heroBild"
+        data-cms-upload-dir="public/medien/seiten"
+        data-cms-public-path="/medien/seiten/"
+        data-cms-has-image={heroBildSrc ? 'true' : 'false'}
+      >
+        <div data-cms-image-host="true" class="w-full h-full">
+          {heroBildSrc ? (
+            <img
+              src={heroBildSrc}
+              alt="Historische Ansicht von Adliswil"
+              class="w-full h-full object-cover"
+              width="1920"
+              height="1080"
+            />
+          ) : (
+            <div class="w-full h-full min-h-[200px] flex items-center justify-center font-ui text-xs font-semibold uppercase tracking-wider text-[var(--gv-accent)]">
+              Bild fehlt
+            </div>
+          )}
+        </div>
       </div>
     </div>
   </section>
@@ -56,9 +96,7 @@ const aktuelleMeldungen = aktuellesAll.filter((a) => !a.data.archiviert);
           class="font-book text-xl sm:text-2xl font-semibold pb-2 border-b border-[var(--gv-rule)]"
           data-cms-file="src/content/seiten/startseite.yaml"
           data-cms-path="ueberTitel"
-        >
-          {startseite.ueberTitel || 'Über den Geschichtsverein Adliswil'}
-        </h2>
+        >{startseite.ueberTitel ?? 'Über den Geschichtsverein Adliswil'}</h2>
         <div
           class="gv-prose"
           data-cms-paragraphs-file="src/content/seiten/startseite.yaml"
@@ -71,65 +109,30 @@ const aktuelleMeldungen = aktuellesAll.filter((a) => !a.data.archiviert);
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-        <a
-          href="/adliswiler-geschichten"
-          class="group block p-4 border border-[var(--gv-rule)] bg-[var(--gv-bg)] hover:border-[var(--gv-accent)] transition-colors"
-        >
-          <div class="font-cat text-xs uppercase tracking-wider text-[var(--gv-muted)] mb-1">
-            {geschichten.length} Beiträge · PDF-Archiv
-          </div>
-          <div class="font-book text-lg font-semibold group-hover:text-[var(--gv-accent)] transition-colors">
-            Adliswiler Geschichten
-          </div>
-          <p class="font-ui text-xs text-[var(--gv-muted)] mt-1.5 leading-relaxed">
-            Aufsätze und Erinnerungen zur Ortsgeschichte – vom Felseneggweg 1911 über die Seidenweberei bis zum Landesstreik 1918.
-          </p>
-        </a>
-
-        <a
-          href="/forschungsprojekte"
-          class="group block p-4 border border-[var(--gv-rule)] bg-[var(--gv-bg)] hover:border-[var(--gv-accent)] transition-colors"
-        >
-          <div class="font-cat text-xs uppercase tracking-wider text-[var(--gv-muted)] mb-1">
-            {forschung.length} Publikationen &amp; Berichte
-          </div>
-          <div class="font-book text-lg font-semibold group-hover:text-[var(--gv-accent)] transition-colors">
-            Forschungsprojekte
-          </div>
-          <p class="font-ui text-xs text-[var(--gv-muted)] mt-1.5 leading-relaxed">
-            50 Jahre Gemeinderat (1974–2024) sowie Dokumentation zum Flüchtlingsauffanglager Adliswil (1942–1945).
-          </p>
-        </a>
-
-        <a
-          href="/protokolle"
-          class="group block p-4 border border-[var(--gv-rule)] bg-[var(--gv-bg)] hover:border-[var(--gv-accent)] transition-colors"
-        >
-          <div class="font-cat text-xs uppercase tracking-wider text-[var(--gv-muted)] mb-1">
-            2006–2023 · Öffentlich
-          </div>
-          <div class="font-book text-lg font-semibold group-hover:text-[var(--gv-accent)] transition-colors">
-            Protokolle &amp; Berichte
-          </div>
-          <p class="font-ui text-xs text-[var(--gv-muted)] mt-1.5 leading-relaxed">
-            Protokolle der Generalversammlungen samt Tätigkeitsberichten als PDF-Dokumente.
-          </p>
-        </a>
-
-        <a
-          href="/galerie"
-          class="group block p-4 border border-[var(--gv-rule)] bg-[var(--gv-bg)] hover:border-[var(--gv-accent)] transition-colors"
-        >
-          <div class="font-cat text-xs uppercase tracking-wider text-[var(--gv-muted)] mb-1">
-            5 Bildrubriken
-          </div>
-          <div class="font-book text-lg font-semibold group-hover:text-[var(--gv-accent)] transition-colors">
-            Historische Galerie
-          </div>
-          <p class="font-ui text-xs text-[var(--gv-muted)] mt-1.5 leading-relaxed">
-            Aufnahmen zu Personen, Gebäuden und Ortsansichten aus dem Vereinsarchiv.
-          </p>
-        </a>
+        {kacheln.map((k, i) => (
+          <a
+            href={k.href}
+            class="group block p-4 border border-[var(--gv-rule)] bg-[var(--gv-bg)] hover:border-[var(--gv-accent)] transition-colors"
+          >
+            <div
+              class="font-cat text-xs uppercase tracking-wider text-[var(--gv-muted)] mb-1"
+              data-cms-file="src/content/seiten/startseite.yaml"
+              data-cms-path={`kacheln.${i}.untertitel`}
+              data-cms-hide-empty="true"
+            >{k.untertitel}</div>
+            <div
+              class="font-book text-lg font-semibold group-hover:text-[var(--gv-accent)] transition-colors"
+              data-cms-file="src/content/seiten/startseite.yaml"
+              data-cms-path={`kacheln.${i}.titel`}
+            >{k.titel}</div>
+            <p
+              class="font-ui text-xs text-[var(--gv-muted)] mt-1.5 leading-relaxed"
+              data-cms-file="src/content/seiten/startseite.yaml"
+              data-cms-path={`kacheln.${i}.beschreibung`}
+              data-cms-hide-empty="true"
+            >{k.beschreibung}</p>
+          </a>
+        ))}
       </div>
     </article>
 
@@ -139,9 +142,7 @@ const aktuelleMeldungen = aktuellesAll.filter((a) => !a.data.archiviert);
           class="font-ui text-xs uppercase tracking-widest font-semibold text-[var(--gv-accent)] pb-2 border-b-2 border-[var(--gv-accent)]"
           data-cms-file="src/content/seiten/startseite.yaml"
           data-cms-path="aktuellesTitel"
-        >
-          {startseite.aktuellesTitel || 'Aktuelles'}
-        </h2>
+        >{startseite.aktuellesTitel ?? 'Aktuelles'}</h2>
         <div class="divide-y divide-[var(--gv-rule)]">
           {aktuelleMeldungen.map((entry) => {
             const item = entry.data;
@@ -170,9 +171,11 @@ const aktuelleMeldungen = aktuellesAll.filter((a) => !a.data.archiviert);
       </div>
 
       <div class="pt-2 border-t border-[var(--gv-rule)] space-y-2.5">
-        <div class="font-ui text-xs uppercase tracking-wider font-semibold text-[var(--gv-ink)]">
-          Vereinsdokumente
-        </div>
+        <div
+          class="font-ui text-xs uppercase tracking-wider font-semibold text-[var(--gv-ink)]"
+          data-cms-file="src/content/seiten/startseite.yaml"
+          data-cms-path="vereinsdokumenteTitel"
+        >{startseite.vereinsdokumenteTitel ?? 'Vereinsdokumente'}</div>
         {startseite.statutenPdf && (
           <div>
             <PdfLink url={startseite.statutenPdf} label="Statuten (24.06.2008)" sizeFormatted={startseite.statutenGroesse || ''} />

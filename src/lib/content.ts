@@ -5,8 +5,22 @@ export interface StartseiteData {
   tagline: string;
   heroKicker?: string;
   heroTitel?: string;
+  heroBeizeile?: string;
+  heroBild?: string | null;
   ueberTitel?: string;
   aktuellesTitel?: string;
+  vereinsdokumenteTitel?: string;
+  kacheln?: Array<{
+    untertitel: string;
+    titel: string;
+    beschreibung: string;
+    href: string;
+  }>;
+  footerBeschreibung?: string;
+  footerSpalte2Titel?: string;
+  footerSpalte3Titel?: string;
+  footerCopyright?: string;
+  footerHinweis?: string;
   email: string;
   standDatum: string;
   statutenPdf?: string | null;
@@ -110,6 +124,13 @@ export interface UebersichtenData {
   vereinKicker: string;
   vereinTitel: string;
   vereinIntro: string;
+  vereinBereiche?: Array<{
+    titel: string;
+    beschreibung: string;
+    href: string;
+  }>;
+  vereinStatutenTitel?: string;
+  vereinStatutenHinweis?: string;
   aktuellesTitel: string;
   aktuellesAktivTitel: string;
   aktuellesArchivTitel: string;
@@ -120,6 +141,14 @@ export interface UebersichtenData {
   protokolleEinzelTitel: string;
   projekteKicker: string;
   projekteTitel: string;
+  projekteGeschichtenUntertitel?: string;
+  projekteGeschichtenTitel?: string;
+  projekteGeschichtenIntro?: string;
+  projekteGeschichtenPunkte?: string[];
+  projekteForschungUntertitel?: string;
+  projekteForschungTitel?: string;
+  projekteForschungIntro?: string;
+  projekteForschungPunkte?: string[];
   geschichtenTitel: string;
   forschungTitel: string;
   galerieKicker: string;

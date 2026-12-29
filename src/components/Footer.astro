@@ -11,12 +11,13 @@ const [startseite, kontakt] = await Promise.all([getStartseite(), getKontakt()])
         class="font-book text-sm font-semibold text-[var(--gv-ink)]"
         data-cms-file="src/content/seiten/startseite.yaml"
         data-cms-path="siteName"
-      >
-        {startseite.siteName}
-      </div>
-      <p class="leading-relaxed">
-        Erforschung der Adliswiler Geschichte und Aufbewahrung historischer Dokumente und Objekte.
-      </p>
+      >{startseite.siteName}</div>
+      <p
+        class="leading-relaxed"
+        data-cms-file="src/content/seiten/startseite.yaml"
+        data-cms-path="footerBeschreibung"
+        data-cms-hide-empty="true"
+      >{startseite.footerBeschreibung ?? 'Erforschung der Adliswiler Geschichte und Aufbewahrung historischer Dokumente und Objekte.'}</p>
       <p>
         E-Mail:
         <a
@@ -24,14 +25,16 @@ const [startseite, kontakt] = await Promise.all([getStartseite(), getKontakt()])
           class="text-[var(--gv-accent)] hover:underline"
           data-cms-file="src/content/seiten/startseite.yaml"
           data-cms-path="email"
-        >
-          {startseite.email}
-        </a>
+        >{startseite.email}</a>
       </p>
     </div>
 
     <div class="space-y-1.5">
-      <div class="uppercase tracking-wider font-semibold text-[var(--gv-ink)] mb-2">Archiv &amp; Verein</div>
+      <div
+        class="uppercase tracking-wider font-semibold text-[var(--gv-ink)] mb-2"
+        data-cms-file="src/content/seiten/startseite.yaml"
+        data-cms-path="footerSpalte2Titel"
+      >{startseite.footerSpalte2Titel ?? 'Archiv & Verein'}</div>
       <ul class="space-y-1">
         <li><a href="/adliswiler-geschichten" class="hover:text-[var(--gv-accent)] hover:underline">Adliswiler Geschichten</a></li>
         <li><a href="/forschungsprojekte" class="hover:text-[var(--gv-accent)] hover:underline">Forschungsprojekte</a></li>
@@ -47,7 +50,11 @@ const [startseite, kontakt] = await Promise.all([getStartseite(), getKontakt()])
     </div>
 
     <div class="space-y-1.5">
-      <div class="uppercase tracking-wider font-semibold text-[var(--gv-ink)] mb-2">Kontakt &amp; Bank</div>
+      <div
+        class="uppercase tracking-wider font-semibold text-[var(--gv-ink)] mb-2"
+        data-cms-file="src/content/seiten/startseite.yaml"
+        data-cms-path="footerSpalte3Titel"
+      >{startseite.footerSpalte3Titel ?? 'Kontakt & Bank'}</div>
       <p data-cms-file="src/content/seiten/kontakt.yaml" data-cms-path="ansprechperson">{kontakt.ansprechperson}</p>
       <p>
         <span data-cms-file="src/content/seiten/kontakt.yaml" data-cms-path="strasse">{kontakt.strasse}</span>,{' '}
@@ -59,9 +66,17 @@ const [startseite, kontakt] = await Promise.all([getStartseite(), getKontakt()])
   </div>
 
   <div class="border-t border-[var(--gv-rule)] py-3 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-2 text-[11px]">
-    <span>© Geschichtsverein Adliswil · Gegründet am 30. August 2006</span>
+    <span
+      data-cms-file="src/content/seiten/startseite.yaml"
+      data-cms-path="footerCopyright"
+      data-cms-hide-empty="true"
+    >{startseite.footerCopyright ?? '© Geschichtsverein Adliswil · Gegründet am 30. August 2006'}</span>
     <span class="flex items-center gap-3">
-      <span>Archivstand wiederhergestellt aus Web-Archiven (2023–2025)</span>
+      <span
+        data-cms-file="src/content/seiten/startseite.yaml"
+        data-cms-path="footerHinweis"
+        data-cms-hide-empty="true"
+      >{startseite.footerHinweis ?? 'Archivstand wiederhergestellt aus Web-Archiven (2023–2025)'}</span>
       <a href="/redaktion" class="text-[var(--gv-muted)] hover:text-[var(--gv-accent)] hover:underline">Redaktion</a>
     </span>
   </div>

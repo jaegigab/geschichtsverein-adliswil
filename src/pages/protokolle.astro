@@ -24,9 +24,8 @@ const [{ sammelbaende, einzelne }, u] = await Promise.all([getAllProtokolle(), g
           class="font-cat text-xs px-2.5 py-1 border border-[var(--gv-rule)] bg-[var(--gv-surface)] text-[var(--gv-muted)]"
           data-cms-file="src/content/seiten/uebersichten.yaml"
           data-cms-path="protokolleStand"
-        >
-          {u.protokolleStand}
-        </span>
+          data-cms-hide-empty="true"
+        >{u.protokolleStand ?? ''}</span>
         <div data-cms-add-container="protokolle" data-cms-add-label="+ Neues Protokoll (PDF)"></div>
       </div>
     </div>
@@ -34,9 +33,8 @@ const [{ sammelbaende, einzelne }, u] = await Promise.all([getAllProtokolle(), g
       class="font-book text-base text-[var(--gv-muted)] mt-2"
       data-cms-file="src/content/seiten/uebersichten.yaml"
       data-cms-path="protokolleIntro"
-    >
-      {u.protokolleIntro}
-    </p>
+      data-cms-hide-empty="true"
+    >{u.protokolleIntro ?? ''}</p>
   </header>
 
   <div class="space-y-8">

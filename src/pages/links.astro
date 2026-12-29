@@ -14,16 +14,13 @@ const partner = indexed.filter((i) => i.gruppe === 'partner');
       class="font-ui text-xs uppercase tracking-widest text-[var(--gv-accent)] font-semibold mb-1"
       data-cms-file="src/content/seiten/links.yaml"
       data-cms-path="kicker"
-    >
-      {links.kicker || 'Vernetzung'}
-    </div>
+      data-cms-hide-empty="true"
+    >{links.kicker ?? 'Vernetzung'}</div>
     <h1
       class="font-book text-2xl sm:text-3xl font-semibold"
       data-cms-file="src/content/seiten/links.yaml"
       data-cms-path="titel"
-    >
-      {links.titel || 'Links & Partnerorganisationen'}
-    </h1>
+    >{links.titel ?? 'Links & Partnerorganisationen'}</h1>
   </header>
 
   <div class="space-y-8">
@@ -32,9 +29,8 @@ const partner = indexed.filter((i) => i.gruppe === 'partner');
         class="font-book text-base leading-relaxed text-[var(--gv-ink)] max-w-3xl"
         data-cms-file="src/content/seiten/links.yaml"
         data-cms-path="stadtIntro"
-      >
-        {links.stadtIntro}
-      </p>
+        data-cms-hide-empty="true"
+      >{links.stadtIntro ?? ''}</p>
       <div class="grid grid-cols-1 gap-4">
         {stadt.map((item) => (
           <a
@@ -66,9 +62,8 @@ const partner = indexed.filter((i) => i.gruppe === 'partner');
         class="font-book text-base leading-relaxed text-[var(--gv-ink)] max-w-3xl"
         data-cms-file="src/content/seiten/links.yaml"
         data-cms-path="partnerIntro"
-      >
-        {links.partnerIntro}
-      </p>
+        data-cms-hide-empty="true"
+      >{links.partnerIntro ?? ''}</p>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
         {partner.map((item) => (
           <a

@@ -19,9 +19,7 @@ const [m, k, startseite] = await Promise.all([
       class="font-book text-2xl sm:text-3xl font-semibold"
       data-cms-file="src/content/seiten/mitgliedschaft.yaml"
       data-cms-path="titel"
-    >
-      {m.titel || 'Mitgliedschaft im Geschichtsverein Adliswil'}
-    </h1>
+    >{m.titel ?? 'Mitgliedschaft im Geschichtsverein Adliswil'}</h1>
   </header>
 
   <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
@@ -31,9 +29,7 @@ const [m, k, startseite] = await Promise.all([
           class="font-book text-xl font-semibold"
           data-cms-file="src/content/seiten/mitgliedschaft.yaml"
           data-cms-path="werTitel"
-        >
-          {m.werTitel || 'Wer kann Mitglied werden?'}
-        </h2>
+        >{m.werTitel ?? 'Wer kann Mitglied werden?'}</h2>
         <div
           class="gv-prose"
           data-cms-paragraphs-file="src/content/seiten/mitgliedschaft.yaml"
@@ -55,9 +51,7 @@ const [m, k, startseite] = await Promise.all([
           class="font-book text-xl font-semibold"
           data-cms-file="src/content/seiten/mitgliedschaft.yaml"
           data-cms-path="beitragTitel"
-        >
-          {m.beitragTitel || 'Wie hoch ist der Mitgliederbeitrag?'}
-        </h2>
+        >{m.beitragTitel ?? 'Wie hoch ist der Mitgliederbeitrag?'}</h2>
         <div class="border border-[var(--gv-rule)] divide-y divide-[var(--gv-rule)] bg-[var(--gv-bg)]">
           {m.kategorien.map((b, i) => (
             <div class="px-4 py-3 flex flex-wrap items-center justify-between gap-2">
@@ -73,9 +67,7 @@ const [m, k, startseite] = await Promise.all([
           class="font-book text-lg font-semibold"
           data-cms-file="src/content/seiten/mitgliedschaft.yaml"
           data-cms-path="spendenTitel"
-        >
-          {m.spendenTitel || 'Spenden und Steuerbefreiung'}
-        </h2>
+        >{m.spendenTitel ?? 'Spenden und Steuerbefreiung'}</h2>
         <p
           class="font-book text-sm leading-relaxed text-[var(--gv-muted)]"
           data-cms-file="src/content/seiten/mitgliedschaft.yaml"
@@ -92,9 +84,7 @@ const [m, k, startseite] = await Promise.all([
           class="font-ui text-xs uppercase tracking-widest font-semibold text-[var(--gv-accent)] pb-2 border-b-2 border-[var(--gv-accent)]"
           data-cms-file="src/content/seiten/mitgliedschaft.yaml"
           data-cms-path="beitrittTitel"
-        >
-          {m.beitrittTitel || 'Beitritt & Bankverbindung'}
-        </h2>
+        >{m.beitrittTitel ?? 'Beitritt & Bankverbindung'}</h2>
         <p class="font-ui text-xs text-[var(--gv-muted)] leading-relaxed">
           Melden Sie sich gerne über das Kontaktformular oder per E-Mail an{' '}
           <a href={`mailto:${startseite.email}`} class="text-[var(--gv-accent)] hover:underline">{startseite.email}</a>.
@@ -119,16 +109,13 @@ const [m, k, startseite] = await Promise.all([
             class="font-book text-base font-semibold"
             data-cms-file="src/content/seiten/mitgliedschaft.yaml"
             data-cms-path="statutenTitel"
-          >
-            {m.statutenTitel || 'Statuten'}
-          </div>
+          >{m.statutenTitel ?? 'Statuten'}</div>
           <p
             class="font-ui text-xs text-[var(--gv-muted)]"
             data-cms-file="src/content/seiten/mitgliedschaft.yaml"
             data-cms-path="statutenHinweis"
-          >
-            {m.statutenHinweis || 'Revidierte Fassung vom 24. Juni 2008'}
-          </p>
+            data-cms-hide-empty="true"
+          >{m.statutenHinweis ?? 'Revidierte Fassung vom 24. Juni 2008'}</p>
           <PdfLink url={startseite.statutenPdf} label="Statuten öffnen" sizeFormatted={startseite.statutenGroesse || ''} />
         </div>
       )}

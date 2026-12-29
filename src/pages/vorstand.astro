@@ -16,16 +16,13 @@ const v = await getVorstand();
       class="font-book text-2xl sm:text-3xl font-semibold"
       data-cms-file="src/content/seiten/vorstand.yaml"
       data-cms-path="titel"
-    >
-      {v.titel || 'Vorstand & Rechnungsrevisoren'}
-    </h1>
+    >{v.titel ?? 'Vorstand & Rechnungsrevisoren'}</h1>
     <p
       class="font-ui text-xs text-[var(--gv-muted)] mt-1.5"
       data-cms-file="src/content/seiten/vorstand.yaml"
       data-cms-path="wahlHinweis"
-    >
-      {v.wahlHinweis}
-    </p>
+      data-cms-hide-empty="true"
+    >{v.wahlHinweis ?? ''}</p>
   </header>
 
   <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
@@ -56,9 +53,7 @@ const v = await getVorstand();
           class="px-4 py-2.5 bg-[var(--gv-surface)] border-b border-[var(--gv-rule)] font-ui text-xs uppercase tracking-wider font-semibold text-[var(--gv-ink)]"
           data-cms-file="src/content/seiten/vorstand.yaml"
           data-cms-path="revisorenTitel"
-        >
-          {v.revisorenTitel || 'Rechnungsrevisoren'}
-        </div>
+        >{v.revisorenTitel ?? 'Rechnungsrevisoren'}</div>
         <div class="px-4 py-3 divide-y divide-[var(--gv-rule)] font-book text-base">
           {v.revisoren.map((r, i) => (
             <div class="py-1.5" data-cms-file="src/content/seiten/vorstand.yaml" data-cms-path={`revisoren.${i}`}>{r}</div>
@@ -71,9 +66,7 @@ const v = await getVorstand();
           class="font-ui text-xs uppercase tracking-wider font-semibold text-[var(--gv-accent)] mb-3"
           data-cms-file="src/content/seiten/vorstand.yaml"
           data-cms-path="ehrenmitgliedTitel"
-        >
-          {v.ehrenmitgliedTitel || 'Ehrenmitglied'}
-        </div>
+        >{v.ehrenmitgliedTitel ?? 'Ehrenmitglied'}</div>
         <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
           <div class="sm:col-span-4">
             <ImageSlot

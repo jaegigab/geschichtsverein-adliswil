@@ -15,38 +15,39 @@ const [geschichten, forschung, u] = await Promise.all([
       class="font-ui text-xs uppercase tracking-widest text-[var(--gv-accent)] font-semibold mb-1"
       data-cms-file="src/content/seiten/uebersichten.yaml"
       data-cms-path="projekteKicker"
-    >
-      {u.projekteKicker}
-    </div>
+      data-cms-hide-empty="true"
+    >{u.projekteKicker}</div>
     <h1
       class="font-book text-2xl sm:text-3xl font-semibold"
       data-cms-file="src/content/seiten/uebersichten.yaml"
       data-cms-path="projekteTitel"
-    >
-      {u.projekteTitel}
-    </h1>
+    >{u.projekteTitel}</h1>
   </header>
 
   <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
     <section class="border border-[var(--gv-rule)] bg-[var(--gv-bg)] p-6 flex flex-col justify-between space-y-5">
       <div class="space-y-3">
-        <div class="font-cat text-xs uppercase tracking-wider text-[var(--gv-muted)]">
-          {geschichten.length} Themen · PDF-Archiv
-        </div>
-        <h2 class="font-book text-2xl font-semibold text-[var(--gv-ink)]">
-          Adliswiler Geschichten
-        </h2>
-        <p class="font-book text-sm text-[var(--gv-muted)] leading-relaxed">
-          Aufsätze, Zeitzeugenberichte und Quellensammlungen zu Adliswil – unter anderem:
-        </p>
+        <div
+          class="font-cat text-xs uppercase tracking-wider text-[var(--gv-muted)]"
+          data-cms-file="src/content/seiten/uebersichten.yaml"
+          data-cms-path="projekteGeschichtenUntertitel"
+          data-cms-hide-empty="true"
+        >{u.projekteGeschichtenUntertitel ?? `${geschichten.length} Themen · PDF-Archiv`}</div>
+        <h2
+          class="font-book text-2xl font-semibold text-[var(--gv-ink)]"
+          data-cms-file="src/content/seiten/uebersichten.yaml"
+          data-cms-path="projekteGeschichtenTitel"
+        >{u.projekteGeschichtenTitel ?? 'Adliswiler Geschichten'}</h2>
+        <p
+          class="font-book text-sm text-[var(--gv-muted)] leading-relaxed"
+          data-cms-file="src/content/seiten/uebersichten.yaml"
+          data-cms-path="projekteGeschichtenIntro"
+          data-cms-hide-empty="true"
+        >{u.projekteGeschichtenIntro ?? 'Aufsätze, Zeitzeugenberichte und Quellensammlungen zu Adliswil – unter anderem:'}</p>
         <ul class="list-disc pl-5 space-y-1 font-book text-sm text-[var(--gv-ink)]">
-          <li>Der Landesstreik 1918 in Adliswil</li>
-          <li>Erinnerungen an die Ferienkolonie Schwellbrunn</li>
-          <li>Von der Gemeindekanzlei zur modernen Stadtverwaltung</li>
-          <li>Die Geschichte des Restaurant Grüt</li>
-          <li>Das Jahrhundert-Hochwasser von 1910</li>
-          <li>Die Adliswiler Landifahne von 1939 existiert noch!</li>
-          <li>und über 25 weitere Beiträge</li>
+          {(u.projekteGeschichtenPunkte ?? []).map((pt, i) => (
+            <li data-cms-file="src/content/seiten/uebersichten.yaml" data-cms-path={`projekteGeschichtenPunkte.${i}`}>{pt}</li>
+          ))}
         </ul>
       </div>
       <div>
@@ -61,20 +62,27 @@ const [geschichten, forschung, u] = await Promise.all([
 
     <section class="border border-[var(--gv-rule)] bg-[var(--gv-surface)] p-6 flex flex-col justify-between space-y-5">
       <div class="space-y-3">
-        <div class="font-cat text-xs uppercase tracking-wider text-[var(--gv-muted)]">
-          {forschung.length} Berichte &amp; Jahrhefte
-        </div>
-        <h2 class="font-book text-2xl font-semibold text-[var(--gv-ink)]">
-          Forschungsprojekte
-        </h2>
-        <p class="font-book text-sm text-[var(--gv-muted)] leading-relaxed">
-          Grössere Dokumentationen und Publikationen des Geschichtsvereins:
-        </p>
+        <div
+          class="font-cat text-xs uppercase tracking-wider text-[var(--gv-muted)]"
+          data-cms-file="src/content/seiten/uebersichten.yaml"
+          data-cms-path="projekteForschungUntertitel"
+          data-cms-hide-empty="true"
+        >{u.projekteForschungUntertitel ?? `${forschung.length} Berichte & Jahrhefte`}</div>
+        <h2
+          class="font-book text-2xl font-semibold text-[var(--gv-ink)]"
+          data-cms-file="src/content/seiten/uebersichten.yaml"
+          data-cms-path="projekteForschungTitel"
+        >{u.projekteForschungTitel ?? 'Forschungsprojekte'}</h2>
+        <p
+          class="font-book text-sm text-[var(--gv-muted)] leading-relaxed"
+          data-cms-file="src/content/seiten/uebersichten.yaml"
+          data-cms-path="projekteForschungIntro"
+          data-cms-hide-empty="true"
+        >{u.projekteForschungIntro ?? 'Grössere Dokumentationen und Publikationen des Geschichtsvereins:'}</p>
         <ul class="list-disc pl-5 space-y-1 font-book text-sm text-[var(--gv-ink)]">
-          <li>50 Jahre Gemeinderat Adliswil (1974–2024)</li>
-          <li>Das Flüchtlingsauffanglager Adliswil (1942–1945)</li>
-          <li>60. Jahrheft Pro Sihltal (2010) &amp; Presseberichte (NZZ, Tages-Anzeiger, 24 Heures, Sihltaler)</li>
-          <li>Verzeichnis der Lager im Kanton Zürich 1933–1950</li>
+          {(u.projekteForschungPunkte ?? []).map((pt, i) => (
+            <li data-cms-file="src/content/seiten/uebersichten.yaml" data-cms-path={`projekteForschungPunkte.${i}`}>{pt}</li>
+          ))}
         </ul>
       </div>
       <div>
