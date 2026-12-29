@@ -94,9 +94,13 @@ function formatPdfLabel(label: string, dateiPath: string, count: number): string
 
             <div class:list={[hasImageSlot ? 'md:col-span-9' : 'md:col-span-12', 'space-y-4']}>
               {item.absaetze.length > 0 ? (
-                <div class="gv-prose text-[15.5px]">
-                  {item.absaetze.map((p, pi) => (
-                    <p data-cms-file={file} data-cms-path={`absaetze.${pi}`}>{p}</p>
+                <div
+                  class="gv-prose text-[15.5px]"
+                  data-cms-paragraphs-file={file}
+                  data-cms-paragraphs-path="absaetze"
+                >
+                  {item.absaetze.map((p) => (
+                    <p>{p}</p>
                   ))}
                 </div>
               ) : (

@@ -18,7 +18,7 @@ export const prerender = false;
 interface TextChangeInput {
   file: string;
   path: string;
-  value: string | null;
+  value: string | string[] | null;
 }
 
 interface UploadInput {
@@ -67,7 +67,20 @@ export const POST: APIRoute = async ({ request }) => {
     if (typeof ch.path !== 'string' || !ch.path.trim()) {
       return jsonResponse({ ok: false, error: 'Ungültiger Feldpfad.' }, 400);
     }
-    if (ch.value !== null && typeof ch.value !== 'string') {
+    if (Array.isArray(ch.value)) {
+      if (ch.value.length > 200) {
+        return jsonResponse({ ok: false, error: `Zu viele Absätze für ${ch.path} (max. 200).` }, 400);
+      }
+      const cleaned: string[] = [];
+      for (const item of ch.value) {
+        if (typeof item !== 'string' || item.length > 20000) {
+          return jsonResponse({ ok: false, error: `Ungültiger Absatzwert für ${ch.path}.` }, 400);
+        }
+        const trimmed = item.trim();
+        if (trimmed) cleaned.push(trimmed);
+      }
+      ch.value = cleaned;
+    } else if (ch.value !== null && typeof ch.value !== 'string') {
       return jsonResponse({ ok: false, error: `Ungültiger Feldwert für ${ch.path}.` }, 400);
     }
     const list = groupedChanges.get(ch.file) || [];

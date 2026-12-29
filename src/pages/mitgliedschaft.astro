@@ -34,9 +34,15 @@ const [m, k, startseite] = await Promise.all([
         >
           {m.werTitel || 'Wer kann Mitglied werden?'}
         </h2>
-        {m.einleitung.map((p, i) => (
-          <p data-cms-file="src/content/seiten/mitgliedschaft.yaml" data-cms-path={`einleitung.${i}`}>{p}</p>
-        ))}
+        <div
+          class="gv-prose"
+          data-cms-paragraphs-file="src/content/seiten/mitgliedschaft.yaml"
+          data-cms-paragraphs-path="einleitung"
+        >
+          {m.einleitung.map((p) => (
+            <p>{p}</p>
+          ))}
+        </div>
         <ul class="list-disc pl-5 space-y-1.5 font-book text-base text-[var(--gv-ink)]">
           {m.beitraegePunkte.map((pt, i) => (
             <li data-cms-file="src/content/seiten/mitgliedschaft.yaml" data-cms-path={`beitraegePunkte.${i}`}>{pt}</li>

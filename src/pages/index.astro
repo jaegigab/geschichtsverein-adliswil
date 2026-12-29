@@ -51,7 +51,7 @@ const aktuelleMeldungen = aktuellesAll.filter((a) => !a.data.archiviert);
 
   <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
     <article class="md:col-span-8 space-y-6">
-      <div class="space-y-4 gv-prose">
+      <div class="space-y-4">
         <h2
           class="font-book text-xl sm:text-2xl font-semibold pb-2 border-b border-[var(--gv-rule)]"
           data-cms-file="src/content/seiten/startseite.yaml"
@@ -59,9 +59,15 @@ const aktuelleMeldungen = aktuellesAll.filter((a) => !a.data.archiviert);
         >
           {startseite.ueberTitel || 'Über den Geschichtsverein Adliswil'}
         </h2>
-        {startseite.einleitung.map((para, i) => (
-          <p data-cms-file="src/content/seiten/startseite.yaml" data-cms-path={`einleitung.${i}`}>{para}</p>
-        ))}
+        <div
+          class="gv-prose"
+          data-cms-paragraphs-file="src/content/seiten/startseite.yaml"
+          data-cms-paragraphs-path="einleitung"
+        >
+          {startseite.einleitung.map((para) => (
+            <p>{para}</p>
+          ))}
+        </div>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">

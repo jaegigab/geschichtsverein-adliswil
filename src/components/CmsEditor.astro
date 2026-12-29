@@ -1,6 +1,6 @@
 <!-- Client-seitiger Redaktionsmodus: Zero-Footprint für anonyme Besucher -->
 <script>
-  type PendingTextMap = Map<string, { file: string; path: string; value: string | null; original: string; el: HTMLElement }>;
+  type PendingTextMap = Map<string, { file: string; path: string; value: string | string[] | null; original: string | string[]; el: HTMLElement }>;
   type PendingUploadMap = Map<string, { targetPath: string; base64: string; publicUrl: string }>;
 
   interface MeResponse {
@@ -197,6 +197,31 @@
         outline: 2px solid #7A2E2E;
         outline-offset: 2px;
         background-color: #FFFDF8;
+      }
+      body[data-cms-editing="true"] [data-cms-paragraphs-file][data-cms-paragraphs-path] {
+        cursor: text !important;
+        transition: outline 0.12s, background-color 0.12s;
+        border-radius: 2px;
+      }
+      body[data-cms-editing="true"] [data-cms-paragraphs-file][data-cms-paragraphs-path]:hover {
+        outline: 1.5px dashed #7A2E2E;
+        outline-offset: 4px;
+        background-color: rgba(122, 46, 46, 0.035);
+      }
+      .gv-cms-prose-textarea {
+        width: 100%;
+        box-sizing: border-box;
+        font-family: "Source Serif 4", Georgia, serif;
+        font-size: 15.5px;
+        line-height: 1.72;
+        color: #1E1D1A;
+        background-color: #FFFDF8;
+        border: 2px solid #7A2E2E;
+        border-radius: 3px;
+        padding: 10px 12px;
+        resize: vertical;
+        overflow: hidden;
+        outline: none;
       }
       [data-cms-dirty="true"] {
         outline: 2px solid #2E6E47 !important;
@@ -571,7 +596,7 @@
         if (e.key === 'Escape') {
           e.preventDefault();
           const current = pendingText.get(key);
-          el.textContent = current ? (current.value ?? '') : originalValue;
+          el.textContent = current && typeof current.value === 'string' ? current.value : originalValue;
           el.removeAttribute('contenteditable');
           hideInlineHint();
         }
@@ -596,6 +621,114 @@
     }
 
     document.querySelectorAll<HTMLElement>('[data-cms-file][data-cms-path]').forEach(bindTextElement);
+
+    // Mehr-Absatz-Editing (Word-artiges Enter-Verhalten für YAML-Arrays)
+    function extractParagraphs(container: HTMLElement): string[] {
+      const pNodes = Array.from(container.querySelectorAll('p'));
+      if (pNodes.length > 0) {
+        return pNodes
+          .map((p) => (p.textContent || '').replace(/\s+/g, ' ').trim())
+          .filter(Boolean);
+      }
+      const fallback = (container.textContent || '').replace(/\s+/g, ' ').trim();
+      return fallback ? [fallback] : [];
+    }
+
+    function renderParagraphs(container: HTMLElement, paragraphs: string[]) {
+      const pClass = container.dataset.cmsPClass || '';
+      container.innerHTML = '';
+      if (paragraphs.length === 0) {
+        const empty = document.createElement('p');
+        if (pClass) empty.className = pClass;
+        empty.textContent = '';
+        container.appendChild(empty);
+        return;
+      }
+      for (const text of paragraphs) {
+        const p = document.createElement('p');
+        if (pClass) p.className = pClass;
+        p.textContent = text;
+        container.appendChild(p);
+      }
+    }
+
+    function bindParagraphsElement(container: HTMLElement) {
+      const file = container.dataset.cmsParagraphsFile || '';
+      const path = container.dataset.cmsParagraphsPath || '';
+      if (!file || !path) return;
+      const key = `${file}::${path}`;
+      const originalParagraphs = extractParagraphs(container);
+      const originalJson = JSON.stringify(originalParagraphs);
+
+      container.addEventListener(
+        'click',
+        (e) => {
+          if (document.body.dataset.cmsEditing !== 'true') return;
+          if (container.dataset.cmsProseEditing === 'true') return;
+          e.preventDefault();
+          e.stopPropagation();
+
+          const currentParagraphs = extractParagraphs(container);
+          container.dataset.cmsProseEditing = 'true';
+
+          const ta = document.createElement('textarea');
+          ta.className = 'gv-cms-prose-textarea';
+          ta.value = currentParagraphs.join('\n\n');
+          container.innerHTML = '';
+          container.appendChild(ta);
+
+          const autoSize = () => {
+            ta.style.height = 'auto';
+            ta.style.height = `${Math.max(100, ta.scrollHeight + 4)}px`;
+          };
+          autoSize();
+          ta.addEventListener('input', autoSize);
+          ta.focus();
+          showInlineHint(container, 'Absätze bearbeiten · Enter = neuer Absatz · Esc = abbrechen · Klick ausserhalb = übernehmen');
+
+          let cancelled = false;
+          ta.addEventListener('keydown', (ke) => {
+            if (ke.key === 'Escape') {
+              ke.preventDefault();
+              cancelled = true;
+              delete container.dataset.cmsProseEditing;
+              renderParagraphs(container, currentParagraphs);
+              hideInlineHint();
+            }
+          });
+
+          ta.addEventListener('blur', () => {
+            if (cancelled) return;
+            delete container.dataset.cmsProseEditing;
+            hideInlineHint();
+
+            const nextParagraphs = ta.value
+              .split(/\r?\n+/)
+              .map((line) => line.replace(/\s+/g, ' ').trim())
+              .filter(Boolean);
+
+            renderParagraphs(container, nextParagraphs);
+            if (JSON.stringify(nextParagraphs) === originalJson) {
+              pendingText.delete(key);
+              container.removeAttribute('data-cms-dirty');
+            } else {
+              pendingText.set(key, {
+                file,
+                path,
+                value: nextParagraphs,
+                original: originalParagraphs,
+                el: container,
+              });
+              container.setAttribute('data-cms-dirty', 'true');
+            }
+            syncToolbar();
+          });
+        },
+        true,
+      );
+    }
+
+    document.querySelectorAll<HTMLElement>('[data-cms-paragraphs-file][data-cms-paragraphs-path]').forEach(bindParagraphsElement);
 
     // Direktes Foto-Hochladen auf jedem annotierten ImageSlot
     const filePicker = document.createElement('input');
