@@ -12,28 +12,49 @@ const avail = slotItems.filter((i) => i.available).length;
 
 <BaseLayout title="Ausstellungsraum" description="Ausstellungsraum des Geschichtsvereins Adliswil an der Badstrasse 5.">
   <header class="pb-4 mb-7 border-b border-[var(--gv-rule)]">
-    <div class="font-ui text-xs uppercase tracking-widest text-[var(--gv-accent)] font-semibold mb-1">
+    <div
+      class="font-ui text-xs uppercase tracking-widest text-[var(--gv-accent)] font-semibold mb-1"
+      data-cms-file="src/content/seiten/ausstellungsraum.yaml"
+      data-cms-path="adresse"
+    >
       {aus.adresse}
     </div>
     <h1 class="font-book text-2xl sm:text-3xl font-semibold">
       Ausstellungsraum Badstrasse 5
     </h1>
-    <p class="font-book text-base text-[var(--gv-muted)] mt-2 max-w-2xl">
+    <p
+      class="font-book text-base text-[var(--gv-muted)] mt-2 max-w-2xl"
+      data-cms-file="src/content/seiten/ausstellungsraum.yaml"
+      data-cms-path="aktuell"
+    >
       {aus.aktuell}
     </p>
   </header>
 
   <div class="space-y-8">
     <section class="p-5 border border-[var(--gv-rule)] bg-[var(--gv-surface)] gv-prose">
-      <p>{aus.beschreibung}</p>
+      <p data-cms-file="src/content/seiten/ausstellungsraum.yaml" data-cms-path="beschreibung">{aus.beschreibung}</p>
     </section>
 
     <section class="space-y-4">
-      <div class="flex flex-wrap items-baseline justify-between gap-2 pb-2 border-b border-[var(--gv-rule)]">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--gv-rule)]">
         <h2 class="font-book text-xl font-semibold">Eindrücke aus dem Ausstellungsraum</h2>
-        <span class="font-cat text-xs text-[var(--gv-muted)]">Raster vorbereitet · {avail} von {slotItems.length} Bildern</span>
+        <div class="flex flex-wrap items-center gap-3">
+          <span class="font-cat text-xs text-[var(--gv-muted)]">Raster vorbereitet · {avail} von {slotItems.length} Bildern</span>
+          <div
+            data-cms-add-container="galerie-item"
+            data-cms-add-label="+ Neues Foto hinzufügen"
+            data-cms-add-galerie="ausstellungsraum"
+          ></div>
+        </div>
       </div>
-      <GalleryGrid items={slotItems} columns="2" />
+      <GalleryGrid
+        items={slotItems}
+        columns="2"
+        cmsFile="src/content/seiten/ausstellungsraum.yaml"
+        cmsUploadDir="public/medien/seiten"
+        cmsPublicPath="/medien/seiten/"
+      />
     </section>
 
     <KontaktFormular

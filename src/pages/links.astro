@@ -3,8 +3,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { getLinks } from '../lib/content';
 
 const links = await getLinks();
-const stadt = links.eintraege.filter((i) => i.gruppe === 'stadt');
-const partner = links.eintraege.filter((i) => i.gruppe === 'partner');
+const indexed = links.eintraege.map((item, origIdx) => ({ ...item, origIdx }));
+const stadt = indexed.filter((i) => i.gruppe === 'stadt');
+const partner = indexed.filter((i) => i.gruppe === 'partner');
 ---
 
 <BaseLayout title="Links & Vernetzung" description="Vernetzung des Geschichtsvereins Adliswil mit der Stadt Adliswil und Partnervereinen.">
@@ -19,7 +20,11 @@ const partner = links.eintraege.filter((i) => i.gruppe === 'partner');
 
   <div class="space-y-8">
     <section class="space-y-4">
-      <p class="font-book text-base leading-relaxed text-[var(--gv-ink)] max-w-3xl">
+      <p
+        class="font-book text-base leading-relaxed text-[var(--gv-ink)] max-w-3xl"
+        data-cms-file="src/content/seiten/links.yaml"
+        data-cms-path="stadtIntro"
+      >
         {links.stadtIntro}
       </p>
       <div class="grid grid-cols-1 gap-4">
@@ -32,11 +37,15 @@ const partner = links.eintraege.filter((i) => i.gruppe === 'partner');
           >
             <div class="flex flex-wrap items-baseline justify-between gap-2">
               <h2 class="font-book text-xl font-semibold group-hover:text-[var(--gv-accent)] transition-colors">
-                {item.name} ↗
+                <span data-cms-file="src/content/seiten/links.yaml" data-cms-path={`eintraege.${item.origIdx}.name`}>{item.name}</span> ↗
               </h2>
               <span class="font-cat text-xs text-[var(--gv-muted)]">{item.url}</span>
             </div>
-            <p class="font-ui text-xs text-[var(--gv-muted)] mt-1.5 leading-relaxed">
+            <p
+              class="font-ui text-xs text-[var(--gv-muted)] mt-1.5 leading-relaxed"
+              data-cms-file="src/content/seiten/links.yaml"
+              data-cms-path={`eintraege.${item.origIdx}.beschreibung`}
+            >
               {item.beschreibung}
             </p>
           </a>
@@ -45,7 +54,11 @@ const partner = links.eintraege.filter((i) => i.gruppe === 'partner');
     </section>
 
     <section class="space-y-4">
-      <p class="font-book text-base leading-relaxed text-[var(--gv-ink)] max-w-3xl">
+      <p
+        class="font-book text-base leading-relaxed text-[var(--gv-ink)] max-w-3xl"
+        data-cms-file="src/content/seiten/links.yaml"
+        data-cms-path="partnerIntro"
+      >
         {links.partnerIntro}
       </p>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -57,9 +70,13 @@ const partner = links.eintraege.filter((i) => i.gruppe === 'partner');
             class="group block p-5 border border-[var(--gv-rule)] bg-[var(--gv-bg)] hover:border-[var(--gv-accent)] transition-colors space-y-2"
           >
             <h2 class="font-book text-lg font-semibold group-hover:text-[var(--gv-accent)] transition-colors">
-              {item.name} ↗
+              <span data-cms-file="src/content/seiten/links.yaml" data-cms-path={`eintraege.${item.origIdx}.name`}>{item.name}</span> ↗
             </h2>
-            <p class="font-ui text-xs text-[var(--gv-muted)] leading-relaxed">
+            <p
+              class="font-ui text-xs text-[var(--gv-muted)] leading-relaxed"
+              data-cms-file="src/content/seiten/links.yaml"
+              data-cms-path={`eintraege.${item.origIdx}.beschreibung`}
+            >
               {item.beschreibung}
             </p>
             <div class="font-cat text-[11px] text-[var(--gv-accent)] break-all pt-1">

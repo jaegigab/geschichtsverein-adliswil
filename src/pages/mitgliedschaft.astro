@@ -24,12 +24,12 @@ const [m, k, startseite] = await Promise.all([
     <article class="md:col-span-7 space-y-6">
       <section class="space-y-3 gv-prose">
         <h2 class="font-book text-xl font-semibold">Wer kann Mitglied werden?</h2>
-        {m.einleitung.map((p) => (
-          <p>{p}</p>
+        {m.einleitung.map((p, i) => (
+          <p data-cms-file="src/content/seiten/mitgliedschaft.yaml" data-cms-path={`einleitung.${i}`}>{p}</p>
         ))}
         <ul class="list-disc pl-5 space-y-1.5 font-book text-base text-[var(--gv-ink)]">
-          {m.beitraegePunkte.map((pt) => (
-            <li>{pt}</li>
+          {m.beitraegePunkte.map((pt, i) => (
+            <li data-cms-file="src/content/seiten/mitgliedschaft.yaml" data-cms-path={`beitraegePunkte.${i}`}>{pt}</li>
           ))}
         </ul>
       </section>
@@ -37,10 +37,10 @@ const [m, k, startseite] = await Promise.all([
       <section class="space-y-3">
         <h2 class="font-book text-xl font-semibold">Wie hoch ist der Mitgliederbeitrag?</h2>
         <div class="border border-[var(--gv-rule)] divide-y divide-[var(--gv-rule)] bg-[var(--gv-bg)]">
-          {m.kategorien.map((b) => (
+          {m.kategorien.map((b, i) => (
             <div class="px-4 py-3 flex flex-wrap items-center justify-between gap-2">
-              <span class="font-book text-base">{b.kategorie}</span>
-              <span class="font-cat text-sm font-semibold text-[var(--gv-accent)]">{b.betrag}</span>
+              <span class="font-book text-base" data-cms-file="src/content/seiten/mitgliedschaft.yaml" data-cms-path={`kategorien.${i}.kategorie`}>{b.kategorie}</span>
+              <span class="font-cat text-sm font-semibold text-[var(--gv-accent)]" data-cms-file="src/content/seiten/mitgliedschaft.yaml" data-cms-path={`kategorien.${i}.betrag`}>{b.betrag}</span>
             </div>
           ))}
         </div>
@@ -48,7 +48,11 @@ const [m, k, startseite] = await Promise.all([
 
       <section class="p-5 border border-[var(--gv-rule)] bg-[var(--gv-surface)] space-y-2">
         <h2 class="font-book text-lg font-semibold">Spenden und Steuerbefreiung</h2>
-        <p class="font-book text-sm leading-relaxed text-[var(--gv-muted)]">
+        <p
+          class="font-book text-sm leading-relaxed text-[var(--gv-muted)]"
+          data-cms-file="src/content/seiten/mitgliedschaft.yaml"
+          data-cms-path="steuerbefreiung"
+        >
           {m.steuerbefreiung}
         </p>
       </section>

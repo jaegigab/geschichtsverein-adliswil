@@ -7,6 +7,11 @@ interface Props {
   code?: string;
   aspect?: string;
   lightbox?: boolean;
+  cmsFile?: string;
+  cmsImagePath?: string;
+  cmsCaptionPath?: string;
+  cmsUploadDir?: string;
+  cmsPublicPath?: string;
 }
 
 const {
@@ -17,16 +22,29 @@ const {
   code = '',
   aspect = '4 / 3',
   lightbox = true,
+  cmsFile,
+  cmsImagePath,
+  cmsCaptionPath,
+  cmsUploadDir,
+  cmsPublicPath,
 } = Astro.props;
 ---
 
-<figure class="flex flex-col border border-[var(--gv-rule)] bg-[var(--gv-bg)] overflow-hidden">
+<figure
+  class="flex flex-col border border-[var(--gv-rule)] bg-[var(--gv-bg)] overflow-hidden"
+  data-cms-image-file={cmsFile && cmsImagePath ? cmsFile : undefined}
+  data-cms-image-path={cmsFile && cmsImagePath ? cmsImagePath : undefined}
+  data-cms-upload-dir={cmsFile && cmsImagePath ? cmsUploadDir : undefined}
+  data-cms-public-path={cmsFile && cmsImagePath ? cmsPublicPath : undefined}
+  data-cms-has-image={cmsFile && cmsImagePath ? (available && src ? 'true' : 'false') : undefined}
+>
   {available && src ? (
     lightbox ? (
       <button
         type="button"
         data-lightbox-src={src}
         data-lightbox-caption={caption || filename}
+        data-cms-image-host="true"
         class="group relative block w-full overflow-hidden bg-[var(--gv-surface)] cursor-zoom-in text-left"
         style={`aspect-ratio: ${aspect};`}
       >
@@ -38,7 +56,11 @@ const {
         />
       </button>
     ) : (
-      <div class="w-full overflow-hidden bg-[var(--gv-surface)]" style={`aspect-ratio: ${aspect};`}>
+      <div
+        data-cms-image-host="true"
+        class="w-full overflow-hidden bg-[var(--gv-surface)]"
+        style={`aspect-ratio: ${aspect};`}
+      >
         <img
           src={src}
           alt={caption || filename || 'Historische Abbildung'}
@@ -49,6 +71,7 @@ const {
     )
   ) : (
     <div
+      data-cms-image-host="true"
       class="w-full flex flex-col items-center justify-center p-4 text-center bg-[var(--gv-surface)] border-b border-dashed border-[var(--gv-rule-strong)]"
       style={`aspect-ratio: ${aspect};`}
     >
@@ -75,10 +98,14 @@ const {
     </div>
   )}
 
-  {(caption || code) && (
+  {(caption || code || (cmsFile && cmsCaptionPath)) && (
     <figcaption class="px-3.5 py-2.5 border-t border-[var(--gv-rule)] flex-1 flex flex-col justify-between gap-1">
-      {caption && (
-        <span class="font-book text-[13.5px] leading-snug text-[var(--gv-ink)]">
+      {(caption || (cmsFile && cmsCaptionPath)) && (
+        <span
+          class="font-book text-[13.5px] leading-snug text-[var(--gv-ink)]"
+          data-cms-file={cmsFile && cmsCaptionPath ? cmsFile : undefined}
+          data-cms-path={cmsFile && cmsCaptionPath ? cmsCaptionPath : undefined}
+        >
           {caption}
         </span>
       )}

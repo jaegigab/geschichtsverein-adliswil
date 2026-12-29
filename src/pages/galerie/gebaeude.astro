@@ -16,16 +16,25 @@ const avail = items.filter((i) => i.available).length;
       <a href="/galerie" class="hover:text-[var(--gv-accent)] hover:underline">Galerie</a> / <span class="text-[var(--gv-accent)] font-medium">{cat.titel}</span>
     </div>
     <div class="flex flex-wrap items-end justify-between gap-3">
-      <h1 class="font-book text-2xl sm:text-3xl font-semibold">Galerie: {cat.titel}</h1>
-      <span class="font-cat text-xs px-2.5 py-1 border border-[var(--gv-rule)] bg-[var(--gv-surface)] text-[var(--gv-muted)]">
-        {avail} von {items.length} Bildern wiederhergestellt
-      </span>
+      <h1 class="font-book text-2xl sm:text-3xl font-semibold">Galerie: <span data-cms-file="src/content/galerie/gebaeude.yaml" data-cms-path="titel">{cat.titel}</span></h1>
+      <div class="flex flex-wrap items-center gap-3">
+        <span class="font-cat text-xs px-2.5 py-1 border border-[var(--gv-rule)] bg-[var(--gv-surface)] text-[var(--gv-muted)]">
+          {avail} von {items.length} Bildern wiederhergestellt
+        </span>
+        <div data-cms-add-container="galerie-item" data-cms-add-label="+ Neues Foto hinzufügen" data-cms-add-galerie="gebaeude"></div>
+      </div>
     </div>
     <p class="font-book text-base text-[var(--gv-muted)] mt-2">
-      {cat.beschreibung} Die Original-Bildunterschriften und Dateinamen sind vollständig im Raster hinterlegt.
+      <span data-cms-file="src/content/galerie/gebaeude.yaml" data-cms-path="beschreibung">{cat.beschreibung}</span> Die Original-Bildunterschriften und Dateinamen sind vollständig im Raster hinterlegt.
     </p>
   </header>
 
-  <GalleryGrid items={items} columns="3" />
+  <GalleryGrid
+    items={items}
+    columns="3"
+    cmsFile="src/content/galerie/gebaeude.yaml"
+    cmsUploadDir="public/medien/galerie/gebaeude"
+    cmsPublicPath="/medien/galerie/gebaeude/"
+  />
   <LightboxDialog />
 </BaseLayout>

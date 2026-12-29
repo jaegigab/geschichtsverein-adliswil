@@ -28,9 +28,12 @@ function formatPdfLabel(label: string, dateiPath: string, count: number): string
       <h1 class="font-book text-2xl sm:text-3xl font-semibold">
         Adliswiler Geschichten
       </h1>
-      <span class="font-cat text-xs px-2.5 py-1 border border-[var(--gv-rule)] bg-[var(--gv-surface)] text-[var(--gv-muted)]">
-        Katalog · {geschichten.length} Beiträge
-      </span>
+      <div class="flex flex-wrap items-center gap-3">
+        <span class="font-cat text-xs px-2.5 py-1 border border-[var(--gv-rule)] bg-[var(--gv-surface)] text-[var(--gv-muted)]">
+          Katalog · {geschichten.length} Beiträge
+        </span>
+        <div data-cms-add-container="geschichten" data-cms-add-label="+ Neue Geschichte"></div>
+      </div>
     </div>
   </header>
 
@@ -52,6 +55,7 @@ function formatPdfLabel(label: string, dateiPath: string, count: number): string
   <div id="geschichten-list" class="space-y-6">
     {geschichten.map((entry, idx) => {
       const item = entry.data;
+      const file = `src/content/geschichten/${entry.id}.yaml`;
       const hasImageSlot = Boolean(item.bild || item.bildDateiname);
       return (
         <article
@@ -60,7 +64,7 @@ function formatPdfLabel(label: string, dateiPath: string, count: number): string
           class="geschichte-item border border-[var(--gv-rule)] bg-[var(--gv-bg)] p-5 sm:p-6 space-y-4"
         >
           <div class="flex flex-wrap items-baseline justify-between gap-2 pb-2.5 border-b border-[var(--gv-rule)]">
-            <h2 class="font-book text-xl font-semibold text-[var(--gv-ink)]">
+            <h2 class="font-book text-xl font-semibold text-[var(--gv-ink)]" data-cms-file={file} data-cms-path="titel">
               {item.titel}
             </h2>
             <span class="font-cat text-xs text-[var(--gv-muted)]">
@@ -76,6 +80,10 @@ function formatPdfLabel(label: string, dateiPath: string, count: number): string
                   available={Boolean(item.bild)}
                   filename={item.bildDateiname}
                   aspect="4 / 3"
+                  cmsFile={file}
+                  cmsImagePath="bild"
+                  cmsUploadDir={`public/medien/geschichten/${entry.id}`}
+                  cmsPublicPath={`/medien/geschichten/${entry.id}/`}
                 />
               </div>
             )}
@@ -83,8 +91,8 @@ function formatPdfLabel(label: string, dateiPath: string, count: number): string
             <div class:list={[hasImageSlot ? 'md:col-span-9' : 'md:col-span-12', 'space-y-4']}>
               {item.absaetze.length > 0 ? (
                 <div class="gv-prose text-[15.5px]">
-                  {item.absaetze.map((p) => (
-                    <p>{p}</p>
+                  {item.absaetze.map((p, pi) => (
+                    <p data-cms-file={file} data-cms-path={`absaetze.${pi}`}>{p}</p>
                   ))}
                 </div>
               ) : (

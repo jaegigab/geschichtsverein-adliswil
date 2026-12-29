@@ -15,9 +15,12 @@ const { sammelbaende, einzelne } = await getAllProtokolle();
       <h1 class="font-book text-2xl sm:text-3xl font-semibold">
         Protokolle der Generalversammlungen
       </h1>
-      <span class="font-cat text-xs px-2.5 py-1 border border-[var(--gv-rule)] bg-[var(--gv-surface)] text-[var(--gv-muted)]">
-        Stand: 07.04.2024
-      </span>
+      <div class="flex flex-wrap items-center gap-3">
+        <span class="font-cat text-xs px-2.5 py-1 border border-[var(--gv-rule)] bg-[var(--gv-surface)] text-[var(--gv-muted)]">
+          Stand: 07.04.2024
+        </span>
+        <div data-cms-add-container="protokolle" data-cms-add-label="+ Neues Protokoll (PDF)"></div>
+      </div>
     </div>
     <p class="font-book text-base text-[var(--gv-muted)] mt-2">
       Die Protokolle der Generalversammlungen (inkl. Tätigkeitsberichten) sind öffentlich zugänglich.
@@ -32,10 +35,11 @@ const { sammelbaende, einzelne } = await getAllProtokolle();
       <div class="divide-y divide-[var(--gv-rule)] border border-[var(--gv-rule)] bg-[var(--gv-surface)]">
         {sammelbaende.map((entry) => {
           const s = entry.data;
+          const file = `src/content/protokolle/${entry.id}.yaml`;
           return (
             <div class="p-4 sm:px-5 flex flex-wrap items-center justify-between gap-3">
               <div>
-                <div class="font-book text-base font-semibold">{s.titel}</div>
+                <div class="font-book text-base font-semibold" data-cms-file={file} data-cms-path="titel">{s.titel}</div>
                 <div class="font-cat text-xs text-[var(--gv-muted)] mt-0.5">{s.datei.split('/').pop()}</div>
               </div>
               <PdfLink url={s.datei} label="Gesamtband öffnen" sizeFormatted={s.groesse} />
@@ -52,11 +56,12 @@ const { sammelbaende, einzelne } = await getAllProtokolle();
       <div class="divide-y divide-[var(--gv-rule)] border-y border-[var(--gv-rule)]">
         {einzelne.map((entry) => {
           const e = entry.data;
+          const file = `src/content/protokolle/${entry.id}.yaml`;
           return (
             <div class="py-3 flex flex-wrap sm:flex-nowrap items-center justify-between gap-3">
               <div class="flex items-baseline gap-4 min-w-0">
                 <span class="font-cat text-sm font-semibold text-[var(--gv-accent)] shrink-0">{e.jahr}</span>
-                <span class="font-book text-base truncate">{e.titel}</span>
+                <span class="font-book text-base truncate" data-cms-file={file} data-cms-path="titel">{e.titel}</span>
               </div>
               <PdfLink url={e.datei} label={e.originalLabel} sizeFormatted={e.groesse} />
             </div>

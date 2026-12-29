@@ -14,9 +14,20 @@ export interface GalleryItem {
 interface Props {
   items: GalleryItem[];
   columns?: '2' | '3' | '4';
+  cmsFile?: string;
+  cmsUploadDir?: string;
+  cmsPublicPath?: string;
+  cmsArrayPath?: string;
 }
 
-const { items, columns = '3' } = Astro.props;
+const {
+  items,
+  columns = '3',
+  cmsFile,
+  cmsUploadDir,
+  cmsPublicPath,
+  cmsArrayPath = 'bilder',
+} = Astro.props;
 
 const gridClass =
   columns === '2'
@@ -27,7 +38,7 @@ const gridClass =
 ---
 
 <div class={`grid ${gridClass} gap-5`}>
-  {items.map((item) => (
+  {items.map((item, idx) => (
     <ImageSlot
       src={item.src}
       available={item.available}
@@ -36,6 +47,11 @@ const gridClass =
       code={item.code}
       aspect="4 / 3"
       lightbox={true}
+      cmsFile={cmsFile}
+      cmsImagePath={cmsFile ? `${cmsArrayPath}.${idx}.bild` : undefined}
+      cmsCaptionPath={cmsFile ? `${cmsArrayPath}.${idx}.bildUnterschrift` : undefined}
+      cmsUploadDir={cmsUploadDir}
+      cmsPublicPath={cmsPublicPath}
     />
   ))}
 </div>

@@ -15,7 +15,11 @@ const v = await getVorstand();
     <h1 class="font-book text-2xl sm:text-3xl font-semibold">
       Vorstand &amp; Rechnungsrevisoren
     </h1>
-    <p class="font-ui text-xs text-[var(--gv-muted)] mt-1.5">
+    <p
+      class="font-ui text-xs text-[var(--gv-muted)] mt-1.5"
+      data-cms-file="src/content/seiten/vorstand.yaml"
+      data-cms-path="wahlHinweis"
+    >
       {v.wahlHinweis}
     </p>
   </header>
@@ -24,13 +28,21 @@ const v = await getVorstand();
     <div class="md:col-span-7 space-y-6">
       <section class="border border-[var(--gv-rule)] bg-[var(--gv-bg)] divide-y divide-[var(--gv-rule)]">
         <div class="px-4 py-3 bg-[var(--gv-surface)] flex flex-wrap items-baseline justify-between gap-2">
-          <span class="font-ui text-xs uppercase tracking-wider font-semibold text-[var(--gv-accent)]">{v.praesidentRolle}</span>
-          <span class="font-book text-base font-semibold">{v.praesidentName}</span>
+          <span
+            class="font-ui text-xs uppercase tracking-wider font-semibold text-[var(--gv-accent)]"
+            data-cms-file="src/content/seiten/vorstand.yaml"
+            data-cms-path="praesidentRolle"
+          >{v.praesidentRolle}</span>
+          <span
+            class="font-book text-base font-semibold"
+            data-cms-file="src/content/seiten/vorstand.yaml"
+            data-cms-path="praesidentName"
+          >{v.praesidentName}</span>
         </div>
-        {v.mitglieder.map((m) => (
+        {v.mitglieder.map((m, i) => (
           <div class="px-4 py-3 flex flex-wrap items-baseline justify-between gap-2">
-            <span class="font-ui text-xs text-[var(--gv-muted)]">{m.rolle}</span>
-            <span class="font-book text-base">{m.name}</span>
+            <span class="font-ui text-xs text-[var(--gv-muted)]" data-cms-file="src/content/seiten/vorstand.yaml" data-cms-path={`mitglieder.${i}.rolle`}>{m.rolle}</span>
+            <span class="font-book text-base" data-cms-file="src/content/seiten/vorstand.yaml" data-cms-path={`mitglieder.${i}.name`}>{m.name}</span>
           </div>
         ))}
       </section>
@@ -40,8 +52,8 @@ const v = await getVorstand();
           Rechnungsrevisoren
         </div>
         <div class="px-4 py-3 divide-y divide-[var(--gv-rule)] font-book text-base">
-          {v.revisoren.map((r) => (
-            <div class="py-1.5">{r}</div>
+          {v.revisoren.map((r, i) => (
+            <div class="py-1.5" data-cms-file="src/content/seiten/vorstand.yaml" data-cms-path={`revisoren.${i}`}>{r}</div>
           ))}
         </div>
       </section>
@@ -58,11 +70,15 @@ const v = await getVorstand();
               filename="11855984-pixbind-e4da3.jpg"
               caption={v.ehrenmitgliedName}
               aspect="3 / 4"
+              cmsFile="src/content/seiten/vorstand.yaml"
+              cmsImagePath="ehrenmitgliedBild"
+              cmsUploadDir="public/medien/seiten"
+              cmsPublicPath="/medien/seiten/"
             />
           </div>
           <div class="sm:col-span-8 space-y-1">
-            <h2 class="font-book text-xl font-semibold">{v.ehrenmitgliedName}</h2>
-            <p class="font-ui text-xs text-[var(--gv-muted)]">{v.ehrenmitgliedRolle}</p>
+            <h2 class="font-book text-xl font-semibold" data-cms-file="src/content/seiten/vorstand.yaml" data-cms-path="ehrenmitgliedName">{v.ehrenmitgliedName}</h2>
+            <p class="font-ui text-xs text-[var(--gv-muted)]" data-cms-file="src/content/seiten/vorstand.yaml" data-cms-path="ehrenmitgliedRolle">{v.ehrenmitgliedRolle}</p>
           </div>
         </div>
       </section>
@@ -75,6 +91,10 @@ const v = await getVorstand();
         filename={v.gruppenbildDateiname || ''}
         caption="Gruppenaufnahme des Vorstands"
         aspect="4 / 3"
+        cmsFile="src/content/seiten/vorstand.yaml"
+        cmsImagePath="gruppenbild"
+        cmsUploadDir="public/medien/seiten"
+        cmsPublicPath="/medien/seiten/"
       />
       <p class="font-ui text-xs text-[var(--gv-muted)]">
         <a href="/verein" class="text-[var(--gv-accent)] hover:underline">← Zurück zur Vereinsübersicht</a>

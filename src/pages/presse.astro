@@ -22,10 +22,10 @@ const presse = await getPresse();
         Medienmitteilungen des Geschichtsvereins
       </h2>
       <div class="divide-y divide-[var(--gv-rule)] border border-[var(--gv-rule)] bg-[var(--gv-surface)]">
-        {presse.medienmitteilungen.map((m) => (
+        {presse.medienmitteilungen.map((m, i) => (
           <div class="px-4 py-3 flex flex-wrap items-baseline gap-x-4 gap-y-1">
-            <span class="font-cat text-xs text-[var(--gv-muted)] shrink-0 w-32">{m.date}</span>
-            <span class="font-book text-base">{m.title}</span>
+            <span class="font-cat text-xs text-[var(--gv-muted)] shrink-0 w-32" data-cms-file="src/content/seiten/presse.yaml" data-cms-path={`medienmitteilungen.${i}.date`}>{m.date}</span>
+            <span class="font-book text-base" data-cms-file="src/content/seiten/presse.yaml" data-cms-path={`medienmitteilungen.${i}.title`}>{m.title}</span>
           </div>
         ))}
       </div>
@@ -35,22 +35,26 @@ const presse = await getPresse();
       <h2 class="font-book text-xl font-semibold">
         Welche Zeitungen berichten über Ereignisse in Adliswil?
       </h2>
-      <p class="font-book text-base text-[var(--gv-muted)] leading-relaxed">
+      <p
+        class="font-book text-base text-[var(--gv-muted)] leading-relaxed"
+        data-cms-file="src/content/seiten/presse.yaml"
+        data-cms-path="zeitungenIntro"
+      >
         {presse.zeitungenIntro}
       </p>
 
       <div class="space-y-6 pt-2">
-        {presse.gruppen.map((grp) => (
+        {presse.gruppen.map((grp, gi) => (
           <div class="space-y-2.5">
             <h3 class="font-ui text-xs uppercase tracking-wider font-semibold text-[var(--gv-ink)] pb-1.5 border-b border-[var(--gv-rule)]">
-              Berichte in «{grp.medium}»
+              Berichte in «<span data-cms-file="src/content/seiten/presse.yaml" data-cms-path={`gruppen.${gi}.medium`}>{grp.medium}</span>»
             </h3>
             <div class="divide-y divide-[var(--gv-rule)] border-b border-[var(--gv-rule)]">
-              {grp.eintraege.map((entry) => (
+              {grp.eintraege.map((entry, ei) => (
                 <div class="py-2.5 flex flex-wrap items-center justify-between gap-3">
                   <div class="flex flex-wrap sm:flex-nowrap items-baseline gap-x-4 gap-y-1 min-w-0">
-                    <span class="font-cat text-xs text-[var(--gv-muted)] shrink-0 w-36">{entry.date}</span>
-                    <span class="font-book text-base">{entry.title}</span>
+                    <span class="font-cat text-xs text-[var(--gv-muted)] shrink-0 w-36" data-cms-file="src/content/seiten/presse.yaml" data-cms-path={`gruppen.${gi}.eintraege.${ei}.date`}>{entry.date}</span>
+                    <span class="font-book text-base" data-cms-file="src/content/seiten/presse.yaml" data-cms-path={`gruppen.${gi}.eintraege.${ei}.title`}>{entry.title}</span>
                   </div>
                   {entry.pdf && (
                     <PdfLink url={entry.pdf} label="Bericht im Browser lesen" sizeFormatted={entry.pdfGroesse || ''} />

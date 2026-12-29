@@ -23,26 +23,26 @@ const k = await getKontakt();
           Ansprechperson
         </h2>
         <div class="font-book text-base space-y-1">
-          <div class="font-semibold">{k.ansprechperson}</div>
-          <div>{k.strasse}</div>
-          <div>{k.ort}</div>
+          <div class="font-semibold" data-cms-file="src/content/seiten/kontakt.yaml" data-cms-path="ansprechperson">{k.ansprechperson}</div>
+          <div data-cms-file="src/content/seiten/kontakt.yaml" data-cms-path="strasse">{k.strasse}</div>
+          <div data-cms-file="src/content/seiten/kontakt.yaml" data-cms-path="ort">{k.ort}</div>
         </div>
         <div class="pt-2 border-t border-[var(--gv-rule)] font-ui text-xs space-y-1.5">
           <div>
             <span class="text-[var(--gv-muted)]">Festnetz:</span>{' '}
-            <a href={`tel:${k.telefon.replace(/\s+/g, '')}`} class="text-[var(--gv-ink)] hover:text-[var(--gv-accent)]">
+            <a href={`tel:${k.telefon.replace(/\s+/g, '')}`} class="text-[var(--gv-ink)] hover:text-[var(--gv-accent)]" data-cms-file="src/content/seiten/kontakt.yaml" data-cms-path="telefon">
               {k.telefon}
             </a>
           </div>
           <div>
             <span class="text-[var(--gv-muted)]">E-Mail Präsident:</span>{' '}
-            <a href={`mailto:${k.email}`} class="text-[var(--gv-accent)] hover:underline">
+            <a href={`mailto:${k.email}`} class="text-[var(--gv-accent)] hover:underline" data-cms-file="src/content/seiten/kontakt.yaml" data-cms-path="email">
               {k.email}
             </a>
           </div>
           <div>
             <span class="text-[var(--gv-muted)]">Allgemein:</span>{' '}
-            <a href={`mailto:${k.vereinsEmail}`} class="text-[var(--gv-accent)] hover:underline">
+            <a href={`mailto:${k.vereinsEmail}`} class="text-[var(--gv-accent)] hover:underline" data-cms-file="src/content/seiten/kontakt.yaml" data-cms-path="vereinsEmail">
               {k.vereinsEmail}
             </a>
           </div>
@@ -53,9 +53,9 @@ const k = await getKontakt();
         <h2 class="font-ui text-xs uppercase tracking-widest font-semibold text-[var(--gv-ink)] pb-2 border-b border-[var(--gv-rule)]">
           Bankverbindung
         </h2>
-        <p class="font-book text-sm">{k.bank}</p>
+        <p class="font-book text-sm" data-cms-file="src/content/seiten/kontakt.yaml" data-cms-path="bank">{k.bank}</p>
         <p class="font-cat text-sm font-semibold text-[var(--gv-accent)]">
-          IBAN: {k.iban}
+          IBAN: <span data-cms-file="src/content/seiten/kontakt.yaml" data-cms-path="iban">{k.iban}</span>
         </p>
       </section>
     </aside>

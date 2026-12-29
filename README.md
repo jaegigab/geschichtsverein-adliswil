@@ -12,6 +12,18 @@ npm run build     # Produktions-Build nach dist/
 npm run preview   # Lokale Vorschau inkl. Cloudflare Worker (wrangler dev)
 ```
 
+## Redaktionsmodus (Click-to-Edit CMS mit Magic-Link)
+
+Zusätzlich zu Keystatic enthält die Website einen eigenen, direkt im Layout bedienbaren **Redaktionsmodus** (Link *Redaktion* unten im Footer bzw. unter `/redaktion`):
+
+- **Ohne Passwort & ohne GitHub-Konto:** Berechtigte Personen geben ihre E-Mail-Adresse ein, klicken auf den Anmeldelink in ihrem Postfach (15 Minuten gültig) und können Texte direkt anklicken, «Bild fehlt»-Platzhalter per Klick mit Fotos füllen (inkl. automatischer Verkleinerung im Browser) und über **«+ Neuer Inhalt»** neue Meldungen, GV-Protokolle (PDF), Geschichten, Forschungsprojekte oder Galerie-Fotos erfassen.
+- **Lokal sofort testbar:** `npm run dev` starten und **http://127.0.0.1:4321/redaktion** öffnen. Im lokalen Dev-Modus erscheint ohne E-Mail-Server direkt ein anklickbarer Test-Anmeldelink; Änderungen werden unmittelbar in `src/content/` und `public/` gespeichert (100 % kompatibel mit Keystatic).
+- **Live-Betrieb auf Cloudflare Workers:** Einmalig diese 4 Secrets in Cloudflare Workers hinterlegen (alle Änderungen landen als sauberer, atomarer Commit mit E-Mail-Adresse im GitHub-Repo und lösen den automatischen Rebuild in ca. 45–60 Sekunden aus):
+  - `CMS_ALLOWED_EMAILS` — kommagetrennte Liste der freigeschalteten E-Mail-Adressen (z. B. `praesident@geschichtsverein.ch,aktuar@geschichtsverein.ch`)
+  - `CMS_SESSION_SECRET` — zufällige Zeichenkette (mind. 32 Zeichen) zum Signieren der Anmeldelinks und Sitzungs-Cookies
+  - `CMS_GITHUB_TOKEN` — Fine-Grained GitHub PAT mit `Contents: Read and write` für `jaegigab/geschichtsverein-adliswil`
+  - `RESEND_API_KEY` (oder Cloudflare Email Service Binding `EMAIL` + optional `CONTACT_FROM_EMAIL`) für den Versand der Magic-Link-E-Mails
+
 ## Inhalte pflegen mit Keystatic CMS
 
 Alle Inhalte liegen strukturiert als YAML-Dateien in `src/content/` (Texte) sowie als PDFs/Bilder unter `public/dokumente/` und `public/medien/`:

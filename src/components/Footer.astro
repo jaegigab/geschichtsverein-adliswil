@@ -7,7 +7,11 @@ const [startseite, kontakt] = await Promise.all([getStartseite(), getKontakt()])
 <footer class="mt-14 bg-[var(--gv-surface)] border-t border-[var(--gv-rule)] font-ui text-xs text-[var(--gv-muted)]">
   <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 grid grid-cols-1 sm:grid-cols-3 gap-6">
     <div class="space-y-2">
-      <div class="font-book text-sm font-semibold text-[var(--gv-ink)]">
+      <div
+        class="font-book text-sm font-semibold text-[var(--gv-ink)]"
+        data-cms-file="src/content/seiten/startseite.yaml"
+        data-cms-path="siteName"
+      >
         {startseite.siteName}
       </div>
       <p class="leading-relaxed">
@@ -15,7 +19,12 @@ const [startseite, kontakt] = await Promise.all([getStartseite(), getKontakt()])
       </p>
       <p>
         E-Mail:
-        <a href={`mailto:${startseite.email}`} class="text-[var(--gv-accent)] hover:underline">
+        <a
+          href={`mailto:${startseite.email}`}
+          class="text-[var(--gv-accent)] hover:underline"
+          data-cms-file="src/content/seiten/startseite.yaml"
+          data-cms-path="email"
+        >
           {startseite.email}
         </a>
       </p>
@@ -39,15 +48,21 @@ const [startseite, kontakt] = await Promise.all([getStartseite(), getKontakt()])
 
     <div class="space-y-1.5">
       <div class="uppercase tracking-wider font-semibold text-[var(--gv-ink)] mb-2">Kontakt &amp; Bank</div>
-      <p>{kontakt.ansprechperson}</p>
-      <p>{kontakt.strasse}, {kontakt.ort}</p>
-      <p>Tel. {kontakt.telefon}</p>
-      <p class="font-cat pt-1 text-[11px]">IBAN {kontakt.iban}</p>
+      <p data-cms-file="src/content/seiten/kontakt.yaml" data-cms-path="ansprechperson">{kontakt.ansprechperson}</p>
+      <p>
+        <span data-cms-file="src/content/seiten/kontakt.yaml" data-cms-path="strasse">{kontakt.strasse}</span>,{' '}
+        <span data-cms-file="src/content/seiten/kontakt.yaml" data-cms-path="ort">{kontakt.ort}</span>
+      </p>
+      <p>Tel. <span data-cms-file="src/content/seiten/kontakt.yaml" data-cms-path="telefon">{kontakt.telefon}</span></p>
+      <p class="font-cat pt-1 text-[11px]">IBAN <span data-cms-file="src/content/seiten/kontakt.yaml" data-cms-path="iban">{kontakt.iban}</span></p>
     </div>
   </div>
 
   <div class="border-t border-[var(--gv-rule)] py-3 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-2 text-[11px]">
     <span>© Geschichtsverein Adliswil · Gegründet am 30. August 2006</span>
-    <span>Archivstand wiederhergestellt aus Web-Archiven (2023–2025)</span>
+    <span class="flex items-center gap-3">
+      <span>Archivstand wiederhergestellt aus Web-Archiven (2023–2025)</span>
+      <a href="/redaktion" class="text-[var(--gv-muted)] hover:text-[var(--gv-accent)] hover:underline">Redaktion</a>
+    </span>
   </div>
 </footer>

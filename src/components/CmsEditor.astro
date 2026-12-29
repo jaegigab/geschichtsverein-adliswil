@@ -1,0 +1,1087 @@
+<!-- Client-seitiger Redaktionsmodus: Zero-Footprint für anonyme Besucher -->
+<script>
+  type PendingTextMap = Map<string, { file: string; path: string; value: string | null; original: string; el: HTMLElement }>;
+  type PendingUploadMap = Map<string, { targetPath: string; base64: string; publicUrl: string }>;
+
+  interface MeResponse {
+    authenticated: boolean;
+    email?: string;
+    mode?: 'local' | 'github' | 'unconfigured';
+  }
+
+  function safeFilename(rawName: string, fallbackExt = 'jpg'): string {
+    const raw = (rawName || '').trim();
+    const dot = raw.lastIndexOf('.');
+    const baseRaw = dot > 0 ? raw.slice(0, dot) : raw;
+    const extRaw = dot > 0 ? raw.slice(dot + 1).toLowerCase() : fallbackExt;
+    const allowed = new Set(['jpg', 'jpeg', 'png', 'webp', 'gif', 'pdf']);
+    const ext = allowed.has(extRaw) ? (extRaw === 'jpeg' ? 'jpg' : extRaw) : fallbackExt;
+    const base = baseRaw
+      .toLowerCase()
+      .replace(/ä/g, 'ae')
+      .replace(/ö/g, 'oe')
+      .replace(/ü/g, 'ue')
+      .replace(/ß/g, 'ss')
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '')
+      .slice(0, 48) || 'bild';
+    return `${base}.${ext}`;
+  }
+
+  function formatBytesDe(bytes: number): string {
+    if (bytes < 1024 * 1024) return `${Math.max(1, Math.round(bytes / 1024))} KB`;
+    return `${(bytes / (1024 * 1024)).toFixed(2).replace('.', ',')} MB`;
+  }
+
+  function readFileAsDataUrl(file: File): Promise<string> {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(String(reader.result || ''));
+      reader.onerror = () => reject(new Error('Datei konnte nicht gelesen werden.'));
+      reader.readAsDataURL(file);
+    });
+  }
+
+  async function compressImageFile(file: File): Promise<{ filename: string; dataUrl: string; base64: string }> {
+    const isSmallPng = file.type === 'image/png' && file.size < 800 * 1024;
+    if (isSmallPng || file.type === 'image/gif') {
+      const dataUrl = await readFileAsDataUrl(file);
+      return {
+        filename: safeFilename(file.name, file.type === 'image/gif' ? 'gif' : 'png'),
+        dataUrl,
+        base64: dataUrl.split(',')[1] || '',
+      };
+    }
+
+    const rawUrl = await readFileAsDataUrl(file);
+    const img = await new Promise<HTMLImageElement>((resolve, reject) => {
+      const el = new Image();
+      el.onload = () => resolve(el);
+      el.onerror = () => reject(new Error('Bild konnte nicht geladen werden.'));
+      el.src = rawUrl;
+    });
+
+    const maxDim = 1600;
+    let w = img.naturalWidth;
+    let h = img.naturalHeight;
+    if (w > maxDim || h > maxDim) {
+      if (w >= h) {
+        h = Math.round((h * maxDim) / w);
+        w = maxDim;
+      } else {
+        w = Math.round((w * maxDim) / h);
+        h = maxDim;
+      }
+    }
+
+    const canvas = document.createElement('canvas');
+    canvas.width = w;
+    canvas.height = h;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) {
+      return {
+        filename: safeFilename(file.name, 'jpg'),
+        dataUrl: rawUrl,
+        base64: rawUrl.split(',')[1] || '',
+      };
+    }
+    ctx.drawImage(img, 0, 0, w, h);
+    const outType = 'image/jpeg';
+    const dataUrl = canvas.toDataURL(outType, 0.85);
+    const baseName = safeFilename(file.name, 'jpg').replace(/\.[^.]+$/, '') + '.jpg';
+    return {
+      filename: baseName,
+      dataUrl,
+      base64: dataUrl.split(',')[1] || '',
+    };
+  }
+
+  function injectCmsStyles() {
+    if (document.getElementById('gv-cms-styles')) return;
+    const style = document.createElement('style');
+    style.id = 'gv-cms-styles';
+    style.textContent = `
+      body[data-cms-active="true"] {
+        padding-top: 52px;
+      }
+      #gv-cms-toolbar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 90;
+        background: #1E1D1A;
+        color: #FAF8F4;
+        border-bottom: 2px solid #7A2E2E;
+        font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+        font-size: 12px;
+        min-height: 50px;
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.22);
+      }
+      #gv-cms-toolbar .gv-cms-inner {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 8px 16px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+      #gv-cms-toolbar button {
+        cursor: pointer;
+        border-radius: 3px;
+        font-size: 12px;
+        font-weight: 500;
+        padding: 6px 11px;
+        border: 1px solid rgba(250, 248, 244, 0.26);
+        background: rgba(250, 248, 244, 0.08);
+        color: #FAF8F4;
+        transition: background 0.15s, border-color 0.15s;
+      }
+      #gv-cms-toolbar button:hover:not(:disabled) {
+        background: rgba(250, 248, 244, 0.18);
+      }
+      #gv-cms-toolbar button:disabled {
+        opacity: 0.45;
+        cursor: default;
+      }
+      #gv-cms-toolbar button.gv-cms-primary {
+        background: #7A2E2E;
+        border-color: #9E4343;
+        color: #FAF8F4;
+        font-weight: 600;
+      }
+      #gv-cms-toolbar button.gv-cms-primary:hover:not(:disabled) {
+        background: #923838;
+      }
+      #gv-cms-toolbar button.gv-cms-toggle-active {
+        background: #FAF8F4;
+        color: #1E1D1A;
+        border-color: #FAF8F4;
+        font-weight: 600;
+      }
+      #gv-cms-toast {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        z-index: 110;
+        max-width: 420px;
+        background: #1E1D1A;
+        color: #FAF8F4;
+        border-left: 4px solid #7A2E2E;
+        padding: 13px 16px;
+        font-family: "Inter", -apple-system, sans-serif;
+        font-size: 12.5px;
+        line-height: 1.5;
+        box-shadow: 0 8px 28px rgba(0, 0, 0, 0.28);
+        border-radius: 3px;
+      }
+      #gv-cms-toast a {
+        color: #F3D9D9;
+        text-decoration: underline;
+      }
+      body[data-cms-editing="true"] [data-cms-file][data-cms-path] {
+        cursor: text !important;
+        transition: outline 0.12s, background-color 0.12s;
+        border-radius: 2px;
+      }
+      body[data-cms-editing="true"] [data-cms-file][data-cms-path]:hover {
+        outline: 1.5px dashed #7A2E2E;
+        outline-offset: 2px;
+        background-color: rgba(122, 46, 46, 0.04);
+      }
+      body[data-cms-editing="true"] [data-cms-file][data-cms-path]:focus {
+        outline: 2px solid #7A2E2E;
+        outline-offset: 2px;
+        background-color: #FFFDF8;
+      }
+      [data-cms-dirty="true"] {
+        outline: 2px solid #2E6E47 !important;
+        outline-offset: 2px;
+        background-color: rgba(46, 110, 71, 0.06) !important;
+      }
+      .gv-cms-image-wrap {
+        position: relative !important;
+      }
+      .gv-cms-image-overlay {
+        display: none;
+      }
+      body[data-cms-editing="true"] .gv-cms-image-overlay {
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        z-index: 20;
+        display: flex;
+        gap: 6px;
+      }
+      .gv-cms-image-btn {
+        font-family: "Inter", -apple-system, sans-serif;
+        font-size: 11px;
+        font-weight: 600;
+        padding: 5px 10px;
+        background: #1E1D1A;
+        color: #FAF8F4;
+        border: 1px solid #FAF8F4;
+        border-radius: 3px;
+        cursor: pointer;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+      }
+      .gv-cms-image-btn:hover {
+        background: #7A2E2E;
+      }
+      .gv-cms-image-btn-danger {
+        background: #7A2E2E;
+      }
+      .gv-cms-add-inline-btn {
+        display: none;
+      }
+      body[data-cms-editing="true"] .gv-cms-add-inline-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 7px 14px;
+        background: #7A2E2E;
+        color: #FAF8F4;
+        border: none;
+        border-radius: 3px;
+        font-family: "Inter", -apple-system, sans-serif;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      body[data-cms-editing="true"] .gv-cms-add-inline-btn:hover {
+        background: #5E2121;
+      }
+      #gv-cms-modal {
+        padding: 0;
+        border: 1px solid #C9C0AE;
+        border-radius: 4px;
+        max-width: 600px;
+        width: 94vw;
+        margin: auto;
+        background: #FAF8F4;
+        color: #1E1D1A;
+        box-shadow: 0 18px 48px rgba(0, 0, 0, 0.3);
+        font-family: "Inter", -apple-system, sans-serif;
+      }
+      #gv-cms-modal::backdrop {
+        background: rgba(30, 29, 26, 0.6);
+      }
+      .gv-cms-choice {
+        display: block;
+        width: 100%;
+        text-align: left;
+        padding: 13px 15px;
+        border: 1px solid #DCD5C5;
+        background: #F3EFE6;
+        border-radius: 3px;
+        cursor: pointer;
+        transition: border-color 0.15s, background 0.15s;
+      }
+      .gv-cms-choice:hover {
+        border-color: #7A2E2E;
+        background: #F4E9E9;
+      }
+      .gv-cms-field label {
+        display: block;
+        font-size: 11px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        margin-bottom: 5px;
+        color: #1E1D1A;
+      }
+      .gv-cms-field input[type="text"],
+      .gv-cms-field input[type="number"],
+      .gv-cms-field select,
+      .gv-cms-field textarea {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 8px 10px;
+        border: 1px solid #C9C0AE;
+        background: #FFFFFF;
+        color: #1E1D1A;
+        border-radius: 3px;
+        font-size: 13px;
+        font-family: inherit;
+      }
+      .gv-cms-field textarea {
+        min-height: 96px;
+        resize: vertical;
+      }
+      #gv-cms-inline-hint {
+        position: fixed;
+        z-index: 95;
+        background: #1E1D1A;
+        color: #FAF8F4;
+        font-family: "Inter", sans-serif;
+        font-size: 11px;
+        padding: 4px 10px;
+        border-radius: 3px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.22);
+        pointer-events: none;
+      }
+    `;
+    document.head.appendChild(style);
+  }
+
+  function initEditor(session: MeResponse) {
+    injectCmsStyles();
+    document.body.dataset.cmsActive = 'true';
+    document.body.dataset.cmsEditing = 'true';
+
+    const pendingText: PendingTextMap = new Map();
+    const pendingUploads: PendingUploadMap = new Map();
+    const imageOverrides = new Map<string, { file: string; path: string; value: string | null }>();
+
+    let toastTimer: number | undefined;
+    function showToast(message: string, linkUrl?: string, linkText?: string, isError = false) {
+      document.getElementById('gv-cms-toast')?.remove();
+      const div = document.createElement('div');
+      div.id = 'gv-cms-toast';
+      div.style.borderLeftColor = isError ? '#B91C1C' : '#2E6E47';
+      const p = document.createElement('span');
+      p.textContent = message;
+      div.appendChild(p);
+      if (linkUrl && linkText) {
+        div.appendChild(document.createTextNode(' '));
+        const a = document.createElement('a');
+        a.href = linkUrl;
+        a.target = '_blank';
+        a.rel = 'noopener';
+        a.textContent = linkText;
+        div.appendChild(a);
+      }
+      document.body.appendChild(div);
+      if (toastTimer) window.clearTimeout(toastTimer);
+      toastTimer = window.setTimeout(() => div.remove(), isError ? 9000 : 7500);
+    }
+
+    function pendingCount(): number {
+      return pendingText.size + imageOverrides.size;
+    }
+
+    // Toolbar erstellen
+    const toolbar = document.createElement('div');
+    toolbar.id = 'gv-cms-toolbar';
+    const inner = document.createElement('div');
+    inner.className = 'gv-cms-inner';
+
+    const left = document.createElement('div');
+    left.style.cssText = 'display:flex;align-items:center;gap:10px;flex-wrap:wrap;';
+    const dot = document.createElement('span');
+    dot.style.cssText = 'width:8px;height:8px;border-radius:50%;background:#4ADE80;display:inline-block;';
+    const title = document.createElement('strong');
+    title.textContent = 'Redaktionsmodus';
+    const emailSpan = document.createElement('span');
+    emailSpan.style.cssText = 'opacity:0.78;';
+    emailSpan.textContent = session.email || '';
+    const modeBadge = document.createElement('span');
+    modeBadge.style.cssText = 'font-size:10.5px;text-transform:uppercase;letter-spacing:0.06em;padding:2px 7px;border-radius:2px;background:rgba(250,248,244,0.14);';
+    modeBadge.textContent =
+      session.mode === 'local' ? 'Lokal' : session.mode === 'github' ? 'Live · GitHub' : 'Ohne Token';
+    left.appendChild(dot);
+    left.appendChild(title);
+    left.appendChild(emailSpan);
+    left.appendChild(modeBadge);
+
+    const mid = document.createElement('div');
+    mid.style.cssText = 'display:flex;align-items:center;gap:4px;';
+    const editToggleBtn = document.createElement('button');
+    editToggleBtn.type = 'button';
+    editToggleBtn.className = 'gv-cms-toggle-active';
+    editToggleBtn.textContent = 'Bearbeiten';
+    const previewToggleBtn = document.createElement('button');
+    previewToggleBtn.type = 'button';
+    previewToggleBtn.textContent = 'Vorschau';
+    mid.appendChild(editToggleBtn);
+    mid.appendChild(previewToggleBtn);
+
+    const right = document.createElement('div');
+    right.style.cssText = 'display:flex;align-items:center;gap:8px;flex-wrap:wrap;';
+    const newBtn = document.createElement('button');
+    newBtn.type = 'button';
+    newBtn.textContent = '+ Neuer Inhalt';
+    const discardBtn = document.createElement('button');
+    discardBtn.type = 'button';
+    discardBtn.textContent = 'Verwerfen';
+    discardBtn.style.display = 'none';
+    const publishBtn = document.createElement('button');
+    publishBtn.type = 'button';
+    publishBtn.className = 'gv-cms-primary';
+    publishBtn.textContent = 'Veröffentlichen';
+    publishBtn.disabled = true;
+    const logoutBtn = document.createElement('button');
+    logoutBtn.type = 'button';
+    logoutBtn.textContent = 'Abmelden';
+    right.appendChild(newBtn);
+    right.appendChild(discardBtn);
+    right.appendChild(publishBtn);
+    right.appendChild(logoutBtn);
+
+    inner.appendChild(left);
+    inner.appendChild(mid);
+    inner.appendChild(right);
+    toolbar.appendChild(inner);
+    document.body.insertBefore(toolbar, document.body.firstChild);
+
+    function syncToolbar() {
+      const count = pendingCount();
+      publishBtn.disabled = count === 0;
+      publishBtn.textContent = count > 0 ? `Veröffentlichen (${count})` : 'Veröffentlichen';
+      discardBtn.style.display = count > 0 ? 'inline-block' : 'none';
+    }
+
+    function setEditingMode(editing: boolean) {
+      document.body.dataset.cmsEditing = editing ? 'true' : 'false';
+      editToggleBtn.classList.toggle('gv-cms-toggle-active', editing);
+      previewToggleBtn.classList.toggle('gv-cms-toggle-active', !editing);
+      if (!editing && document.activeElement instanceof HTMLElement && document.activeElement.isContentEditable) {
+        document.activeElement.blur();
+      }
+    }
+
+    editToggleBtn.addEventListener('click', () => setEditingMode(true));
+    previewToggleBtn.addEventListener('click', () => setEditingMode(false));
+
+    logoutBtn.addEventListener('click', async () => {
+      if (pendingCount() > 0 && !window.confirm('Es gibt ungespeicherte Änderungen. Trotzdem abmelden?')) {
+        return;
+      }
+      await fetch('/api/cms/logout', { method: 'POST', headers: { 'X-CMS-Request': '1' } });
+      window.location.reload();
+    });
+
+    discardBtn.addEventListener('click', () => {
+      if (!window.confirm('Alle ungespeicherten Änderungen verwerfen?')) return;
+      window.location.reload();
+    });
+
+    window.addEventListener('beforeunload', (e) => {
+      if (pendingCount() > 0) {
+        e.preventDefault();
+      }
+    });
+
+    publishBtn.addEventListener('click', async () => {
+      if (pendingCount() === 0) return;
+      publishBtn.disabled = true;
+      publishBtn.textContent = 'Wird gespeichert…';
+
+      const changes = [
+        ...Array.from(pendingText.values()).map((c) => ({ file: c.file, path: c.path, value: c.value })),
+        ...Array.from(imageOverrides.values()).map((c) => ({ file: c.file, path: c.path, value: c.value })),
+      ];
+      const uploads = Array.from(pendingUploads.values()).map((u) => ({
+        targetPath: u.targetPath,
+        base64: u.base64,
+      }));
+
+      try {
+        const res = await fetch('/api/cms/save', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-CMS-Request': '1',
+          },
+          body: JSON.stringify({ changes, uploads }),
+        });
+        const data = (await res.json()) as {
+          ok?: boolean;
+          error?: string;
+          mode?: string;
+          commitUrl?: string;
+        };
+        if (!res.ok || !data.ok) {
+          showToast(data.error || 'Speichern fehlgeschlagen.', undefined, undefined, true);
+          syncToolbar();
+          return;
+        }
+
+        pendingText.clear();
+        pendingUploads.clear();
+        imageOverrides.clear();
+        document.querySelectorAll('[data-cms-dirty="true"]').forEach((el) => el.removeAttribute('data-cms-dirty'));
+        syncToolbar();
+
+        if (data.mode === 'local') {
+          showToast('Gespeichert! Die Seite wird neu geladen…');
+          window.setTimeout(() => window.location.reload(), 650);
+        } else {
+          showToast(
+            'Änderungen gespeichert! Die Website wird automatisch in ca. 45–60 Sekunden aktualisiert.',
+            data.commitUrl,
+            data.commitUrl ? 'Änderung ansehen ↗' : undefined,
+          );
+        }
+      } catch {
+        showToast('Verbindungsfehler beim Speichern.', undefined, undefined, true);
+        syncToolbar();
+      }
+    });
+
+    // Inline Text Editing
+    let hintEl: HTMLElement | null = null;
+    function showInlineHint(target: HTMLElement, text: string) {
+      if (!hintEl) {
+        hintEl = document.createElement('div');
+        hintEl.id = 'gv-cms-inline-hint';
+        document.body.appendChild(hintEl);
+      }
+      const rect = target.getBoundingClientRect();
+      hintEl.textContent = text;
+      hintEl.style.left = `${Math.max(8, Math.min(rect.left, window.innerWidth - 260))}px`;
+      hintEl.style.top = `${Math.max(58, rect.top - 28)}px`;
+    }
+    function hideInlineHint() {
+      hintEl?.remove();
+      hintEl = null;
+    }
+
+    function bindTextElement(el: HTMLElement) {
+      const file = el.dataset.cmsFile || '';
+      const path = el.dataset.cmsPath || '';
+      if (!file || !path) return;
+      const key = `${file}::${path}`;
+      const originalValue = (el.textContent || '').replace(/\s+/g, ' ').trim();
+
+      el.addEventListener(
+        'click',
+        (e) => {
+          if (document.body.dataset.cmsEditing !== 'true') return;
+          if (el.isContentEditable) return;
+          e.preventDefault();
+          e.stopPropagation();
+          try {
+            el.setAttribute('contenteditable', 'plaintext-only');
+          } catch {
+            el.setAttribute('contenteditable', 'true');
+          }
+          el.focus();
+          showInlineHint(el, 'Text bearbeiten · Esc = abbrechen · Klick ausserhalb = übernehmen');
+        },
+        true,
+      );
+
+      el.addEventListener('keydown', (e) => {
+        if (!el.isContentEditable) return;
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          const current = pendingText.get(key);
+          el.textContent = current ? (current.value ?? '') : originalValue;
+          el.removeAttribute('contenteditable');
+          hideInlineHint();
+        }
+      });
+
+      el.addEventListener('blur', () => {
+        if (!el.isContentEditable) return;
+        el.removeAttribute('contenteditable');
+        hideInlineHint();
+        const nextValue = (el.textContent || '').replace(/\s+/g, ' ').trim();
+        el.textContent = nextValue;
+
+        if (nextValue === originalValue) {
+          pendingText.delete(key);
+          el.removeAttribute('data-cms-dirty');
+        } else {
+          pendingText.set(key, { file, path, value: nextValue, original: originalValue, el });
+          el.setAttribute('data-cms-dirty', 'true');
+        }
+        syncToolbar();
+      });
+    }
+
+    document.querySelectorAll<HTMLElement>('[data-cms-file][data-cms-path]').forEach(bindTextElement);
+
+    // Direktes Foto-Hochladen auf jedem annotierten ImageSlot
+    const filePicker = document.createElement('input');
+    filePicker.type = 'file';
+    filePicker.accept = 'image/*';
+    filePicker.style.display = 'none';
+    document.body.appendChild(filePicker);
+
+    let activeImageSlot: HTMLElement | null = null;
+
+    filePicker.addEventListener('change', async () => {
+      const picked = filePicker.files?.[0];
+      filePicker.value = '';
+      if (!picked || !activeImageSlot) return;
+
+      const slot = activeImageSlot;
+      activeImageSlot = null;
+      const cmsFile = slot.dataset.cmsImageFile || '';
+      const cmsPath = slot.dataset.cmsImagePath || '';
+      const uploadDir = (slot.dataset.cmsUploadDir || '').replace(/\/+$/, '');
+      const publicBase = (slot.dataset.cmsPublicPath || '').replace(/\/+$/, '') + '/';
+      if (!cmsFile || !cmsPath || !uploadDir || !publicBase) return;
+
+      try {
+        showToast('Bild wird optimiert…');
+        const processed = await compressImageFile(picked);
+        const targetPath = `${uploadDir}/${processed.filename}`;
+        const publicUrl = `${publicBase}${processed.filename}`;
+        const key = `${cmsFile}::${cmsPath}`;
+
+        pendingUploads.set(key, { targetPath, base64: processed.base64, publicUrl });
+        imageOverrides.set(key, { file: cmsFile, path: cmsPath, value: publicUrl });
+
+        // Sofortige Vorschau im Layout rendern
+        const previewHost = slot.querySelector('[data-cms-image-host="true"]') as HTMLElement | null;
+        if (previewHost) {
+          previewHost.innerHTML = '';
+          const img = document.createElement('img');
+          img.src = processed.dataUrl;
+          img.alt = 'Neues Foto (Vorschau)';
+          img.className = 'w-full h-full object-cover';
+          previewHost.className = 'w-full overflow-hidden bg-[var(--gv-surface)]';
+          previewHost.appendChild(img);
+        }
+        slot.setAttribute('data-cms-dirty', 'true');
+        const uploadBtn = slot.querySelector('[data-cms-upload-btn="true"]');
+        if (uploadBtn) uploadBtn.textContent = 'Foto ersetzen';
+        syncToolbar();
+        showToast(`Bild bereit (${processed.filename}) – jetzt oben auf «Veröffentlichen» klicken.`);
+      } catch (err) {
+        showToast(err instanceof Error ? err.message : 'Bild konnte nicht verarbeitet werden.', undefined, undefined, true);
+      }
+    });
+
+    document.querySelectorAll<HTMLElement>('[data-cms-image-file][data-cms-image-path]').forEach((slot) => {
+      const cmsFile = slot.dataset.cmsImageFile || '';
+      const cmsPath = slot.dataset.cmsImagePath || '';
+      const hasImage = slot.dataset.cmsHasImage === 'true';
+
+      slot.classList.add('gv-cms-image-wrap');
+      const overlay = document.createElement('div');
+      overlay.className = 'gv-cms-image-overlay';
+
+      const uploadBtn = document.createElement('button');
+      uploadBtn.type = 'button';
+      uploadBtn.className = 'gv-cms-image-btn';
+      uploadBtn.dataset.cmsUploadBtn = 'true';
+      uploadBtn.textContent = hasImage ? 'Foto ersetzen' : '+ Foto hochladen';
+      uploadBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        activeImageSlot = slot;
+        filePicker.click();
+      });
+      overlay.appendChild(uploadBtn);
+
+      if (hasImage) {
+        const removeBtn = document.createElement('button');
+        removeBtn.type = 'button';
+        removeBtn.className = 'gv-cms-image-btn gv-cms-image-btn-danger';
+        removeBtn.textContent = 'Entfernen';
+        removeBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          if (!window.confirm('Dieses Foto entfernen (wieder auf «Bild fehlt» setzen)?')) return;
+          const key = `${cmsFile}::${cmsPath}`;
+          pendingUploads.delete(key);
+          imageOverrides.set(key, { file: cmsFile, path: cmsPath, value: null });
+          const previewHost = slot.querySelector('[data-cms-image-host="true"]') as HTMLElement | null;
+          if (previewHost) {
+            previewHost.innerHTML = '';
+            previewHost.className =
+              'w-full flex flex-col items-center justify-center p-4 text-center bg-[var(--gv-surface)] border-b border-dashed border-[var(--gv-rule-strong)]';
+            const span = document.createElement('span');
+            span.className = 'font-ui text-xs font-semibold uppercase tracking-wider text-[var(--gv-accent)]';
+            span.textContent = 'Bild fehlt (wird gespeichert)';
+            previewHost.appendChild(span);
+          }
+          uploadBtn.textContent = '+ Foto hochladen';
+          removeBtn.remove();
+          slot.setAttribute('data-cms-dirty', 'true');
+          syncToolbar();
+        });
+        overlay.appendChild(removeBtn);
+      }
+
+      slot.appendChild(overlay);
+    });
+
+    // Modal «Neuer Inhalt hinzufügen»
+    const modal = document.createElement('dialog');
+    modal.id = 'gv-cms-modal';
+    document.body.appendChild(modal);
+
+    const GALERIE_OPTIONS = [
+      { value: 'personen', label: 'Galerie: Personen' },
+      { value: 'gebaeude', label: 'Galerie: Gebäude' },
+      { value: '50-jahre-parlament-adliswil', label: 'Galerie: 50 Jahre Parlament Adliswil' },
+      { value: 'exkursionen-stadtrundgaenge', label: 'Galerie: Exkursionen & Stadtrundgänge' },
+      { value: 'gebaeude-im-wandel-der-zeit', label: 'Galerie: Gebäude im Wandel der Zeit' },
+      { value: 'ausstellungsraum', label: 'Ausstellungsraum Badstrasse 5' },
+    ];
+
+    function renderModalHeader(heading: string, onBack?: () => void) {
+      const head = document.createElement('div');
+      head.style.cssText = 'display:flex;align-items:center;justify-content:space-between;padding:14px 18px;background:#F3EFE6;border-bottom:1px solid #DCD5C5;';
+      const leftHead = document.createElement('div');
+      leftHead.style.cssText = 'display:flex;align-items:center;gap:10px;';
+      if (onBack) {
+        const backBtn = document.createElement('button');
+        backBtn.type = 'button';
+        backBtn.textContent = '← Zurück';
+        backBtn.style.cssText = 'font-size:11.5px;padding:4px 8px;border:1px solid #C9C0AE;background:#FAF8F4;border-radius:3px;cursor:pointer;';
+        backBtn.addEventListener('click', onBack);
+        leftHead.appendChild(backBtn);
+      }
+      const h = document.createElement('h2');
+      h.textContent = heading;
+      h.style.cssText = 'margin:0;font-family:"Source Serif 4",Georgia,serif;font-size:18px;font-weight:600;color:#1E1D1A;';
+      leftHead.appendChild(h);
+
+      const closeBtn = document.createElement('button');
+      closeBtn.type = 'button';
+      closeBtn.textContent = '✕';
+      closeBtn.setAttribute('aria-label', 'Schliessen');
+      closeBtn.style.cssText = 'font-size:14px;padding:4px 9px;border:1px solid #C9C0AE;background:#FAF8F4;border-radius:3px;cursor:pointer;';
+      closeBtn.addEventListener('click', () => modal.close());
+
+      head.appendChild(leftHead);
+      head.appendChild(closeBtn);
+      return head;
+    }
+
+    function openCreatePicker() {
+      modal.innerHTML = '';
+      modal.appendChild(renderModalHeader('Neuer Inhalt hinzufügen'));
+
+      const body = document.createElement('div');
+      body.style.cssText = 'padding:18px;display:grid;gap:10px;';
+
+      const intro = document.createElement('p');
+      intro.textContent = 'Was möchten Sie zur Website hinzufügen?';
+      intro.style.cssText = 'margin:0 0 4px 0;font-size:13px;color:#5A554C;';
+      body.appendChild(intro);
+
+      const choices = [
+        { type: 'aktuelles', title: 'Neue Meldung (Aktuelles)', desc: 'Erscheint auf der Startseite und unter «Aktuelles» – optional mit PDF oder Foto.' },
+        { type: 'protokolle', title: 'Neues GV-Protokoll (PDF)', desc: 'PDF-Protokoll hochladen und automatisch ins Archiv einreihen.' },
+        { type: 'geschichten', title: 'Neue Adliswiler Geschichte', desc: 'Historischer Beitrag mit Text, optionalem PDF und Bild.' },
+        { type: 'forschung', title: 'Neues Forschungsprojekt', desc: 'Publikation oder Forschungsbericht mit optionalem PDF und Bild.' },
+        { type: 'galerie-item', title: 'Neues Foto in Galerie / Ausstellungsraum', desc: 'Direkt in eine Bildergalerie oder den Ausstellungsraum hochladen.' },
+      ];
+
+      for (const ch of choices) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'gv-cms-choice';
+        const t = document.createElement('div');
+        t.textContent = ch.title;
+        t.style.cssText = 'font-family:"Source Serif 4",Georgia,serif;font-size:16px;font-weight:600;color:#1E1D1A;';
+        const d = document.createElement('div');
+        d.textContent = ch.desc;
+        d.style.cssText = 'font-size:12px;color:#5A554C;margin-top:2px;';
+        btn.appendChild(t);
+        btn.appendChild(d);
+        btn.addEventListener('click', () => openCreateForm(ch.type));
+        body.appendChild(btn);
+      }
+
+      modal.appendChild(body);
+      if (!modal.open) modal.showModal();
+    }
+
+    function createField(labelText: string, control: { nodeType: number }, hint?: string) {
+      const wrap = document.createElement('div');
+      wrap.className = 'gv-cms-field';
+      const label = document.createElement('label');
+      label.textContent = labelText;
+      wrap.appendChild(label);
+      wrap.appendChild(control as Node);
+      if (hint) {
+        const h = document.createElement('div');
+        h.textContent = hint;
+        h.style.cssText = 'font-size:11px;color:#5A554C;margin-top:3px;';
+        wrap.appendChild(h);
+      }
+      return wrap;
+    }
+
+    function openCreateForm(type: string, presetGalerie?: string) {
+      modal.innerHTML = '';
+      const titles: Record<string, string> = {
+        aktuelles: 'Neue Meldung (Aktuelles)',
+        protokolle: 'Neues GV-Protokoll (PDF)',
+        geschichten: 'Neue Adliswiler Geschichte',
+        forschung: 'Neues Forschungsprojekt',
+        'galerie-item': 'Neues Foto hinzufügen',
+      };
+      modal.appendChild(renderModalHeader(titles[type] || 'Neuer Inhalt', openCreatePicker));
+
+      const form = document.createElement('form');
+      form.style.cssText = 'padding:18px;display:grid;gap:14px;';
+
+      const errMsg = document.createElement('div');
+      errMsg.style.cssText = 'display:none;padding:10px 12px;background:#F4E9E9;border:1px solid #7A2E2E;color:#7A2E2E;font-size:12px;border-radius:3px;';
+      form.appendChild(errMsg);
+
+      const inputs: Record<string, HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement> = {};
+
+      if (type === 'aktuelles') {
+        const now = new Date();
+        const defDatum = `${String(now.getMonth() + 1).padStart(2, '0')} / ${now.getFullYear()}`;
+        const titel = document.createElement('input');
+        titel.type = 'text';
+        titel.required = true;
+        titel.placeholder = 'z. B. Neue Sonderausstellung im Herbst';
+        inputs.titel = titel;
+
+        const datum = document.createElement('input');
+        datum.type = 'text';
+        datum.required = true;
+        datum.value = defDatum;
+        inputs.datum = datum;
+
+        const text = document.createElement('textarea');
+        text.required = true;
+        text.placeholder = 'Meldungstext eingeben (Leerzeile für neuen Absatz)…';
+        inputs.text = text;
+
+        const pdf = document.createElement('input');
+        pdf.type = 'file';
+        pdf.accept = 'application/pdf';
+        inputs.pdf = pdf;
+
+        const image = document.createElement('input');
+        image.type = 'file';
+        image.accept = 'image/*';
+        inputs.image = image;
+
+        form.appendChild(createField('Titel *', titel));
+        form.appendChild(createField('Datum / Zeitraum *', datum));
+        form.appendChild(createField('Text *', text));
+        form.appendChild(createField('PDF-Anhang (optional)', pdf));
+        form.appendChild(createField('Foto (optional)', image, 'Grosse Fotos werden automatisch verkleinert.'));
+      } else if (type === 'protokolle') {
+        const titel = document.createElement('input');
+        titel.type = 'text';
+        titel.required = true;
+        titel.placeholder = `z. B. Generalversammlung ${new Date().getFullYear()}`;
+        inputs.titel = titel;
+
+        const jahr = document.createElement('input');
+        jahr.type = 'number';
+        jahr.required = true;
+        jahr.value = String(new Date().getFullYear());
+        inputs.jahr = jahr;
+
+        const label = document.createElement('input');
+        label.type = 'text';
+        label.placeholder = `z. B. GV Protokoll ${new Date().getFullYear()}`;
+        inputs.originalLabel = label;
+
+        const pdf = document.createElement('input');
+        pdf.type = 'file';
+        pdf.accept = 'application/pdf';
+        pdf.required = true;
+        inputs.pdf = pdf;
+
+        form.appendChild(createField('Titel *', titel));
+        form.appendChild(createField('Jahr *', jahr));
+        form.appendChild(createField('Beschriftung des PDF-Buttons (optional)', label));
+        form.appendChild(createField('PDF-Datei des Protokolls *', pdf));
+      } else if (type === 'geschichten' || type === 'forschung') {
+        const titel = document.createElement('input');
+        titel.type = 'text';
+        titel.required = true;
+        titel.placeholder = type === 'geschichten' ? 'Titel der Geschichte' : 'Titel des Forschungsprojekts';
+        inputs.titel = titel;
+
+        const text = document.createElement('textarea');
+        text.placeholder = 'Einleitung oder Beschreibung (Leerzeile für neuen Absatz)…';
+        inputs.text = text;
+
+        const pdf = document.createElement('input');
+        pdf.type = 'file';
+        pdf.accept = 'application/pdf';
+        inputs.pdf = pdf;
+
+        const image = document.createElement('input');
+        image.type = 'file';
+        image.accept = 'image/*';
+        inputs.image = image;
+
+        form.appendChild(createField('Titel *', titel));
+        form.appendChild(createField('Beschreibungstext', text));
+        form.appendChild(createField('PDF-Dokument (optional)', pdf));
+        form.appendChild(createField('Abbildung (optional)', image, 'Grosse Fotos werden automatisch verkleinert.'));
+      } else if (type === 'galerie-item') {
+        const sel = document.createElement('select');
+        for (const opt of GALERIE_OPTIONS) {
+          const o = document.createElement('option');
+          o.value = opt.value;
+          o.textContent = opt.label;
+          if (presetGalerie === opt.value) o.selected = true;
+          sel.appendChild(o);
+        }
+        inputs.galerieSlug = sel;
+
+        const image = document.createElement('input');
+        image.type = 'file';
+        image.accept = 'image/*';
+        image.required = true;
+        inputs.image = image;
+
+        const caption = document.createElement('input');
+        caption.type = 'text';
+        caption.required = true;
+        caption.placeholder = 'Kurze Bildunterschrift, z. B. Bahnhofstrasse um 1950';
+        inputs.caption = caption;
+
+        const code = document.createElement('input');
+        code.type = 'text';
+        code.placeholder = 'Optional, z. B. P31 oder G12';
+        inputs.code = code;
+
+        form.appendChild(createField('Ziel-Galerie *', sel));
+        form.appendChild(createField('Foto auswählen *', image, 'Wird automatisch auf webtaugliche Grösse skaliert.'));
+        form.appendChild(createField('Bildunterschrift *', caption));
+        form.appendChild(createField('Archiv-Nr. (optional)', code));
+      }
+
+      const actions = document.createElement('div');
+      actions.style.cssText = 'display:flex;justify-content:flex-end;gap:10px;padding-top:6px;border-top:1px solid #DCD5C5;';
+      const cancelBtn = document.createElement('button');
+      cancelBtn.type = 'button';
+      cancelBtn.textContent = 'Abbrechen';
+      cancelBtn.style.cssText = 'padding:8px 14px;border:1px solid #C9C0AE;background:#FAF8F4;border-radius:3px;font-size:12px;cursor:pointer;';
+      cancelBtn.addEventListener('click', () => modal.close());
+
+      const submitBtn = document.createElement('button');
+      submitBtn.type = 'submit';
+      submitBtn.textContent = 'Speichern & veröffentlichen';
+      submitBtn.style.cssText = 'padding:8px 16px;border:none;background:#7A2E2E;color:#FAF8F4;border-radius:3px;font-size:12px;font-weight:600;cursor:pointer;';
+      actions.appendChild(cancelBtn);
+      actions.appendChild(submitBtn);
+      form.appendChild(actions);
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        errMsg.style.display = 'none';
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Wird hochgeladen…';
+
+        try {
+          const payload: Record<string, unknown> = { type };
+          if (inputs.titel) payload.titel = inputs.titel.value.trim();
+          if (inputs.datum) payload.datum = inputs.datum.value.trim();
+          if (inputs.text) payload.text = inputs.text.value.trim();
+          if (inputs.jahr) payload.jahr = Number(inputs.jahr.value);
+          if (inputs.originalLabel) payload.originalLabel = inputs.originalLabel.value.trim();
+          if (inputs.galerieSlug) payload.galerieSlug = inputs.galerieSlug.value;
+          if (inputs.caption) payload.caption = inputs.caption.value.trim();
+          if (inputs.code) payload.code = inputs.code.value.trim();
+
+          const pdfInput = inputs.pdf as HTMLInputElement | undefined;
+          if (pdfInput?.files?.[0]) {
+            const pdfFile = pdfInput.files[0];
+            if (pdfFile.size > 15 * 1024 * 1024) {
+              throw new Error(`PDF ist zu gross (${formatBytesDe(pdfFile.size)}, max. 15 MB).`);
+            }
+            const dataUrl = await readFileAsDataUrl(pdfFile);
+            payload.pdf = {
+              filename: safeFilename(pdfFile.name, 'pdf'),
+              base64: dataUrl.split(',')[1] || '',
+            };
+          }
+
+          const imgInput = inputs.image as HTMLInputElement | undefined;
+          if (imgInput?.files?.[0]) {
+            const processed = await compressImageFile(imgInput.files[0]);
+            payload.image = {
+              filename: processed.filename,
+              base64: processed.base64,
+              caption: inputs.caption?.value.trim() || '',
+            };
+          }
+
+          const res = await fetch('/api/cms/create', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'X-CMS-Request': '1',
+            },
+            body: JSON.stringify(payload),
+          });
+          const data = (await res.json()) as {
+            ok?: boolean;
+            error?: string;
+            mode?: string;
+            redirectTo?: string;
+            commitUrl?: string;
+          };
+          if (!res.ok || !data.ok) {
+            throw new Error(data.error || 'Eintrag konnte nicht erstellt werden.');
+          }
+
+          modal.close();
+          if (data.mode === 'local') {
+            showToast('Neuer Eintrag erstellt! Seite wird aktualisiert…');
+            window.setTimeout(() => {
+              if (data.redirectTo && window.location.pathname !== data.redirectTo.split('#')[0]) {
+                window.location.href = data.redirectTo;
+              } else {
+                window.location.reload();
+              }
+            }, 650);
+          } else {
+            showToast(
+              'Eintrag gespeichert! Die Website wird automatisch in ca. 45–60 Sekunden aktualisiert.',
+              data.commitUrl,
+              data.commitUrl ? 'Änderung ansehen ↗' : undefined,
+            );
+          }
+        } catch (err) {
+          errMsg.textContent = err instanceof Error ? err.message : 'Unbekannter Fehler.';
+          errMsg.style.display = 'block';
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Speichern & veröffentlichen';
+        }
+      });
+
+      modal.appendChild(form);
+      if (!modal.open) modal.showModal();
+    }
+
+    newBtn.addEventListener('click', openCreatePicker);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) modal.close();
+    });
+
+    // Kontextuelle «+ Neuer Eintrag» Buttons in Seiten-Containern einblenden
+    document.querySelectorAll<HTMLElement>('[data-cms-add-container]').forEach((container) => {
+      const type = container.dataset.cmsAddContainer || '';
+      const label = container.dataset.cmsAddLabel || '+ Neuer Eintrag';
+      const presetGalerie = container.dataset.cmsAddGalerie || undefined;
+      if (!type) return;
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'gv-cms-add-inline-btn';
+      btn.textContent = label;
+      btn.addEventListener('click', () => openCreateForm(type, presetGalerie));
+      container.appendChild(btn);
+    });
+  }
+
+  // Beim Seitenaufruf still prüfen – anonyme Besucher erhalten null Overhead/UI
+  fetch('/api/cms/me', { cache: 'no-store' })
+    .then((res) => (res.ok ? (res.json() as Promise<MeResponse>) : null))
+    .then((data) => {
+      if (data?.authenticated) {
+        initEditor(data);
+      }
+    })
+    .catch(() => {
+      // still fail
+    });
+</script>

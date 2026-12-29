@@ -27,6 +27,7 @@
   if (dialog && imgEl && capEl) {
     document.querySelectorAll<HTMLElement>('[data-lightbox-src]').forEach((trigger) => {
       trigger.addEventListener('click', () => {
+        if (document.body.dataset.cmsEditing === 'true') return;
         const src = trigger.dataset.lightboxSrc || '';
         const caption = trigger.dataset.lightboxCaption || '';
         imgEl.src = src;

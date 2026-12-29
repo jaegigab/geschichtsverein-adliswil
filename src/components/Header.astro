@@ -34,7 +34,11 @@ const isGroupActive = (prefixes: string[]) => prefixes.some((p) => norm === p ||
       </a>
 
       <div class="flex items-center gap-4">
-        <span class="font-ui text-xs tracking-wider uppercase text-[var(--gv-muted)] hidden sm:inline">
+        <span
+          class="font-ui text-xs tracking-wider uppercase text-[var(--gv-muted)] hidden sm:inline"
+          data-cms-file="src/content/seiten/startseite.yaml"
+          data-cms-path="tagline"
+        >
           {startseite.tagline}
         </span>
         <button
