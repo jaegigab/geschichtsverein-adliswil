@@ -1,20 +1,29 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { getAllGeschichten, getAllForschung } from '../lib/content';
+import { getAllGeschichten, getAllForschung, getUebersichten } from '../lib/content';
 
-const [geschichten, forschung] = await Promise.all([
+const [geschichten, forschung, u] = await Promise.all([
   getAllGeschichten(),
   getAllForschung(),
+  getUebersichten(),
 ]);
 ---
 
 <BaseLayout title="Projekte" description="Forschungsprojekte und historische Publikationen des Geschichtsvereins Adliswil.">
   <header class="pb-4 mb-7 border-b border-[var(--gv-rule)]">
-    <div class="font-ui text-xs uppercase tracking-widest text-[var(--gv-accent)] font-semibold mb-1">
-      Projekte &amp; Publikationen
+    <div
+      class="font-ui text-xs uppercase tracking-widest text-[var(--gv-accent)] font-semibold mb-1"
+      data-cms-file="src/content/seiten/uebersichten.yaml"
+      data-cms-path="projekteKicker"
+    >
+      {u.projekteKicker}
     </div>
-    <h1 class="font-book text-2xl sm:text-3xl font-semibold">
-      Projekte zur Geschichte Adliswils
+    <h1
+      class="font-book text-2xl sm:text-3xl font-semibold"
+      data-cms-file="src/content/seiten/uebersichten.yaml"
+      data-cms-path="projekteTitel"
+    >
+      {u.projekteTitel}
     </h1>
   </header>
 

@@ -17,7 +17,7 @@ export default config({
     navigation: {
       'Aktuelles & Projekte': ['aktuelles', 'geschichten', 'forschung', 'protokolle'],
       'Bildergalerien': ['galerie'],
-      'Vereinsseiten': ['startseite', 'vorstand', 'mitgliedschaft', 'ausstellungsraum', 'presse', 'links', 'kontakt'],
+      'Vereinsseiten': ['startseite', 'vorstand', 'mitgliedschaft', 'ausstellungsraum', 'presse', 'links', 'kontakt', 'uebersichten'],
     },
   },
   collections: {
@@ -195,6 +195,10 @@ export default config({
       schema: {
         siteName: fields.text({ label: 'Vereinsname', defaultValue: 'Geschichtsverein Adliswil' }),
         tagline: fields.text({ label: 'Unterzeile im Kopf' }),
+        heroKicker: fields.text({ label: 'Hero-Dachzeile' }),
+        heroTitel: fields.text({ label: 'Hauptüberschrift (Startseite)' }),
+        ueberTitel: fields.text({ label: 'Überschrift «Über den Verein»' }),
+        aktuellesTitel: fields.text({ label: 'Überschrift Seitenleiste «Aktuelles»' }),
         email: fields.text({ label: 'Allgemeine E-Mail' }),
         standDatum: fields.text({ label: 'Stand der Website' }),
         statutenPdf: fields.file({
@@ -215,6 +219,9 @@ export default config({
       path: 'src/content/seiten/vorstand',
       format: { data: 'yaml' },
       schema: {
+        titel: fields.text({ label: 'Seitenüberschrift' }),
+        revisorenTitel: fields.text({ label: 'Überschrift Revisoren' }),
+        ehrenmitgliedTitel: fields.text({ label: 'Überschrift Ehrenmitglied' }),
         wahlHinweis: fields.text({ label: 'Wahlhinweis (z. B. GV vom 23. November 2021)' }),
         praesidentName: fields.text({ label: 'Präsident: Name' }),
         praesidentRolle: fields.text({ label: 'Präsident: Rolle' }),
@@ -250,6 +257,13 @@ export default config({
       path: 'src/content/seiten/mitgliedschaft',
       format: { data: 'yaml' },
       schema: {
+        titel: fields.text({ label: 'Seitenüberschrift' }),
+        werTitel: fields.text({ label: 'Überschrift «Wer kann Mitglied werden?»' }),
+        beitragTitel: fields.text({ label: 'Überschrift «Mitgliederbeitrag»' }),
+        spendenTitel: fields.text({ label: 'Überschrift «Spenden und Steuerbefreiung»' }),
+        beitrittTitel: fields.text({ label: 'Überschrift «Beitritt & Bankverbindung»' }),
+        statutenTitel: fields.text({ label: 'Überschrift «Statuten»' }),
+        statutenHinweis: fields.text({ label: 'Hinweis unter «Statuten»' }),
         einleitung: fields.array(fields.text({ label: 'Absatz', multiline: true }), { label: 'Einleitung' }),
         beitraegePunkte: fields.array(fields.text({ label: 'Aufzählungspunkt', multiline: true }), { label: 'Wie kann man beitragen?' }),
         kategorien: fields.array(
@@ -271,6 +285,8 @@ export default config({
       path: 'src/content/seiten/ausstellungsraum',
       format: { data: 'yaml' },
       schema: {
+        titel: fields.text({ label: 'Seitenüberschrift' }),
+        galerieTitel: fields.text({ label: 'Überschrift Bildergalerie' }),
         adresse: fields.text({ label: 'Adresse' }),
         aktuell: fields.text({ label: 'Aktueller Hinweis', multiline: true }),
         beschreibung: fields.text({ label: 'Beschreibung', multiline: true }),
@@ -298,6 +314,9 @@ export default config({
       path: 'src/content/seiten/presse',
       format: { data: 'yaml' },
       schema: {
+        titel: fields.text({ label: 'Seitenüberschrift' }),
+        mitteilungenTitel: fields.text({ label: 'Überschrift Medienmitteilungen' }),
+        zeitungenTitel: fields.text({ label: 'Überschrift Zeitungsberichte' }),
         updated: fields.text({ label: 'Stand' }),
         medienmitteilungen: fields.array(
           fields.object({
@@ -343,6 +362,8 @@ export default config({
       path: 'src/content/seiten/links',
       format: { data: 'yaml' },
       schema: {
+        kicker: fields.text({ label: 'Dachzeile' }),
+        titel: fields.text({ label: 'Seitenüberschrift' }),
         stadtIntro: fields.text({ label: 'Einleitung Stadt Adliswil', multiline: true }),
         partnerIntro: fields.text({ label: 'Einleitung Partnervereine', multiline: true }),
         eintraege: fields.array(
@@ -372,6 +393,10 @@ export default config({
       path: 'src/content/seiten/kontakt',
       format: { data: 'yaml' },
       schema: {
+        kicker: fields.text({ label: 'Dachzeile' }),
+        titel: fields.text({ label: 'Seitenüberschrift' }),
+        ansprechpersonTitel: fields.text({ label: 'Überschrift Ansprechperson' }),
+        bankTitel: fields.text({ label: 'Überschrift Bankverbindung' }),
         ansprechperson: fields.text({ label: 'Ansprechperson' }),
         strasse: fields.text({ label: 'Strasse' }),
         ort: fields.text({ label: 'PLZ / Ort' }),
@@ -380,6 +405,32 @@ export default config({
         vereinsEmail: fields.text({ label: 'Allgemeine Vereins-E-Mail' }),
         bank: fields.text({ label: 'Bank' }),
         iban: fields.text({ label: 'IBAN' }),
+      },
+    }),
+
+    uebersichten: singleton({
+      label: 'Überschriften & Übersichtsseiten',
+      path: 'src/content/seiten/uebersichten',
+      format: { data: 'yaml' },
+      schema: {
+        vereinKicker: fields.text({ label: 'Verein: Dachzeile' }),
+        vereinTitel: fields.text({ label: 'Verein: Überschrift' }),
+        vereinIntro: fields.text({ label: 'Verein: Einleitung', multiline: true }),
+        aktuellesTitel: fields.text({ label: 'Aktuelles: Seitenüberschrift' }),
+        aktuellesAktivTitel: fields.text({ label: 'Aktuelles: Abschnitt aktive Meldungen' }),
+        aktuellesArchivTitel: fields.text({ label: 'Aktuelles: Abschnitt archivierte Meldungen' }),
+        protokolleTitel: fields.text({ label: 'Protokolle: Seitenüberschrift' }),
+        protokolleStand: fields.text({ label: 'Protokolle: Stand-Badge' }),
+        protokolleIntro: fields.text({ label: 'Protokolle: Einleitung', multiline: true }),
+        protokolleSammelTitel: fields.text({ label: 'Protokolle: Überschrift Gesamtbände' }),
+        protokolleEinzelTitel: fields.text({ label: 'Protokolle: Überschrift Einzelprotokolle' }),
+        projekteKicker: fields.text({ label: 'Projekte: Dachzeile' }),
+        projekteTitel: fields.text({ label: 'Projekte: Seitenüberschrift' }),
+        geschichtenTitel: fields.text({ label: 'Adliswiler Geschichten: Seitenüberschrift' }),
+        forschungTitel: fields.text({ label: 'Forschungsprojekte: Seitenüberschrift' }),
+        galerieKicker: fields.text({ label: 'Galerie: Dachzeile' }),
+        galerieTitel: fields.text({ label: 'Galerie: Seitenüberschrift' }),
+        galerieIntro: fields.text({ label: 'Galerie: Einleitung', multiline: true }),
       },
     }),
   },

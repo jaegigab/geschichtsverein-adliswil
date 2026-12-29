@@ -12,8 +12,12 @@ const v = await getVorstand();
     <div class="font-ui text-xs text-[var(--gv-muted)] mb-1">
       <a href="/verein" class="hover:text-[var(--gv-accent)] hover:underline">Verein</a> / <span class="text-[var(--gv-accent)] font-medium">Vorstand &amp; Revisoren</span>
     </div>
-    <h1 class="font-book text-2xl sm:text-3xl font-semibold">
-      Vorstand &amp; Rechnungsrevisoren
+    <h1
+      class="font-book text-2xl sm:text-3xl font-semibold"
+      data-cms-file="src/content/seiten/vorstand.yaml"
+      data-cms-path="titel"
+    >
+      {v.titel || 'Vorstand & Rechnungsrevisoren'}
     </h1>
     <p
       class="font-ui text-xs text-[var(--gv-muted)] mt-1.5"
@@ -48,8 +52,12 @@ const v = await getVorstand();
       </section>
 
       <section class="border border-[var(--gv-rule)] bg-[var(--gv-bg)]">
-        <div class="px-4 py-2.5 bg-[var(--gv-surface)] border-b border-[var(--gv-rule)] font-ui text-xs uppercase tracking-wider font-semibold text-[var(--gv-ink)]">
-          Rechnungsrevisoren
+        <div
+          class="px-4 py-2.5 bg-[var(--gv-surface)] border-b border-[var(--gv-rule)] font-ui text-xs uppercase tracking-wider font-semibold text-[var(--gv-ink)]"
+          data-cms-file="src/content/seiten/vorstand.yaml"
+          data-cms-path="revisorenTitel"
+        >
+          {v.revisorenTitel || 'Rechnungsrevisoren'}
         </div>
         <div class="px-4 py-3 divide-y divide-[var(--gv-rule)] font-book text-base">
           {v.revisoren.map((r, i) => (
@@ -59,8 +67,12 @@ const v = await getVorstand();
       </section>
 
       <section class="border border-[var(--gv-rule)] bg-[var(--gv-surface)] p-5">
-        <div class="font-ui text-xs uppercase tracking-wider font-semibold text-[var(--gv-accent)] mb-3">
-          Ehrenmitglied
+        <div
+          class="font-ui text-xs uppercase tracking-wider font-semibold text-[var(--gv-accent)] mb-3"
+          data-cms-file="src/content/seiten/vorstand.yaml"
+          data-cms-path="ehrenmitgliedTitel"
+        >
+          {v.ehrenmitgliedTitel || 'Ehrenmitglied'}
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
           <div class="sm:col-span-4">

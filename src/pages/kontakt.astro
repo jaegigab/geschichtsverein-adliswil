@@ -8,19 +8,31 @@ const k = await getKontakt();
 
 <BaseLayout title="Kontakt" description="Kontakt, Präsident, Bankverbindung und Kontaktformular des Geschichtsvereins Adliswil.">
   <header class="pb-4 mb-7 border-b border-[var(--gv-rule)]">
-    <div class="font-ui text-xs uppercase tracking-widest text-[var(--gv-accent)] font-semibold mb-1">
-      Kontakt
+    <div
+      class="font-ui text-xs uppercase tracking-widest text-[var(--gv-accent)] font-semibold mb-1"
+      data-cms-file="src/content/seiten/kontakt.yaml"
+      data-cms-path="kicker"
+    >
+      {k.kicker || 'Kontakt'}
     </div>
-    <h1 class="font-book text-2xl sm:text-3xl font-semibold">
-      Kontakt zum Geschichtsverein Adliswil
+    <h1
+      class="font-book text-2xl sm:text-3xl font-semibold"
+      data-cms-file="src/content/seiten/kontakt.yaml"
+      data-cms-path="titel"
+    >
+      {k.titel || 'Kontakt zum Geschichtsverein Adliswil'}
     </h1>
   </header>
 
   <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
     <aside class="md:col-span-5 space-y-5">
       <section class="border border-[var(--gv-rule)] bg-[var(--gv-surface)] p-5 space-y-3">
-        <h2 class="font-ui text-xs uppercase tracking-widest font-semibold text-[var(--gv-accent)] pb-2 border-b-2 border-[var(--gv-accent)]">
-          Ansprechperson
+        <h2
+          class="font-ui text-xs uppercase tracking-widest font-semibold text-[var(--gv-accent)] pb-2 border-b-2 border-[var(--gv-accent)]"
+          data-cms-file="src/content/seiten/kontakt.yaml"
+          data-cms-path="ansprechpersonTitel"
+        >
+          {k.ansprechpersonTitel || 'Ansprechperson'}
         </h2>
         <div class="font-book text-base space-y-1">
           <div class="font-semibold" data-cms-file="src/content/seiten/kontakt.yaml" data-cms-path="ansprechperson">{k.ansprechperson}</div>
@@ -50,8 +62,12 @@ const k = await getKontakt();
       </section>
 
       <section class="border border-[var(--gv-rule)] bg-[var(--gv-bg)] p-5 space-y-2">
-        <h2 class="font-ui text-xs uppercase tracking-widest font-semibold text-[var(--gv-ink)] pb-2 border-b border-[var(--gv-rule)]">
-          Bankverbindung
+        <h2
+          class="font-ui text-xs uppercase tracking-widest font-semibold text-[var(--gv-ink)] pb-2 border-b border-[var(--gv-rule)]"
+          data-cms-file="src/content/seiten/kontakt.yaml"
+          data-cms-path="bankTitel"
+        >
+          {k.bankTitel || 'Bankverbindung'}
         </h2>
         <p class="font-book text-sm" data-cms-file="src/content/seiten/kontakt.yaml" data-cms-path="bank">{k.bank}</p>
         <p class="font-cat text-sm font-semibold text-[var(--gv-accent)]">

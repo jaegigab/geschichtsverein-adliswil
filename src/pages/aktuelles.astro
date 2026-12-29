@@ -3,9 +3,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PdfLink from '../components/PdfLink.astro';
 import ImageSlot from '../components/ImageSlot.astro';
 import LightboxDialog from '../components/LightboxDialog.astro';
-import { getAllAktuelles } from '../lib/content';
+import { getAllAktuelles, getUebersichten } from '../lib/content';
 
-const entries = await getAllAktuelles();
+const [entries, u] = await Promise.all([getAllAktuelles(), getUebersichten()]);
 const aktuelle = entries.filter((e) => !e.data.archiviert);
 const archivierte = entries.filter((e) => e.data.archiviert);
 ---
@@ -16,8 +16,12 @@ const archivierte = entries.filter((e) => e.data.archiviert);
       <a href="/verein" class="hover:text-[var(--gv-accent)] hover:underline">Verein</a> / <span class="text-[var(--gv-accent)] font-medium">Aktuelles</span>
     </div>
     <div class="flex flex-wrap items-end justify-between gap-3">
-      <h1 class="font-book text-2xl sm:text-3xl font-semibold">
-        Aktuelles &amp; Veranstaltungen
+      <h1
+        class="font-book text-2xl sm:text-3xl font-semibold"
+        data-cms-file="src/content/seiten/uebersichten.yaml"
+        data-cms-path="aktuellesTitel"
+      >
+        {u.aktuellesTitel}
       </h1>
       <div data-cms-add-container="aktuelles" data-cms-add-label="+ Neue Meldung erfassen"></div>
     </div>
@@ -25,8 +29,12 @@ const archivierte = entries.filter((e) => e.data.archiviert);
 
   <div class="space-y-8">
     <section class="space-y-4">
-      <h2 class="font-ui text-xs uppercase tracking-widest font-semibold text-[var(--gv-accent)] pb-2 border-b-2 border-[var(--gv-accent)]">
-        Meldungen 2024 / 2025 (letzter Website-Stand)
+      <h2
+        class="font-ui text-xs uppercase tracking-widest font-semibold text-[var(--gv-accent)] pb-2 border-b-2 border-[var(--gv-accent)]"
+        data-cms-file="src/content/seiten/uebersichten.yaml"
+        data-cms-path="aktuellesAktivTitel"
+      >
+        {u.aktuellesAktivTitel}
       </h2>
 
       <div class="divide-y divide-[var(--gv-rule)] border border-[var(--gv-rule)] bg-[var(--gv-bg)]">
@@ -67,8 +75,12 @@ const archivierte = entries.filter((e) => e.data.archiviert);
     </section>
 
     <section class="space-y-4">
-      <h2 class="font-ui text-xs uppercase tracking-widest font-semibold text-[var(--gv-muted)] pb-2 border-b border-[var(--gv-rule)]">
-        Archivierte Meldungen (2023)
+      <h2
+        class="font-ui text-xs uppercase tracking-widest font-semibold text-[var(--gv-muted)] pb-2 border-b border-[var(--gv-rule)]"
+        data-cms-file="src/content/seiten/uebersichten.yaml"
+        data-cms-path="aktuellesArchivTitel"
+      >
+        {u.aktuellesArchivTitel}
       </h2>
 
       <div class="space-y-6">

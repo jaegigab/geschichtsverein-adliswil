@@ -3,9 +3,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PdfLink from '../components/PdfLink.astro';
 import ImageSlot from '../components/ImageSlot.astro';
 import LightboxDialog from '../components/LightboxDialog.astro';
-import { getAllForschung } from '../lib/content';
+import { getAllForschung, getUebersichten } from '../lib/content';
 
-const forschung = await getAllForschung();
+const [forschung, u] = await Promise.all([getAllForschung(), getUebersichten()]);
 ---
 
 <BaseLayout title="Forschungsprojekte" description="Forschungsprojekte und Publikationen des Geschichtsvereins Adliswil (50 Jahre Gemeinderat, Flüchtlingsauffanglager 1942–1945).">
@@ -14,8 +14,12 @@ const forschung = await getAllForschung();
       <a href="/projekte" class="hover:text-[var(--gv-accent)] hover:underline">Projekte</a> / <span class="text-[var(--gv-accent)] font-medium">Forschungsprojekte</span>
     </div>
     <div class="flex flex-wrap items-end justify-between gap-3">
-      <h1 class="font-book text-2xl sm:text-3xl font-semibold">
-        Forschungsprojekte und Publikationen
+      <h1
+        class="font-book text-2xl sm:text-3xl font-semibold"
+        data-cms-file="src/content/seiten/uebersichten.yaml"
+        data-cms-path="forschungTitel"
+      >
+        {u.forschungTitel}
       </h1>
       <div class="flex flex-wrap items-center gap-3">
         <span class="font-cat text-xs px-2.5 py-1 border border-[var(--gv-rule)] bg-[var(--gv-surface)] text-[var(--gv-muted)]">

@@ -11,15 +11,23 @@ const presse = await getPresse();
     <div class="font-ui text-xs text-[var(--gv-muted)] mb-1">
       <a href="/verein" class="hover:text-[var(--gv-accent)] hover:underline">Verein</a> / <span class="text-[var(--gv-accent)] font-medium">Presse</span>
     </div>
-    <h1 class="font-book text-2xl sm:text-3xl font-semibold">
-      Presse und Publikationen
+    <h1
+      class="font-book text-2xl sm:text-3xl font-semibold"
+      data-cms-file="src/content/seiten/presse.yaml"
+      data-cms-path="titel"
+    >
+      {presse.titel || 'Presse und Publikationen'}
     </h1>
   </header>
 
   <div class="space-y-8">
     <section class="space-y-3">
-      <h2 class="font-ui text-xs uppercase tracking-widest font-semibold text-[var(--gv-accent)] pb-2 border-b-2 border-[var(--gv-accent)]">
-        Medienmitteilungen des Geschichtsvereins
+      <h2
+        class="font-ui text-xs uppercase tracking-widest font-semibold text-[var(--gv-accent)] pb-2 border-b-2 border-[var(--gv-accent)]"
+        data-cms-file="src/content/seiten/presse.yaml"
+        data-cms-path="mitteilungenTitel"
+      >
+        {presse.mitteilungenTitel || 'Medienmitteilungen des Geschichtsvereins'}
       </h2>
       <div class="divide-y divide-[var(--gv-rule)] border border-[var(--gv-rule)] bg-[var(--gv-surface)]">
         {presse.medienmitteilungen.map((m, i) => (
@@ -32,8 +40,12 @@ const presse = await getPresse();
     </section>
 
     <section class="space-y-4">
-      <h2 class="font-book text-xl font-semibold">
-        Welche Zeitungen berichten über Ereignisse in Adliswil?
+      <h2
+        class="font-book text-xl font-semibold"
+        data-cms-file="src/content/seiten/presse.yaml"
+        data-cms-path="zeitungenTitel"
+      >
+        {presse.zeitungenTitel || 'Welche Zeitungen berichten über Ereignisse in Adliswil?'}
       </h2>
       <p
         class="font-book text-base text-[var(--gv-muted)] leading-relaxed"

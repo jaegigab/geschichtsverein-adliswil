@@ -1,9 +1,9 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PdfLink from '../components/PdfLink.astro';
-import { getAllProtokolle } from '../lib/content';
+import { getAllProtokolle, getUebersichten } from '../lib/content';
 
-const { sammelbaende, einzelne } = await getAllProtokolle();
+const [{ sammelbaende, einzelne }, u] = await Promise.all([getAllProtokolle(), getUebersichten()]);
 ---
 
 <BaseLayout title="Protokolle" description="Öffentliches Archiv der Protokolle der Generalversammlungen (2006–2023) des Geschichtsvereins Adliswil.">
@@ -12,25 +12,41 @@ const { sammelbaende, einzelne } = await getAllProtokolle();
       <a href="/verein" class="hover:text-[var(--gv-accent)] hover:underline">Verein</a> / <span class="text-[var(--gv-accent)] font-medium">Protokolle</span>
     </div>
     <div class="flex flex-wrap items-end justify-between gap-2">
-      <h1 class="font-book text-2xl sm:text-3xl font-semibold">
-        Protokolle der Generalversammlungen
+      <h1
+        class="font-book text-2xl sm:text-3xl font-semibold"
+        data-cms-file="src/content/seiten/uebersichten.yaml"
+        data-cms-path="protokolleTitel"
+      >
+        {u.protokolleTitel}
       </h1>
       <div class="flex flex-wrap items-center gap-3">
-        <span class="font-cat text-xs px-2.5 py-1 border border-[var(--gv-rule)] bg-[var(--gv-surface)] text-[var(--gv-muted)]">
-          Stand: 07.04.2024
+        <span
+          class="font-cat text-xs px-2.5 py-1 border border-[var(--gv-rule)] bg-[var(--gv-surface)] text-[var(--gv-muted)]"
+          data-cms-file="src/content/seiten/uebersichten.yaml"
+          data-cms-path="protokolleStand"
+        >
+          {u.protokolleStand}
         </span>
         <div data-cms-add-container="protokolle" data-cms-add-label="+ Neues Protokoll (PDF)"></div>
       </div>
     </div>
-    <p class="font-book text-base text-[var(--gv-muted)] mt-2">
-      Die Protokolle der Generalversammlungen (inkl. Tätigkeitsberichten) sind öffentlich zugänglich.
+    <p
+      class="font-book text-base text-[var(--gv-muted)] mt-2"
+      data-cms-file="src/content/seiten/uebersichten.yaml"
+      data-cms-path="protokolleIntro"
+    >
+      {u.protokolleIntro}
     </p>
   </header>
 
   <div class="space-y-8">
     <section class="space-y-3">
-      <h2 class="font-ui text-xs uppercase tracking-widest font-semibold text-[var(--gv-accent)] pb-2 border-b-2 border-[var(--gv-accent)]">
-        Gesamtbände mit Tätigkeitsberichten
+      <h2
+        class="font-ui text-xs uppercase tracking-widest font-semibold text-[var(--gv-accent)] pb-2 border-b-2 border-[var(--gv-accent)]"
+        data-cms-file="src/content/seiten/uebersichten.yaml"
+        data-cms-path="protokolleSammelTitel"
+      >
+        {u.protokolleSammelTitel}
       </h2>
       <div class="divide-y divide-[var(--gv-rule)] border border-[var(--gv-rule)] bg-[var(--gv-surface)]">
         {sammelbaende.map((entry) => {
@@ -50,8 +66,12 @@ const { sammelbaende, einzelne } = await getAllProtokolle();
     </section>
 
     <section class="space-y-3">
-      <h2 class="font-ui text-xs uppercase tracking-widest font-semibold text-[var(--gv-ink)] pb-2 border-b border-[var(--gv-rule)]">
-        Einzelprotokolle (2006–2023)
+      <h2
+        class="font-ui text-xs uppercase tracking-widest font-semibold text-[var(--gv-ink)] pb-2 border-b border-[var(--gv-rule)]"
+        data-cms-file="src/content/seiten/uebersichten.yaml"
+        data-cms-path="protokolleEinzelTitel"
+      >
+        {u.protokolleEinzelTitel}
       </h2>
       <div class="divide-y divide-[var(--gv-rule)] border-y border-[var(--gv-rule)]">
         {einzelne.map((entry) => {

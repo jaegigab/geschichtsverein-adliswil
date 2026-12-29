@@ -1,8 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { getAllGalerien } from '../lib/content';
+import { getAllGalerien, getUebersichten } from '../lib/content';
 
-const categories = await getAllGalerien();
+const [categories, u] = await Promise.all([getAllGalerien(), getUebersichten()]);
 const totalImages = categories.reduce((acc, c) => acc + c.data.bilder.length, 0);
 const totalAvailable = categories.reduce(
   (acc, c) => acc + c.data.bilder.filter((i) => Boolean(i.bild)).length,
@@ -12,19 +12,31 @@ const totalAvailable = categories.reduce(
 
 <BaseLayout title="Galerie" description="Historische Fotogalerien des Geschichtsvereins Adliswil: Personen, Gebäude, Parlament, Exkursionen.">
   <header class="pb-4 mb-7 border-b border-[var(--gv-rule)]">
-    <div class="font-ui text-xs uppercase tracking-widest text-[var(--gv-accent)] font-semibold mb-1">
-      Bildarchiv · Stand 07.05.2023
+    <div
+      class="font-ui text-xs uppercase tracking-widest text-[var(--gv-accent)] font-semibold mb-1"
+      data-cms-file="src/content/seiten/uebersichten.yaml"
+      data-cms-path="galerieKicker"
+    >
+      {u.galerieKicker}
     </div>
     <div class="flex flex-wrap items-end justify-between gap-3">
-      <h1 class="font-book text-2xl sm:text-3xl font-semibold">
-        Historische Bildergalerie
+      <h1
+        class="font-book text-2xl sm:text-3xl font-semibold"
+        data-cms-file="src/content/seiten/uebersichten.yaml"
+        data-cms-path="galerieTitel"
+      >
+        {u.galerieTitel}
       </h1>
       <span class="font-cat text-xs px-2.5 py-1 border border-[var(--gv-rule)] bg-[var(--gv-surface)] text-[var(--gv-muted)]">
         {totalAvailable} von {totalImages} Bildern im Archiv
       </span>
     </div>
-    <p class="font-book text-base text-[var(--gv-muted)] mt-2 max-w-2xl">
-      Die fünf Galerie-Rubriken der Website stehen vollständig als Bildraster bereit. Fotografien, die im Web-Archiv nicht mehr vorhanden waren, sind mit «Bild fehlt» und ihrer Original-Bildunterschrift bzw. ihrem Dateinamen ausgewiesen.
+    <p
+      class="font-book text-base text-[var(--gv-muted)] mt-2 max-w-2xl"
+      data-cms-file="src/content/seiten/uebersichten.yaml"
+      data-cms-path="galerieIntro"
+    >
+      {u.galerieIntro}
     </p>
   </header>
 
@@ -62,9 +74,13 @@ const totalAvailable = categories.reduce(
                 {avail} von {cat.bilder.length} Bildern vorhanden
               </div>
               <h2 class="font-book text-xl font-semibold group-hover:text-[var(--gv-accent)] transition-colors">
-                {cat.titel} →
+                <span data-cms-file={`src/content/galerie/${entry.id}.yaml`} data-cms-path="titel">{cat.titel}</span> →
               </h2>
-              <p class="font-ui text-xs text-[var(--gv-muted)] mt-1.5 leading-relaxed">
+              <p
+                class="font-ui text-xs text-[var(--gv-muted)] mt-1.5 leading-relaxed"
+                data-cms-file={`src/content/galerie/${entry.id}.yaml`}
+                data-cms-path="beschreibung"
+              >
                 {cat.beschreibung}
               </p>
             </div>

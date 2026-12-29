@@ -1,9 +1,9 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PdfLink from '../components/PdfLink.astro';
-import { getStartseite } from '../lib/content';
+import { getStartseite, getUebersichten } from '../lib/content';
 
-const startseite = await getStartseite();
+const [startseite, u] = await Promise.all([getStartseite(), getUebersichten()]);
 
 const bereiche = [
   {
@@ -36,14 +36,26 @@ const bereiche = [
 
 <BaseLayout title="Verein" description="Vereinsaktivitäten, Vorstand, Mitgliedschaft, Statuten und Protokolle des Geschichtsvereins Adliswil.">
   <header class="pb-4 mb-7 border-b border-[var(--gv-rule)]">
-    <div class="font-ui text-xs uppercase tracking-widest text-[var(--gv-accent)] font-semibold mb-1">
-      Verein
+    <div
+      class="font-ui text-xs uppercase tracking-widest text-[var(--gv-accent)] font-semibold mb-1"
+      data-cms-file="src/content/seiten/uebersichten.yaml"
+      data-cms-path="vereinKicker"
+    >
+      {u.vereinKicker}
     </div>
-    <h1 class="font-book text-2xl sm:text-3xl font-semibold">
-      Vereinsaktivitäten &amp; Organisation
+    <h1
+      class="font-book text-2xl sm:text-3xl font-semibold"
+      data-cms-file="src/content/seiten/uebersichten.yaml"
+      data-cms-path="vereinTitel"
+    >
+      {u.vereinTitel}
     </h1>
-    <p class="font-book text-base text-[var(--gv-muted)] mt-2 max-w-2xl">
-      Folgende Informationen rund um den Geschichtsverein Adliswil sind direkt zugänglich:
+    <p
+      class="font-book text-base text-[var(--gv-muted)] mt-2 max-w-2xl"
+      data-cms-file="src/content/seiten/uebersichten.yaml"
+      data-cms-path="vereinIntro"
+    >
+      {u.vereinIntro}
     </p>
   </header>
 

@@ -3,6 +3,10 @@ import { getCollection, getEntry } from 'astro:content';
 export interface StartseiteData {
   siteName: string;
   tagline: string;
+  heroKicker?: string;
+  heroTitel?: string;
+  ueberTitel?: string;
+  aktuellesTitel?: string;
   email: string;
   standDatum: string;
   statutenPdf?: string | null;
@@ -11,6 +15,9 @@ export interface StartseiteData {
 }
 
 export interface VorstandData {
+  titel?: string;
+  revisorenTitel?: string;
+  ehrenmitgliedTitel?: string;
   wahlHinweis: string;
   praesidentName: string;
   praesidentRolle: string;
@@ -24,6 +31,13 @@ export interface VorstandData {
 }
 
 export interface MitgliedschaftData {
+  titel?: string;
+  werTitel?: string;
+  beitragTitel?: string;
+  spendenTitel?: string;
+  beitrittTitel?: string;
+  statutenTitel?: string;
+  statutenHinweis?: string;
   einleitung: string[];
   beitraegePunkte: string[];
   kategorien: Array<{ kategorie: string; betrag: string }>;
@@ -38,6 +52,8 @@ export interface GalerieBild {
 }
 
 export interface AusstellungsraumData {
+  titel?: string;
+  galerieTitel?: string;
   adresse: string;
   aktuell: string;
   beschreibung: string;
@@ -45,6 +61,9 @@ export interface AusstellungsraumData {
 }
 
 export interface PresseData {
+  titel?: string;
+  mitteilungenTitel?: string;
+  zeitungenTitel?: string;
   updated: string;
   medienmitteilungen: Array<{ date: string; title: string }>;
   zeitungenIntro: string;
@@ -60,6 +79,8 @@ export interface PresseData {
 }
 
 export interface LinksData {
+  kicker?: string;
+  titel?: string;
   stadtIntro: string;
   partnerIntro: string;
   eintraege: Array<{
@@ -71,6 +92,10 @@ export interface LinksData {
 }
 
 export interface KontaktData {
+  kicker?: string;
+  titel?: string;
+  ansprechpersonTitel?: string;
+  bankTitel?: string;
   ansprechperson: string;
   strasse: string;
   ort: string;
@@ -79,6 +104,27 @@ export interface KontaktData {
   vereinsEmail: string;
   bank: string;
   iban: string;
+}
+
+export interface UebersichtenData {
+  vereinKicker: string;
+  vereinTitel: string;
+  vereinIntro: string;
+  aktuellesTitel: string;
+  aktuellesAktivTitel: string;
+  aktuellesArchivTitel: string;
+  protokolleTitel: string;
+  protokolleStand: string;
+  protokolleIntro: string;
+  protokolleSammelTitel: string;
+  protokolleEinzelTitel: string;
+  projekteKicker: string;
+  projekteTitel: string;
+  geschichtenTitel: string;
+  forschungTitel: string;
+  galerieKicker: string;
+  galerieTitel: string;
+  galerieIntro: string;
 }
 
 async function getSeitenEntry<T>(id: string): Promise<T> {
@@ -96,6 +142,7 @@ export const getAusstellungsraum = () => getSeitenEntry<AusstellungsraumData>('a
 export const getPresse = () => getSeitenEntry<PresseData>('presse');
 export const getLinks = () => getSeitenEntry<LinksData>('links');
 export const getKontakt = () => getSeitenEntry<KontaktData>('kontakt');
+export const getUebersichten = () => getSeitenEntry<UebersichtenData>('uebersichten');
 
 export async function getAllAktuelles() {
   const entries = await getCollection('aktuelles');
